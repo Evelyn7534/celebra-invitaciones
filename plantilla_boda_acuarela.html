@@ -492,6 +492,7 @@ const CONFIG = {
   /* --- canción + quiero una así --- */
   $('cancion-btn').href = wa(C.whatsappNumero, '🎶 Para el casamiento de ' + pareja + ' no puede faltar: ');
   $('wishlist').innerHTML = C.wishlist.map((w, i) => '<li class="rv"><span class="ic"><img src="images/acuarela/' + ['peach','blue','sand'][i % 3] + '-dot.webp" alt=""><span>' + (i + 1) + '</span></span><div><b>' + w.t + '</b><small>' + w.d + '</small></div><a target="_blank" rel="noopener" href="' + (w.link || wa(C.whatsappNumero, '🎁 ¡Hola! Quiero regalarles: ' + w.t + '. ¡Felicitaciones, ' + pareja + '!')) + '">Lo regalo</a></li>').join('');
+  document.querySelectorAll('#wishlist .rv').forEach(el => io.observe(el));
   $('quiero').href = wa(C.celebraWhatsapp, '¡Hola Celebra! Vi la invitación de ' + pareja + ' y quiero una así 🤍');
 
   /* --- RSVP --- */
