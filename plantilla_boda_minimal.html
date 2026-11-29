@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valentina & Lucas · Nos casamos</title>
+<meta name="description" content="Invitación al casamiento de Valentina y Lucas.">
+<meta property="og:title" content="Valentina & Lucas · Nos casamos">
+<meta property="og:description" content="Sábado 8 de mayo de 2027 · Buenos Aires">
+<meta property="og:image" content="images/minimal/entrada.jpg">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#F6F5F1;--tinta:#141414;--gris:#6F6D68;--linea:rgba(20,20,20,.14);--serif:'Instrument Serif',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--tinta);font:300 15px/1.65 var(--sans);overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+img{display:block;max-width:100%}
+a{color:inherit}
+main{max-width:480px;margin:0 auto}
+section{padding:88px 28px;border-top:1px solid var(--linea)}
+.k{font:500 10.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gris);display:flex;justify-content:space-between}
+.k b{font-weight:500;color:var(--tinta)}
+h2{font:400 52px/.98 var(--serif);letter-spacing:-.02em;margin:34px 0 0}
+h2 em{font-style:italic}
+.txt{font-size:16px;color:var(--gris);max-width:360px;margin-top:22px}
+.foto{overflow:hidden;background:#ddd}
+.foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(1.02)}
+.link{display:inline-flex;align-items:center;gap:10px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--tinta);padding-bottom:5px;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;color:var(--tinta)}
+.link svg{width:13px;height:13px;transition:transform .3s}
+.link:hover svg{transform:translate(3px,-3px)}
+.btn{display:block;width:100%;background:var(--tinta);color:var(--papel);border:none;font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;padding:20px;cursor:pointer}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* apertura: foto que se abre en dos */
+#apertura{position:fixed;inset:0;z-index:50}
+#apertura .puerta{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 1.5s cubic-bezier(.77,0,.18,1)}
+#apertura .izq{left:0}#apertura .der{right:0}
+#apertura.fin .puerta{box-shadow:0 0 40px rgba(0,0,0,.35)}
+#apertura .puerta img{position:absolute;top:0;width:100vw;height:100%;max-width:none;object-fit:cover;object-position:50% 45%;filter:grayscale(1) contrast(1.05)}
+#apertura .izq img{left:0}#apertura .der img{right:0}
+#apertura .puerta::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.55))}
+#apertura .txt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 26px 9svh;color:#fff;text-align:center;transition:opacity .5s}
+#apertura .k2{font:500 10.5px var(--sans);letter-spacing:.34em;text-transform:uppercase;opacity:.85}
+#apertura .nom{font:400 clamp(60px,18vw,86px)/.9 var(--serif);letter-spacing:-.03em;margin:16px 0 0}
+#apertura .nom em{font-style:italic;font-size:.6em;opacity:.8;margin-right:.08em}
+#apertura .para{font:italic 400 19px var(--serif);opacity:.9;margin-top:14px;min-height:26px}
+#abrir{margin-top:22px;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.7);font:500 10.5px var(--sans);letter-spacing:.34em;color:#fff;cursor:pointer;padding:8px 2px}
+#abrir span{display:inline-block;animation:resp 2s ease-in-out infinite}
+@keyframes resp{50%{opacity:.4}}
+#apertura .puerta img{transform:scale(1.06);animation:acerca 8s ease-out forwards}
+@keyframes acerca{to{transform:scale(1)}}
+#apertura.fin .txt{opacity:0}
+#apertura.fin .izq{transform:translateX(-101%)}
+#apertura.fin .der{transform:translateX(101%)}
+
+/* portada */
+.portada{border-top:0;padding:28px 22px 0;min-height:100svh;display:flex;flex-direction:column}
+.portada .k{padding:0 6px}
+.portada h1{font:400 clamp(74px,23vw,104px)/.86 var(--serif);letter-spacing:-.035em;margin:44px 0 0 -2px}
+.portada h1 em{display:block;font-style:italic;font-size:.5em;color:var(--gris);margin:6px 0 4px 6px;letter-spacing:0}
+.portada h1 .n2{display:block;text-align:right}
+.portada .foto{position:relative;margin-top:34px;flex:1;min-height:300px;max-height:62svh}
+.portada .foto img{position:absolute;inset:0;object-position:55% 60%}
+.portada .foto img{transform:scale(1.12);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+body.abierta .portada .foto img{transform:scale(1)}
+.bajo{display:flex;justify-content:space-between;align-items:center;padding:18px 6px 22px;font:500 10.5px var(--sans);letter-spacing:.3em}
+
+/* cuenta */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--tinta);margin-top:34px}
+.cd div{padding:18px 0 0 8px;border-left:1px solid var(--linea)}
+.cd div:first-child{border-left:0;padding-left:0}
+.cd b{display:block;font:400 54px/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd small{font:500 9.5px var(--sans);letter-spacing:.26em;color:var(--gris)}
+.cuenta .link{margin-top:36px}
+
+/* historia */
+.historia .foto{aspect-ratio:4/3;margin:36px -28px 0}
+.cita{font:italic 400 30px/1.2 var(--serif);margin-top:34px;letter-spacing:-.01em}
+
+/* evento */
+.tabla{margin-top:40px;border-top:1px solid var(--tinta)}
+.fila{display:grid;grid-template-columns:70px 1fr;gap:0 18px;padding:24px 0;border-bottom:1px solid var(--linea)}
+.fila .h{font:400 30px/1 var(--serif);letter-spacing:-.02em}
+.fila .tag{font:500 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
+.fila h3{font:400 28px/1.05 var(--serif);margin:6px 0 6px}
+.fila p{font-size:14.5px;color:var(--gris);margin-bottom:14px}
+.fecha-xl{display:flex;align-items:baseline;justify-content:space-between;margin-top:34px;font:400 clamp(60px,19vw,88px)/1 var(--serif);letter-spacing:-.04em}
+.fecha-xl i{font-style:normal;color:var(--linea);font-size:.6em}
+
+/* itinerario */
+.itin{list-style:none;margin-top:36px;counter-reset:n}
+.itin li{display:flex;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid var(--linea);counter-increment:n}
+.itin li::before{content:counter(n,decimal-leading-zero);font:500 10px var(--sans);letter-spacing:.2em;color:var(--gris);width:22px}
+.itin .t{flex:1;font:400 24px var(--serif)}
+.itin .h{font:400 13px var(--sans);letter-spacing:.12em;color:var(--gris)}
+
+/* dress */
+.tonos{display:flex;gap:0;margin-top:32px;border:1px solid var(--linea)}
+.tonos i{flex:1;height:70px}
+.tonos+.txt{margin-top:18px}
+
+/* galería */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:36px -28px 0;padding:0 8px}
+.grid .foto{aspect-ratio:3/4;cursor:zoom-in}
+.grid .foto:first-child{grid-column:1/3;aspect-ratio:4/3}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.95);display:none;align-items:center;justify-content:center;padding:20px}
+#lb.on{display:flex}#lb img{max-height:88vh;filter:grayscale(1)}
+#lb button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:20px;cursor:pointer}
+
+/* regalos */
+.datos{max-height:0;overflow:hidden;transition:max-height .7s ease}
+.datos.open{max-height:400px}
+.datos .f{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:16px 0;border-bottom:1px solid var(--linea)}
+.datos .f:first-child{margin-top:26px;border-top:1px solid var(--tinta)}
+.datos small{display:block;font:500 9.5px var(--sans);letter-spacing:.26em;color:var(--gris)}
+.datos span{font:400 21px var(--serif);word-break:break-all}
+.copiar{flex:none;background:none;border:none;border-bottom:1px solid var(--tinta);font:500 9.5px var(--sans);letter-spacing:.2em;cursor:pointer;padding-bottom:3px}
+.regalos .link{margin-top:30px}
+
+/* wishlist */
+.wl{list-style:none;margin-top:36px;border-top:1px solid var(--tinta)}
+.wl li{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--linea)}
+.wl b{display:block;font:400 22px/1.15 var(--serif)}
+.wl small{font-size:13px;color:var(--gris)}
+.wl a{font:500 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--tinta);padding:9px 12px;white-space:nowrap;transition:.25s}
+.wl a:hover{background:var(--tinta);color:var(--papel)}
+
+/* rsvp */
+.form{margin-top:36px}
+.form label{display:block;font:500 9.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gris);margin:26px 0 12px}
+.form input,.form textarea{width:100%;border:none;border-bottom:1px solid var(--tinta);background:transparent;font:400 22px var(--serif);color:var(--tinta);padding:6px 0;outline:none;border-radius:0}
+.form textarea{resize:none;height:62px}
+.seg{display:flex;border:1px solid var(--tinta)}
+.seg button{flex:1;background:none;border:none;border-left:1px solid var(--tinta);font:400 14px var(--sans);padding:13px 6px;cursor:pointer;color:var(--tinta)}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--tinta);color:var(--papel)}
+.form .btn{margin-top:36px}
+#para-quien{display:none;font:italic 400 20px var(--serif);margin-top:18px}
+#para-quien.on{display:block}
+.oculto{display:none}
+
+/* cierre */
+.cierre{padding-bottom:40px}
+.cierre .foto{aspect-ratio:3/4;margin:0 -28px}
+.cierre .fin{font:400 clamp(64px,20vw,92px)/.9 var(--serif);letter-spacing:-.035em;margin-top:30px}
+.cierre .fin em{font-style:italic;color:var(--gris)}
+.cierre .bajo{padding:26px 0 0}
+.firma{background:var(--tinta);color:#A9A7A2;text-align:center;padding:40px 26px 48px;font-size:13px}
+.firma b{display:block;font:italic 400 27px var(--serif);color:var(--papel);margin-bottom:6px;font-weight:400}
+.firma a{display:inline-block;margin-top:20px;color:var(--papel);font:500 10.5px var(--sans);letter-spacing:.26em;text-decoration:none;border-bottom:1px solid var(--papel);padding-bottom:5px}
+
+#musica{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--tinta);background:var(--papel);color:var(--tinta);cursor:pointer;display:none;align-items:center;justify-content:center}
+#musica.show{display:flex}
+#musica .eq{display:none;gap:3px;align-items:flex-end;height:14px}
+#musica.on .eq{display:flex}#musica.on .nota{display:none}
+.eq i{width:2px;height:4px;background:currentColor;animation:eq .9s infinite ease-in-out}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:14px}}
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:var(--tinta);color:var(--papel);padding:10px 18px;font-size:13px;opacity:0;transition:.3s;z-index:90;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="apertura">
+  <div class="puerta izq"><img src="images/minimal/entrada.jpg" alt=""></div>
+  <div class="puerta der"><img src="images/minimal/entrada.jpg" alt=""></div>
+  <div class="txt">
+    <p class="k2">Nos casamos</p>
+    <p class="nom" id="ap-ini"></p>
+    <p class="para" id="ap-para"></p>
+    <button id="abrir"><span>ABRIR INVITACIÓN</span></button>
+  </div>
+</div>
+
+<main>
+  <section class="portada">
+    <p class="k"><span>Nos casamos</span><b id="p-anio"></b></p>
+    <h1><span id="n-1"></span><em>y</em><span class="n2" id="n-2"></span></h1>
+    <div class="foto"><img id="foto-portada" alt=""></div>
+    <div class="bajo"><span id="p-fecha"></span><span id="p-lugar"></span></div>
+  </section>
+
+  <section class="cuenta">
+    <p class="k rv"><span>01 — Cuenta regresiva</span><b>Faltan</b></p>
+    <div class="cd rv"><div><b id="cd-d">000</b><small>DÍAS</small></div><div><b id="cd-h">00</b><small>HS</small></div><div><b id="cd-m">00</b><small>MIN</small></div><div><b id="cd-s">00</b><small>SEG</small></div></div>
+    <a class="link rv" id="agendar" target="_blank" rel="noopener">Agendar la fecha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  </section>
+
+  <section class="historia">
+    <p class="k rv"><span>02 — Nosotros</span></p>
+    <p class="cita rv" id="cita"></p>
+    <div class="foto rv"><img id="foto-historia" alt=""></div>
+    <p class="txt rv" id="historia-texto"></p>
+  </section>
+
+  <section class="evento">
+    <p class="k rv"><span>03 — La celebración</span></p>
+    <div class="fecha-xl rv" id="fecha-xl"></div>
+    <div class="tabla" id="eventos"></div>
+  </section>
+
+  <section>
+    <p class="k rv"><span>04 — El día</span></p>
+    <h2 class="rv">Itinerario</h2>
+    <ul class="itin" id="itin"></ul>
+  </section>
+
+  <section>
+    <p class="k rv"><span>05 — Dress code</span></p>
+    <h2 class="rv" id="dress-titulo"></h2>
+    <div class="tonos rv" id="tonos"></div>
+    <p class="txt rv" id="dress-texto"></p>
+  </section>
+
+  <section>
+    <p class="k rv"><span>06 — Álbum</span><b id="cuantas"></b></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="regalos">
+    <p class="k rv"><span>07 — Regalos</span></p>
+    <h2 class="rv">Tu presencia es <em>el mejor regalo</em></h2>
+    <p class="txt rv">Si además querés ayudarnos con la luna de miel, estos son nuestros datos.</p>
+    <button class="link rv" id="ver-datos">Ver datos bancarios</button>
+    <div class="datos" id="datos">
+      <div class="f"><div><small>ALIAS</small><span id="d-alias"></span></div><button class="copiar" data-c="d-alias">COPIAR</button></div>
+      <div class="f"><div><small>CBU</small><span id="d-cbu"></span></div><button class="copiar" data-c="d-cbu">COPIAR</button></div>
+      <div class="f"><div><small>TITULAR</small><span id="d-titular"></span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="k rv"><span>08 — Wishlist</span></p>
+    <h2 class="rv">Ideas para <em>regalarnos</em></h2>
+    <p class="txt rv">Elegí uno y avisanos, así no se repite.</p>
+    <ul class="wl" id="wishlist"></ul>
+  </section>
+
+  <section>
+    <p class="k rv"><span>09 — Playlist</span></p>
+    <h2 class="rv">¿Qué canción <em>no puede faltar?</em></h2>
+    <p class="txt rv">Sugerinos un tema y lo sumamos a la lista del DJ.</p>
+    <a class="link rv" id="cancion-btn" target="_blank" rel="noopener" style="margin-top:28px">Sugerir canción <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  </section>
+
+  <section id="confirmar">
+    <p class="k rv"><span>10 — Confirmación</span><b id="rsvp-limite"></b></p>
+    <h2 class="rv">¿Venís?</h2>
+    <p id="para-quien"></p>
+    <div class="form">
+      <label>Asistencia</label>
+      <div class="seg" data-g="asiste"><button class="on" data-v="si">Sí, voy</button><button data-v="no">No puedo</button></div>
+      <div id="si-va">
+        <label>¿Cuántos son?</label>
+        <div class="seg" data-g="cuantos"><button class="on" data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div>
+        <label>Menú</label>
+        <div class="seg" data-g="menu"><button class="on" data-v="Clásico">Clásico</button><button data-v="Vegetariano">Veggie</button><button data-v="Sin TACC">Sin TACC</button></div>
+      </div>
+      <label for="f-nombre">Nombre y apellido</label>
+      <input id="f-nombre" autocomplete="name">
+      <label for="f-msg">Mensaje para los novios</label>
+      <textarea id="f-msg" placeholder="(opcional)"></textarea>
+      <button class="btn" id="enviar">Confirmar por WhatsApp</button>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="foto rv"><img id="foto-cierre" alt=""></div>
+    <p class="fin rv">Te <em>esperamos.</em></p>
+    <div class="bajo"><span id="c-ini"></span><span id="c-fecha"></span></div>
+  </section>
+
+  <footer class="firma">
+    <b>¿Te gustó esta invitación?</b>
+    Diseñamos la tuya y la compartís con un link.
+    <br><a id="quiero" target="_blank" rel="noopener">QUIERO UNA ASÍ</a>
+  </footer>
+</main>
+
+<div id="lb"><img id="lb-img" alt=""><button id="lb-x" aria-label="Cerrar">×</button></div>
+<button id="musica" aria-label="Música"><svg class="nota" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 18.5a2.5 2.5 0 11-2-2.45V5l11-2v12.5a2.5 2.5 0 11-2-2.45V6.4l-7 1.3z"/></svg><span class="eq"><i></i><i></i><i></i><i></i></span></button>
+<div id="toast"></div>
+<audio id="audio" loop preload="auto"></audio>
+
+<script>
+/* ======================================================
+   CONFIG — todo lo editable de la invitación está acá.
+   Tip: agregá ?invitado=Familia%20Pérez al link y la
+   invitación sale con el nombre de cada invitado.
+   ====================================================== */
+const CONFIG = {
+  novia: "Valentina",
+  novio: "Lucas",
+  fechaISO: "2027-05-08T17:00:00-03:00",
+  dia: "08", mes: "05", anio: "2027",
+  fechaLarga: "Sábado 8 de mayo",
+  ciudad: "Buenos Aires",
+  fotoPortada: "images/minimal/campo-sentados.jpg",
+  fotoEntrada: "images/minimal/entrada.jpg",
+  fotoHistoria: "images/minimal/campo-rostros.jpg",
+  fotoCierre: "images/minimal/campo-baile.jpg",
+  cita: "“Elegimos lo simple: estar juntos, y celebrarlo con vos.”",
+  historiaTexto: "Seis años, una casa con plantas, muchas escapadas al campo y demasiados planes. Ahora sumamos el más lindo de todos, y queremos que estés ahí.",
+  eventos: [
+    { hora: "17:00", tag: "Civil", titulo: "Registro Civil", texto: "Uriarte 1290, Palermo.", mapa: "https://www.google.com/maps/search/?api=1&query=Palermo+Buenos+Aires" },
+    { hora: "20:30", tag: "Fiesta", titulo: "Casa Arroyo", texto: "Arroyo 1050, Retiro. Dress code formal.", mapa: "https://www.google.com/maps/search/?api=1&query=Retiro+Buenos+Aires" }
+  ],
+  itinerario: [
+    { h: "17:00", t: "Civil" },
+    { h: "20:30", t: "Recepción" },
+    { h: "22:00", t: "Cena" },
+    { h: "23:30", t: "Fiesta" },
+    { h: "04:30", t: "Fin" }
+  ],
+  dressTitulo: "Formal, <em>en negro</em>",
+  dressTexto: "Total black o tonos neutros. El blanco, solo para la novia.",
+  tonos: ["#141414", "#3B3A38", "#7A7873", "#BEBBB4", "#E9E6DF"],
+  album: ["images/minimal/campo-sentados.jpg", "images/minimal/campo-baile.jpg", "images/minimal/campo-rostros.jpg"],
+  alias: "VALEN.LUCAS.BODA",
+  cbu: "0000003100011122233344",
+  titular: "Valentina Sosa",
+  wishlist: [
+    { t: "Vuelos de la luna de miel", d: "Para llegar al destino soñado" },
+    { t: "Cena para dos", d: "Nuestra primera salida de casados" },
+    { t: "Cafetera espresso", d: "Para los domingos en casa" },
+    { t: "Juego de copas", d: "Para brindar con amigos" },
+    { t: "Una planta grande", d: "Para el living nuevo" }
+  ],
+  rsvpLimite: "Antes del 8/04",
+  audioUrl: "images/romimateo/musica/thinkingoutloud.mp3",
+  whatsappNumero: "5491136218114",
+  celebraWhatsapp: "5491136218114"
+};
+
+(function(){
+  const C = CONFIG, $ = id => document.getElementById(id);
+  const wa = (n, t) => 'https://wa.me/' + n + '?text=' + encodeURIComponent(t);
+  const pareja = C.novia + ' y ' + C.novio, pad = (n, l) => String(n).padStart(l || 2, '0');
+  const flecha = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+
+  /* --- invitado personalizado --- */
+  const invitado = (new URLSearchParams(location.search).get('invitado') || '').trim().slice(0, 60);
+  if (invitado){
+    $('ap-para').textContent = 'Para ' + invitado;
+    $('para-quien').textContent = 'Esta invitación es para ' + invitado + '.'; $('para-quien').classList.add('on');
+    $('f-nombre').value = invitado;
+  }
+
+  /* --- textos --- */
+  $('ap-ini').innerHTML = C.novia + '<br><em>&amp;</em> ' + C.novio;
+  $('n-1').textContent = C.novia; $('n-2').textContent = C.novio;
+  $('p-anio').textContent = C.anio; $('p-fecha').textContent = C.dia + '.' + C.mes + '.' + C.anio.slice(2); $('p-lugar').textContent = C.ciudad.toUpperCase();
+  $('foto-portada').src = C.fotoPortada; document.querySelectorAll('#apertura .puerta img').forEach(i => i.src = C.fotoEntrada); $('foto-historia').src = C.fotoHistoria; $('foto-cierre').src = C.fotoCierre;
+  $('cita').textContent = C.cita; $('historia-texto').textContent = C.historiaTexto;
+  $('fecha-xl').innerHTML = '<span>' + C.dia + '</span><i>/</i><span>' + C.mes + '</span><i>/</i><span>' + C.anio.slice(2) + '</span>';
+  $('dress-titulo').innerHTML = C.dressTitulo; $('dress-texto').textContent = C.dressTexto;
+  $('tonos').innerHTML = C.tonos.map(c => '<i style="background:' + c + '"></i>').join('');
+  $('d-alias').textContent = C.alias; $('d-cbu').textContent = C.cbu; $('d-titular').textContent = C.titular;
+  $('rsvp-limite').textContent = C.rsvpLimite;
+  $('c-ini').textContent = C.novia + ' & ' + C.novio; $('c-fecha').textContent = C.fechaLarga;
+
+  $('eventos').innerHTML = C.eventos.map(e => '<div class="fila rv"><span class="h">' + e.hora + '</span><div><p class="tag">' + e.tag + '</p><h3>' + e.titulo + '</h3><p>' + e.texto + '</p><a class="link" href="' + e.mapa + '" target="_blank" rel="noopener">Cómo llegar ' + flecha + '</a></div></div>').join('');
+  $('itin').innerHTML = C.itinerario.map(a => '<li class="rv"><span class="t">' + a.t + '</span><span class="h">' + a.h + '</span></li>').join('');
+  $('wishlist').innerHTML = C.wishlist.map(w => '<li class="rv"><div><b>' + w.t + '</b><small>' + w.d + '</small></div><a target="_blank" rel="noopener" href="' + (w.link || wa(C.whatsappNumero, '🎁 ¡Hola! Quiero regalarles: ' + w.t + '. ¡Felicitaciones, ' + pareja + '!')) + '">Lo regalo</a></li>').join('');
+  $('cuantas').textContent = pad(C.album.length) + ' fotos';
+  $('grid').innerHTML = C.album.map((s, i) => '<div class="foto rv"><img src="' + s + '" alt="Foto ' + (i + 1) + '" loading="lazy"></div>').join('');
+
+  /* --- visor --- */
+  $('grid').addEventListener('click', e => { if (e.target.tagName === 'IMG'){ $('lb-img').src = e.target.src; $('lb').classList.add('on'); } });
+  $('lb-x').addEventListener('click', () => $('lb').classList.remove('on'));
+  $('lb').addEventListener('click', e => { if (e.target.id === 'lb') $('lb').classList.remove('on'); });
+
+  /* --- agendar --- */
+  const ini = new Date(C.fechaISO), fin = new Date(ini.getTime() + 11 * 3600e3);
+  const g = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  $('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Casamiento de ' + pareja) + '&dates=' + g(ini) + '/' + g(fin) + '&location=' + encodeURIComponent(C.eventos[0].titulo + ', ' + C.ciudad);
+
+  /* --- cuenta regresiva --- */
+  const meta = ini.getTime();
+  function tick(){
+    let d = Math.max(0, meta - Date.now()) / 1000;
+    $('cd-d').textContent = pad(Math.floor(d / 86400), 3); d %= 86400;
+    $('cd-h').textContent = pad(Math.floor(d / 3600)); d %= 3600;
+    $('cd-m').textContent = pad(Math.floor(d / 60)); $('cd-s').textContent = pad(Math.floor(d % 60));
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* --- música --- */
+  const audio = $('audio'), mus = $('musica');
+  if (C.audioUrl) audio.src = C.audioUrl;
+  const estado = () => mus.classList.toggle('on', !audio.paused);
+  audio.addEventListener('play', estado); audio.addEventListener('pause', estado);
+  mus.addEventListener('click', () => audio.paused ? audio.play().catch(()=>{}) : audio.pause());
+
+  /* --- abrir --- */
+  $('abrir').addEventListener('click', () => {
+    if (C.audioUrl) audio.play().catch(()=>{});
+    $('apertura').classList.add('fin'); document.body.classList.remove('locked');
+    setTimeout(() => document.body.classList.add('abierta'), 300);
+    setTimeout(() => { mus.classList.add('show'); $('apertura').style.display = 'none'; }, 1700);
+  });
+
+  /* --- aparición (después de generar todo el contenido) --- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* --- regalos --- */
+  $('ver-datos').addEventListener('click', e => { const d = $('datos'); d.classList.toggle('open'); e.currentTarget.textContent = d.classList.contains('open') ? 'Ocultar datos' : 'Ver datos bancarios'; });
+  const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1800); };
+  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+    const v = $(b.dataset.c).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('Copiado'), () => toast(v));
+  }));
+
+  /* --- canción + quiero una así --- */
+  $('cancion-btn').href = wa(C.whatsappNumero, '🎶 Para el casamiento de ' + pareja + ' no puede faltar: ');
+  $('quiero').href = wa(C.celebraWhatsapp, '¡Hola Celebra! Vi la invitación de ' + pareja + ' y quiero una así 🖤');
+
+  /* --- RSVP --- */
+  const sel = {};
+  document.querySelectorAll('.seg').forEach(g => {
+    sel[g.dataset.g] = g.querySelector('.on').dataset.v;
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); sel[g.dataset.g] = b.dataset.v;
+      if (g.dataset.g === 'asiste') $('si-va').classList.toggle('oculto', b.dataset.v === 'no');
+    });
+  });
+  $('enviar').addEventListener('click', () => {
+    const nombre = $('f-nombre').value.trim();
+    if (!nombre){ toast('Escribí tu nombre'); $('f-nombre').focus(); return; }
+    const msg = $('f-msg').value.trim();
+    let t = sel.asiste === 'si'
+      ? '🖤 ¡Confirmo mi asistencia al casamiento de ' + pareja + '!\n👤 ' + nombre + '\n👥 Somos: ' + sel.cuantos + '\n🍽️ Menú: ' + sel.menu
+      : '🖤 ' + nombre + ': lamentablemente no voy a poder ir al casamiento de ' + pareja + '. ¡Les deseo lo mejor!';
+    if (msg) t += '\n💌 ' + msg;
+    open(wa(C.whatsappNumero, t), '_blank');
+  });
+})();
+</script>
+</body>
+</html>
