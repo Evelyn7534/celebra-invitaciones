@@ -427,7 +427,7 @@ const CONFIG = {
   $('enviar').addEventListener('click', () => {
     const n = $('f-nombre').value.trim();
     if (!n){ toast('Escribí tu nombre 🌹'); $('f-nombre').focus(); return; }
-    const va = sel('asis').indexOf('Sí') === 0;
+    const va = sel('asis').includes('Sí');
     let t = va ? '🌹 ' + C.nombre + ', ¡ahí voy a estar acompañándote en tu noche mágica! ✨\n\nNombre: ' + n
                : '🌹 ' + C.nombre + ', lamentablemente no voy a poder ir, ¡pero te deseo una noche mágica! 💛\n\nNombre: ' + n;
     if (va) t += '\nSomos: ' + sel('cant') + '\nMenú: ' + sel('menu');
