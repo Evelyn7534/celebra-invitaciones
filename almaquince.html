@@ -27,7 +27,7 @@
   /* fondo de peluche fijo (también en iPhone) */
   .peluche{position:fixed;inset:0;z-index:0;background:#E6CF9F url("images/almaquince/fondo.jpg") center/cover no-repeat}
   .peluche::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 40%,rgba(60,36,10,.18) 0%,rgba(60,36,10,.12) 45%,rgba(60,36,10,.38) 100%)}
-  .app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 18px 40px}
+  .app{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:0 18px 40px}
   .rv{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
   .rv.in{opacity:1;transform:none}
   .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
@@ -157,7 +157,7 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero .anim{opacity:1;transform:none}}
 
   /* ================= FOOTER OFICIAL CELEBRA ================= */
-  footer.cfooter{position:relative;z-index:1;max-width:480px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--frambuesa);color:#fff;
+  footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--frambuesa);color:#fff;
                  padding:48px 24px calc(120px + env(safe-area-inset-bottom,0px));border-radius:34px 34px 0 0}
   .cfooter .cf-g{font-family:var(--serif);font-style:italic;font-size:1.5rem;line-height:1.2}
   .cfooter .cf-s{margin-top:8px;max-width:290px;font-size:.86rem;line-height:1.55;color:rgba(255,255,255,.78)}
@@ -438,23 +438,32 @@ const CONFIG = {
 (function(){
   const cv=document.getElementById('glitter'),cx=cv.getContext('2d');
   const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const COL=['#FF8FB3','#F77AA2','#FFB3C9','#FFC9D8','#F49AB0','#FFFFFF','#FFE3A3'];
+  const COL=['#FF6FA3','#FF86B4','#FF9EC2','#FFB8D2','#F75F97','#FFD1E2'];
   let W,H,dpr,P=[],extra=0,lastY=scrollY;
   function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
   function nueva(y){return{x:Math.random()*W,y:y??Math.random()*H,r:1+Math.random()*2.4,vy:.15+Math.random()*.45,vx:(Math.random()-.5)*.25,
     c:COL[Math.random()*COL.length|0],t:Math.random()*6.28,ts:.03+Math.random()*.06,star:Math.random()<.32}}
   size();addEventListener('resize',size);
-  const N=Math.round(Math.min(230,W*H/2400));for(let i=0;i<N;i++)P.push(nueva());
+  const N=Math.round(Math.min(170,W*H/3000));for(let i=0;i<N;i++)P.push(nueva());
   addEventListener('scroll',()=>{extra=Math.min(extra+Math.abs(scrollY-lastY)*.02,6);lastY=scrollY},{passive:true});
+  /* sprites pre-dibujados (rápido en cualquier celu) */
+  const SP=COL.map(c=>{const z=64,o=document.createElement('canvas');o.width=o.height=z;const k=o.getContext('2d'),m=z/2;
+    const g=k.createRadialGradient(m,m,0,m,m,m);g.addColorStop(0,'#FFFFFF');g.addColorStop(.12,'#FFFFFF');g.addColorStop(.25,c);g.addColorStop(.55,c+'66');g.addColorStop(1,c+'00');
+    k.fillStyle=g;k.fillRect(0,0,z,z);return o});
+  const RAY=(()=>{const z=64,o=document.createElement('canvas');o.width=o.height=z;const k=o.getContext('2d'),m=z/2;
+    for(const [w,h] of [[z,3],[3,z]]){const g=k.createRadialGradient(m,m,0,m,m,m);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');k.fillStyle=g;k.fillRect(m-w/2,m-h/2,w,h)}return o})();
+  P.forEach(p=>p.i=Math.random()*SP.length|0);
+  /* después de abrir, el glitter pasa detrás de las tarjetas para no tapar el texto */
+  document.getElementById('corazon').addEventListener('click',()=>setTimeout(()=>{cv.style.zIndex=1},1400));
   function dibujar(){
     cx.clearRect(0,0,W,H);
     for(const p of P){
-      if(!quieto){p.y+=p.vy*(1+extra);p.x+=p.vx;p.t+=p.ts;if(p.y>H+6){Object.assign(p,nueva(-6))}}
-      const a=.5+.5*Math.abs(Math.sin(p.t));cx.globalAlpha=a;cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=p.star?8:4;
-      if(p.star){const r=p.r*2.6;cx.beginPath();cx.moveTo(p.x,p.y-r);cx.quadraticCurveTo(p.x,p.y,p.x+r,p.y);cx.quadraticCurveTo(p.x,p.y,p.x,p.y+r);cx.quadraticCurveTo(p.x,p.y,p.x-r,p.y);cx.quadraticCurveTo(p.x,p.y,p.x,p.y-r);cx.fill()}
-      else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}
+      if(!quieto){p.y+=p.vy*(1+extra);p.x+=p.vx;p.t+=p.ts;if(p.y>H+6){Object.assign(p,nueva(-6),{i:Math.random()*SP.length|0})}}
+      const s=Math.abs(Math.sin(p.t)),fl=Math.pow(s,6),r=p.r*(3.2+fl*2.2);
+      cx.globalAlpha=.55+.45*s;cx.drawImage(SP[p.i],p.x-r,p.y-r,r*2,r*2);
+      if(p.star||fl>.55){const L=p.r*(5+fl*7);cx.globalAlpha=.35+.65*fl;cx.drawImage(RAY,p.x-L,p.y-L,L*2,L*2)}
     }
-    cx.globalAlpha=1;cx.shadowBlur=0;extra*=.94;requestAnimationFrame(dibujar);
+    cx.globalAlpha=1;extra*=.94;requestAnimationFrame(dibujar);
   }
   dibujar();
 })();
