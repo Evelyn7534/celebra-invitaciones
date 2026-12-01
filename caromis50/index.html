@@ -157,6 +157,47 @@
   #toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:var(--tinta);color:#fff;font-size:.84rem;padding:11px 18px;border-radius:999px;opacity:0;transition:all .3s;z-index:60;pointer-events:none}
   #toast.show{opacity:1;transform:translate(-50%,0)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+  /* ===== Legibilidad: textos más grandes y con más contraste ===== */
+  :root{--rosa2:#B26473;--gris:#5E4A4F;--tinta:#3B2B30;--linea:rgba(160,88,100,.5)}
+  body{font-weight:400}
+  #fondo::before{opacity:.45}
+  .kick{font-size:.86rem;font-weight:500;letter-spacing:.3em;color:var(--rosa2)}
+  .tit{font-size:2.9rem;font-weight:400;color:var(--tinta)}
+  .lead{font-size:1.38rem;line-height:1.55;color:var(--gris)}
+  .regalos .lead,.dress .lead{color:var(--tinta)}
+  .regalos .tit{font-size:3.1rem}
+  .p-50{font-size:15rem;filter:drop-shadow(0 8px 16px rgba(150,80,92,.28)) brightness(1.04) contrast(1.12)}
+  .portada .kick{font-size:1rem;letter-spacing:.28em}
+  .p-baja{font-size:.72rem;color:var(--gris)}
+  .para{font-size:1.25rem}
+  .frase blockquote{font-size:1.7rem;font-weight:400}
+  .fecha > .kick{font-size:1rem}
+  .tira{max-width:350px}
+  .tira span{font-size:.92rem;font-weight:500;color:var(--tinta);letter-spacing:.26em;border-color:var(--rosa2)}
+  .tira b{font-size:6.8rem;font-weight:400;filter:drop-shadow(0 6px 12px rgba(150,80,92,.3)) brightness(1.08) contrast(1.15)}
+  .tira em{font-size:1.8rem;color:var(--tinta)}
+  .cd div{width:78px}
+  .cd b{font-size:2.7rem;font-weight:400;color:var(--tinta)}
+  .cd small{font-size:.66rem;font-weight:500;color:var(--gris)}
+  .btn{font-size:.86rem;font-weight:500;padding:18px 34px;letter-spacing:.2em}
+  .btn svg{width:18px;height:18px}
+  .tarjeta{background:rgba(255,255,255,.8)}
+  .tarjeta .hora{font-size:.88rem;font-weight:500}
+  .tarjeta h3{font-size:2.2rem;color:var(--tinta)}
+  .tarjeta p{font-size:1.28rem;color:var(--gris)}
+  .dato small{font-size:.72rem;font-weight:500}
+  .dato b{font-size:1.1rem;color:var(--tinta)}
+  .copiar{font-size:.72rem;padding:11px 15px}
+  .rsvp > .kick{font-size:1rem}
+  .form{background:rgba(255,255,255,.82)}
+  .form label{font-size:.76rem;font-weight:500}
+  .chips button{font-size:1.05rem;font-weight:400;padding:13px 19px}
+  .form input,.form textarea{font-size:1.05rem;font-weight:400}
+  .cierre .lead{color:var(--tinta)}
+  .p-50,.tira b,.p-nom,.e-nom,.cierre .te{background-image:linear-gradient(115deg,#7E3C4A 0%,#A9636E 20%,#D9A097 38%,#EBC1B4 46%,#C07C80 58%,#93505C 76%,#BE8382 100%);background-size:220% 100%}
+  .form .btn{letter-spacing:.12em;padding:18px 20px}
+  .cierre .te{-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 7s ease-in-out infinite}
 </style>
 </head>
 <body class="cerrada">
@@ -324,7 +365,7 @@ const CONFIG = {
   tick(); setInterval(tick, 1000);
 
   /* fondo degradé que cambia con el scroll: perla → rosa → champagne → rosa → perla */
-  const stops = [[251,245,243],[248,228,232],[244,233,224],[246,222,227],[250,238,236],[251,245,243]];
+  const stops = [[253,249,248],[251,240,242],[250,244,239],[251,239,241],[252,246,245],[253,249,248]];
   const fondo = $('fondo');
   function pintar(){
     const max = document.documentElement.scrollHeight - innerHeight; const p = max > 0 ? Math.min(1, scrollY / max) : 0;
