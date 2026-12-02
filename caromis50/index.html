@@ -7,7 +7,7 @@
 <meta name="description" content="Te invito a celebrar mis 50.">
 <meta property="og:title" content="Caro · Mis 50">
 <meta property="og:description" content="Te invito a celebrar mis 50 💗">
-<meta property="og:image" content="../images/caro50/flores.webp">
+<meta property="og:image" content="../images/caro50/globos.webp">
 <meta name="theme-color" content="#FBF5F3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&family=Corinthia:wght@400;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -198,16 +198,102 @@
   .p-50,.tira b,.p-nom,.e-nom,.cierre .te{background-image:linear-gradient(115deg,#7E3C4A 0%,#A9636E 20%,#D9A097 38%,#EBC1B4 46%,#C07C80 58%,#93505C 76%,#BE8382 100%);background-size:220% 100%}
   .form .btn{letter-spacing:.12em;padding:18px 20px}
   .cierre .te{-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 7s ease-in-out infinite}
+  /* ===== v3 festiva: blanco, dorado y rosa con globos ===== */
+  body,#fondo{background-color:#fff}
+  #fondo::before{opacity:.18}
+  .foil-oro,.p-50,.tira b{background-image:linear-gradient(115deg,#7A5714 0%,#A87C22 18%,#D9B04E 34%,#F6DE8E 45%,#DDB453 56%,#A37722 72%,#CFA544 88%,#83601A 100%)!important;background-size:220% 100%}
+  .p-50{filter:drop-shadow(0 8px 16px rgba(170,128,40,.32)) brightness(1.03)!important}
+  .tira b{filter:drop-shadow(0 6px 12px rgba(170,128,40,.3))!important}
+  .p-nom{font-size:9.6rem!important;line-height:1.05!important;margin-bottom:6px}
+  .e-nom{font-size:7.4rem}
+  .p-flores{right:-18px!important;top:10px!important;width:190px!important;transform:rotate(10deg)!important;filter:drop-shadow(0 18px 22px rgba(200,120,130,.25))!important}
+  .p-rama{left:-22px!important;bottom:18px!important;width:118px!important;transform:rotate(-12deg) scaleX(-1)!important;filter:drop-shadow(0 16px 20px rgba(200,120,130,.22))}
+  .e-flores{width:190px}
+  .dest{position:absolute;z-index:1;font-size:1.2rem;color:#E2B75A;text-shadow:0 0 10px rgba(255,214,120,.9);animation:titila 2.6s ease-in-out infinite}
+  @keyframes titila{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+  .frase .flor-s{width:150px!important;transform:rotate(-6deg)!important}
+  .tarjeta .flor-t{width:84px!important;right:-18px!important;top:-48px!important;transform:rotate(12deg)!important}
+  .ico-dress{display:block;width:150px;margin:0 auto 10px}
+  .cierre-img{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:0 auto -6px}
+  .cierre-img img{width:150px;filter:drop-shadow(0 14px 18px rgba(200,140,90,.22))}
+  .cierre-img img+img{width:130px;margin-left:-20px}
+  .petalo{border-radius:2px!important;width:8px!important;height:12px!important;opacity:.85}
+  .petalo.c0{background:linear-gradient(135deg,#F7DE8E,#C9993A)!important}
+  .petalo.c1{background:linear-gradient(135deg,#FFD3DE,#EE93AA)!important;border-radius:50%!important;width:9px!important;height:9px!important}
+  .petalo.c2{background:linear-gradient(135deg,#FFF6DA,#E8C77E)!important;width:5px!important;height:14px!important}
+  .btn.oro,.chips button.on,.firma #quiero{background:linear-gradient(115deg,#A97F2A,#D8B45A 45%,#B3882F)!important}
+  /* ===== v4: globos grandes de fondo, oro rosa ===== */
+  .p-50,.tira b{background-image:linear-gradient(115deg,#7E3C4A 0%,#A9636E 20%,#D9A097 38%,#F3CFC4 46%,#C07C80 58%,#93505C 76%,#BE8382 100%)!important;background-size:220% 100%}
+  .p-50{filter:drop-shadow(0 8px 16px rgba(150,80,92,.28))!important}
+  .tira b{filter:drop-shadow(0 6px 12px rgba(150,80,92,.28))!important}
+  .btn.oro,.chips button.on,.firma #quiero{background:linear-gradient(115deg,#9B5A64,#C78C88 45%,#A8666F)!important}
+  .portada{justify-content:flex-end!important;padding:0 20px 84px!important}
+  .p-fondo{position:absolute;left:50%;top:-3%;width:124%;max-width:600px;transform:translateX(-50%);z-index:0;pointer-events:none;animation:flota 8s ease-in-out infinite;filter:drop-shadow(0 26px 34px rgba(200,110,130,.25))}
+  .portada::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.82) 30%,#fff 55%)}
+  .p-in{position:relative;z-index:2}
+  .p-nom{font-size:8.6rem!important;margin-bottom:2px;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 6px 14px rgba(150,80,92,.25))!important}
+  .p-50{font-size:13.5rem!important}
+  .p-baja{z-index:2}
+  #entrada{justify-content:flex-end!important;padding-bottom:12vh}
+  .e-fondo{position:absolute;left:50%;top:-4%;width:130%;max-width:620px;transform:translateX(-50%);animation:flota 8s ease-in-out infinite;filter:drop-shadow(0 26px 34px rgba(200,110,130,.28))}
+  #entrada::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.85) 32%,#fff 60%);pointer-events:none}
+  #entrada > :not(.e-fondo){position:relative;z-index:2}
+  .e-nom{font-size:7.8rem!important}
+  .dest{color:#E8A7A6!important;text-shadow:0 0 10px rgba(255,190,200,.9)!important;z-index:2!important}
+  .petalo.c0{background:linear-gradient(135deg,#FFE0E8,#F2A9BC)!important}
+  .petalo.c2{background:linear-gradient(135deg,#FFF3E6,#EBC9A9)!important}
+  .tarjeta .flor-t{width:108px!important;top:-58px!important;right:-26px!important}
+  .cierre-img img{width:220px}
+  .cierre-img img+img{width:120px;margin-left:-40px}
+  .p-fondo{top:-11%!important;width:118%!important}
+  .portada::after{height:68%!important;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 26%,#fff 44%)!important}
+  .e-fondo{top:-12%!important;width:122%!important}
+  #entrada{padding-bottom:7vh!important}
+  #entrada::after{height:62%!important;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.92) 28%,#fff 48%)!important}
+  /* ===== v5 ===== */
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  /* entrada: globos arriba y abajo, "Caro" protagonista */
+  #entrada{justify-content:center!important;padding:0 0 4vh!important;gap:0!important;overflow:hidden}
+  #entrada::after{height:auto!important;top:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0) 26%,rgba(255,255,255,.92) 40%,#fff 48%,#fff 58%,rgba(255,255,255,.9) 66%,rgba(255,255,255,0) 80%)!important}
+  .e-fondo{top:-20%!important;width:120%!important}
+  .e-fondo2{position:absolute;left:50%;bottom:-30%;width:112%;max-width:600px;transform:translateX(-50%) scaleX(-1);animation:flota 9s ease-in-out infinite reverse;filter:drop-shadow(0 -10px 30px rgba(200,110,130,.2));pointer-events:none}
+  .e-fondo,.e-fondo2{transition:transform 1.4s cubic-bezier(.5,0,.3,1),opacity 1.4s ease}
+  #entrada .kick{font-size:.95rem!important}
+  .e-nom{font-size:10.5rem!important;line-height:1.08!important;margin:2px 0 18px;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 8px 18px rgba(150,80,92,.3))}
+  #entrada.abre .e-fondo{transform:translate(-50%,-75%) rotate(-8deg) scale(1.15)!important;opacity:0;animation:none}
+  #entrada.abre .e-fondo2{transform:translate(-50%,75%) scaleX(-1) rotate(8deg) scale(1.15)!important;opacity:0;animation:none}
+  #entrada.abre > p,#entrada.abre > button{opacity:0;transform:scale(.92);transition:all .6s ease}
+  #entrada{transition:opacity .9s ease .5s,visibility 0s 1.4s!important}
+  /* portada: mis 50 protagonista entre globos */
+  .portada{justify-content:center!important;padding:0 20px!important}
+  .portada::after{top:0;height:auto!important;background:linear-gradient(180deg,rgba(255,255,255,0) 22%,rgba(255,255,255,.9) 34%,#fff 42%,#fff 64%,rgba(255,255,255,.88) 72%,rgba(255,255,255,0) 84%)!important}
+  .p-fondo{top:-24%!important;width:116%!important}
+  .p-fondo2{position:absolute;left:50%;bottom:-34%;width:108%;max-width:580px;transform:translateX(-50%) scaleX(-1);z-index:0;pointer-events:none;animation:flota 10s ease-in-out infinite reverse;filter:drop-shadow(0 -10px 30px rgba(200,110,130,.2))}
+  body.abierta .p-fondo{animation:sube 1.8s cubic-bezier(.2,.8,.2,1) both,flota 8s ease-in-out 1.8s infinite}
+  body.abierta .p-fondo2{animation:sube2 2s cubic-bezier(.2,.8,.2,1) both,flota 10s ease-in-out 2s infinite reverse}
+  @keyframes sube{0%{transform:translate(-50%,40%) rotate(4deg) scale(.9);opacity:0}60%{opacity:1}100%{transform:translate(-50%,0) rotate(0) scale(1)}}
+  @keyframes sube2{0%{transform:translate(-50%,50%) scaleX(-1) rotate(-4deg);opacity:0}100%{transform:translate(-50%,0) scaleX(-1) rotate(0)}}
+  .portada .kick{font-size:1.05rem!important;margin-top:40px}
+  .p-mis2{font-family:var(--firma);font-size:5.6rem;line-height:1;margin:8px 0 -34px;padding:0 10px}
+  .p-50{font-size:14rem!important;line-height:.95!important}
+  .p-baja{bottom:18px!important}
+  .frase .nofaltes{display:inline-block;margin-top:10px;font-style:italic;font-weight:500;color:var(--rosa2)}
+  /* v5b: zona central limpia para leer */
+  #entrada .e-fondo2{z-index:0!important;position:absolute!important}
+  .e-fondo{top:-24%!important;width:108%!important}
+  .e-fondo2{bottom:-20%!important;width:104%!important}
+  #entrada::after{z-index:1;background:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.9) 40%,#fff 46%,#fff 62%,rgba(255,255,255,.7) 68%,rgba(255,255,255,0) 74%)!important}
+  #entrada .kick{color:#9A5A6A!important;letter-spacing:.32em}
 </style>
 </head>
 <body class="cerrada">
 <div id="fondo"></div>
 <div id="petalos" aria-hidden="true"></div>
 <div id="entrada">
-  <img class="e-flores" src="../images/caro50/flores.webp" alt="">
-  <p class="kick">Tenés una invitación</p>
+  <img class="e-fondo" src="../images/caro50/globos-grande.webp" alt="">
+  <img class="e-fondo2" src="../images/caro50/globos-grande.webp" alt="">
+  <p class="kick">Tenés una invitación de</p>
   <p class="e-nom foil">Caro</p>
-  <p class="e-50">mis 50</p>
   <button class="btn oro" id="abrir">Abrir invitación ♪</button>
   <p class="e-para" id="e-para"></p>
 </div>
@@ -215,13 +301,16 @@
 <main>
   <!-- PORTADA -->
   <section class="portada">
-    <img class="p-flores" src="../images/caro50/flores.webp" alt="">
-    <img class="p-rama" src="../images/caro50/rama.webp" alt="">
+    <img class="p-fondo" src="../images/caro50/globos-grande.webp" alt="">
+    <img class="p-fondo2" src="../images/caro50/globos-grande.webp" alt="">
+    
+    <span class="dest" style="left:16%;top:18%">✦</span><span class="dest" style="right:22%;top:34%;animation-delay:-1.2s">✦</span><span class="dest" style="left:12%;top:58%;animation-delay:-.6s;font-size:.9rem">✦</span><span class="dest" style="right:14%;top:70%;animation-delay:-2s">✦</span><span class="dest" style="left:46%;top:10%;animation-delay:-1.6s;font-size:.8rem">✦</span>
     <div class="p-in">
-      <h1 class="p-nom foil rv" id="nombre"></h1>
-      <div class="orla rv d1" style="margin-top:6px"><i></i></div>
-      <p class="kick rv d1" style="margin-top:22px">Te invito a celebrar mis</p>
-      <p class="p-50 foil rv d2">50</p>
+      <h1 class="sr" id="nombre"></h1>
+      <p class="kick rv">Te invito a celebrar</p>
+      <p class="p-mis2 foil rv d1">mis</p>
+      <p class="p-50 foil rv d1">50</p>
+      <div class="orla rv d2" style="margin-top:4px"><i></i></div>
       <p class="para rv d3" id="para"></p>
     </div>
     <p class="p-baja">Deslizá<span></span></p>
@@ -229,7 +318,7 @@
 
   <!-- FRASE -->
   <section class="frase">
-    <img class="flor-s rv" src="../images/caro50/flores.webp" alt="">
+    <img class="flor-s rv" src="../images/caro50/champagne.webp" alt="">
     <blockquote class="rv d1" id="frase"></blockquote>
     <div class="orla rv d2"><i></i></div>
   </section>
@@ -248,7 +337,6 @@
     <p class="kick rv">Dónde</p>
     <h2 class="tit rv d1">Te espero <em>en</em></h2>
     <div class="tarjeta rv d2">
-      <img class="flor-t" src="../images/caro50/flores.webp" alt="">
       <p class="hora" id="l-hora"></p>
       <h3 id="l-nombre"></h3>
       <p id="l-dir"></p>
@@ -259,7 +347,7 @@
 
   <!-- DRESS CODE -->
   <section class="dress">
-    <svg class="ico rv" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="24" cy="17" r="6"/><path d="M24 5v3M24 26v3M12 17h3M33 17h3M15.5 8.5l2 2M30.5 23.5l2 2M32.5 8.5l-2 2M17.5 23.5l-2 2M6 36c3 0 3-2.5 6-2.5s3 2.5 6 2.5 3-2.5 6-2.5 3 2.5 6 2.5 3-2.5 6-2.5 3 2.5 6 2.5M6 42c3 0 3-2.5 6-2.5s3 2.5 6 2.5 3-2.5 6-2.5 3 2.5 6 2.5 3-2.5 6-2.5 3 2.5 6 2.5"/></svg>
+    <img class="ico-dress rv" src="../images/caro50/dress-rosa.webp" alt="">
     <p class="kick rv">Dress code · Pileta</p>
     <h2 class="tit rv d1" id="dress-t"></h2>
     <p class="lead rv d2" id="dress-x"></p>
@@ -272,7 +360,7 @@
     <p class="kick rv" style="margin-top:20px">Regalos</p>
     <h2 class="tit rv d1">Tu presencia <em>es mi regalo</em></h2>
     <p class="lead rv d2">Si además querés hacerme un obsequio, te dejo mis datos.</p>
-    <button class="btn rv d2" id="ver-datos">Ver datos</button>
+    <button class="btn oro rv d2" id="ver-datos">Ver datos</button>
     <div class="datos" id="datos"><div class="datos-in">
       <div class="dato"><div><small>Alias</small><b id="d-alias"></b></div><button class="copiar" data-c="d-alias">Copiar</button></div>
       <div class="dato"><div><small>Titular</small><b id="d-titular"></b></div></div>
@@ -299,9 +387,9 @@
 
   <!-- CIERRE -->
   <section class="cierre">
-    <img class="flores-c rv" src="../images/caro50/flores.webp" alt="">
+    <div class="cierre-img rv"><img src="../images/caro50/globos-grande.webp" alt=""><img src="../images/caro50/champagne.webp" alt=""></div>
     <p class="te rv d1">¡Te espero!</p>
-    <p class="lead rv d2">Gracias por ser parte de mi historia 🌸</p>
+    <p class="lead rv d2">Gracias por ser parte de mi historia</p>
   </section>
 </main>
 
@@ -329,7 +417,7 @@ const CONFIG = {
   direccion: "Grand Bourg, Buenos Aires",
   mapa: "https://www.google.com/maps/search/?api=1&query=Pablo+Areguat%C3%AD+1859,+Grand+Bourg,+Buenos+Aires",
   mapaEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3288.8928418225073!2d-58.7252701239323!3d-34.48024257299874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bca28ed1579e47%3A0x3fedc998108d41eb!2sPablo%20Areguati%201859%2C%20B1615IPI%20Grand%20Bourg%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1796168881291!5m2!1ses!2sar",
-  frase: "Cincuenta años de <b>historias</b>, de amores, de risas y aprendizajes.<br>Quiero celebrarlos con quienes hicieron que cada uno valga la pena.",
+  frase: "La vida es un camino de <b>aprendizajes</b>, encuentros y momentos que se vuelven eternos.<br>Hoy celebro toda la vida y todo lo que aún está por venir.<br><b class=\"nofaltes\">¡No podés faltar!</b>",
   dressT: "Fresco y de verano",
   dressX: "Desde las 17 hs se habilita la pileta: ¡traé tu traje de baño! 👙",
   alias: "Mamacarola13",
@@ -365,7 +453,7 @@ const CONFIG = {
   tick(); setInterval(tick, 1000);
 
   /* fondo degradé que cambia con el scroll: perla → rosa → champagne → rosa → perla */
-  const stops = [[253,249,248],[251,240,242],[250,244,239],[251,239,241],[252,246,245],[253,249,248]];
+  const stops = [[255,255,255],[255,249,250],[255,252,246],[255,249,250],[255,253,250],[255,255,255]];
   const fondo = $('fondo');
   function pintar(){
     const max = document.documentElement.scrollHeight - innerHeight; const p = max > 0 ? Math.min(1, scrollY / max) : 0;
@@ -377,8 +465,8 @@ const CONFIG = {
 
   /* pétalos (pocos y lentos, para que se vea fino) */
   const pet = $('petalos');
-  for (let i = 0; i < 9; i++){
-    const e = document.createElement('i'); e.className = 'petalo';
+  for (let i = 0; i < 22; i++){
+    const e = document.createElement('i'); e.className = 'petalo c' + (i % 3);
     const s = 8 + Math.random() * 9;
     e.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + (s * .85) + 'px;animation-duration:' + (14 + Math.random() * 12) + 's;animation-delay:' + (-Math.random() * 20) + 's;--dx:' + (Math.random() * 120 - 60) + 'px;--r:' + (180 + Math.random() * 360) + 'deg;opacity:' + (.45 + Math.random() * .35);
     pet.appendChild(e);
@@ -399,7 +487,7 @@ const CONFIG = {
   audio.play().then(() => {}, () => {});           // si el navegador lo permite, ya empieza
   $('abrir').addEventListener('click', () => {
     if (C.cancion) { audio.currentTime = audio.currentTime || 0; audio.play().catch(()=>{}); }
-    $('entrada').classList.add('fin'); document.body.classList.remove('cerrada');
+    $('entrada').classList.add('abre'); setTimeout(() => $('entrada').classList.add('fin'), 900); document.body.classList.remove('cerrada'); document.body.classList.add('abierta');
     document.querySelectorAll('.portada .rv').forEach(el => { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); });
   });
 
