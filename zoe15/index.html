@@ -408,11 +408,11 @@ const C = {
   fechaISO: "2026-12-19T18:30:00-03:00", fechaLarga: "Sábado 19 de diciembre de 2026",
   lugares: [
     { tipo: "Misa", hora: "18:30 hs", nombre: "Parroquia San Antonio de Padua", dir: "", mapa: "https://www.google.com/maps/search/?api=1&query=Parroquia+San+Antonio+de+Padua" },
-    { tipo: "Fiesta", hora: "A continuación · hasta las 5 hs", nombre: "Complejo Municipal", dir: "", mapa: "https://www.google.com/maps/search/?api=1&query=Complejo+Municipal" }
+    { tipo: "Fiesta", hora: "A continuación", nombre: "Complejo Municipal", dir: "Hasta las 5 hs", mapa: "https://www.google.com/maps/search/?api=1&query=Complejo+Municipal" }
   ],
   frase1: "“Los sueños tienen momentos especiales,<br>y este es uno de ellos.<br>Me encantaría que formes parte de él.”",
   frase2: "Me hará muy feliz contar con tu compañía<br>en este día tan especial.",
-  fotos: [ { src: "", texto: "De bebé" }, { src: "", texto: "Creciendo" }, { src: "", texto: "Hoy" } ],
+  fotos: [ { src: "../images/zoe15/foto-bebe.webp", full: "../images/zoe15/foto-bebe-full.webp", texto: "De bebé" }, { src: "../images/zoe15/foto-creciendo.webp", full: "../images/zoe15/foto-creciendo-full.webp", texto: "Creciendo" }, { src: "../images/zoe15/foto-hoy.webp", full: "../images/zoe15/foto-hoy-full.webp", texto: "Hoy" } ],
   fraseFotos: "De mis primeros pasos a mis 15 🦋",
   playlist: "https://open.spotify.com/playlist/6pwto3WT3SkoiDjVbBxla8",
   confirmarAntes: "Confirmá antes del 12 de diciembre 🦋",
@@ -436,7 +436,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* datos */
 $('frase1').innerHTML = C.frase1; $('frase2').innerHTML = C.frase2;
 $('l-fecha').textContent = C.fechaLarga;
-$('lugares').innerHTML = C.lugares.map(l => `<div class="lugar"><span class="hora">${l.tipo.toUpperCase()} · ${l.hora}</span><p class="dato">${l.nombre}${l.dir ? `<small>${l.dir}</small>` : ''}</p><a class="btn" href="${l.mapa}" target="_blank" rel="noopener" style="margin-top:14px">Cómo llegar 🦋</a></div>`).join('');
+$('lugares').innerHTML = C.lugares.map(l => `<div class="lugar"><span class="hora">${l.tipo.toUpperCase()} · ${l.hora}</span><p class="dato">${l.nombre}${l.dir ? `<small>${l.dir}</small>` : ''}</p></div>`).join('');
 $('rsvp-lim').textContent = C.confirmarAntes;
 $('playlist').href = C.playlist;
 if (C.aliasRegalo) { $('regalo-alias').hidden = false; $('g-alias').textContent = C.aliasRegalo; $('g-tit').textContent = C.titularRegalo ? 'Titular: ' + C.titularRegalo : ''; }
@@ -536,7 +536,7 @@ $('quiero').href = 'https://wa.me/5491136218114?text=' + encodeURIComponent('¡H
 /* tira de fotos */
 const t = $('tira');
 t.innerHTML = `<h3>${C.corto} ✦ mis 15</h3>` + C.fotos.map((f, i) =>
-  `<button type="button" class="foto" data-src="${f.src}"><div class="img ${f.src ? '' : 'ph'}" ${f.src ? `style="background-image:url('${f.src}')"` : ''}></div><i>${f.texto}</i>${i === 2 ? '<img class="mar" src="../images/zoe15/mar1.webp" alt="">' : ''}</button>`).join('') + `<p>${C.fraseFotos}</p>`;
+  `<button type="button" class="foto" data-src="${f.full || f.src}"><div class="img ${f.src ? '' : 'ph'}" ${f.src ? `style="background-image:url('${f.src}')"` : ''}></div><i>${f.texto}</i>${i === 2 ? '<img class="mar" src="../images/zoe15/mar1.webp" alt="">' : ''}</button>`).join('') + `<p>${C.fraseFotos}</p>`;
 t.addEventListener('click', e => {
   const f = e.target.closest('.foto'); if (!f) return;
   $('zoom').innerHTML = `<div class="img ${f.dataset.src ? '' : 'ph'}" ${f.dataset.src ? `style="background-image:url('${f.dataset.src}')"` : ''}></div>`;
