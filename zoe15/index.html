@@ -203,9 +203,16 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
 .tv-op button.mal{border-color:#F0A08A;background:rgba(240,140,110,.16)}
 .tv-op button:disabled{cursor:default}
 .tv-res{font-family:var(--serif);font-size:4rem;line-height:1;color:var(--oro);text-shadow:0 0 20px rgba(255,214,140,.7)}
-.lugares{display:grid;gap:16px;margin-top:8px}
-.lugar{padding:20px 16px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-.lugar .hora{display:inline-block;margin-bottom:8px;padding:5px 14px;border-radius:999px;background:rgba(244,213,141,.16);border:1px solid rgba(244,213,141,.45);color:var(--oro);font-size:.8rem;letter-spacing:.18em}
+.lugares{display:grid;gap:4px;margin-top:18px}
+.lugar{padding:6px 0}
+.l-gran{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,13vw,3.4rem);line-height:1.05;letter-spacing:.04em;font-variant-numeric:lining-nums;margin-top:4px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-items:center;margin-top:18px}
+.duo img{width:100%;max-width:130px;margin:0 auto;display:block;filter:drop-shadow(0 0 16px rgba(244,213,141,.45));animation:flota 3.6s ease-in-out infinite}
+.duo img.s2{animation-delay:-1.8s}
+.duo p{font-size:1rem;line-height:1.5;color:var(--suave)}
+.duo p.izq{text-align:left}.duo p.der{text-align:right}
+.duo p b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;color:var(--crema);margin-bottom:2px}
+.lugar .hora{display:inline-block;margin-bottom:8px;padding:5px 14px;border-radius:999px;background:rgba(244,213,141,.16);border:1px solid rgba(244,213,141,.45);color:var(--oro);font-size:.7rem;letter-spacing:.1em;white-space:nowrap}
 .campo select{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px;color:var(--crema);font:inherit;font-size:1rem;outline:none;appearance:none}
 .campo select option{color:#222}
 .chips.multi{flex-wrap:wrap}.chips.multi button{flex:1 1 40%}
@@ -286,9 +293,9 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
   <section>
     <div class="wrap vidrio rv">
       <img class="esq a titila" src="../images/zoe15/destellos-oro.webp" alt="" style="--d:2.2s">
-      <p class="kick">Dónde y cuándo</p>
-      <h2>Te espero <em>en</em></h2>
-      <p class="txt" id="l-fecha" style="margin-bottom:14px"></p>
+      <h2>¿Dónde y <em>cuándo?</em></h2>
+      <p class="l-gran oro">19 · 12 · 26</p>
+      <p class="txt" id="l-fecha"></p>
       <div class="lugares" id="lugares"></div>
     </div>
   </section>
@@ -339,8 +346,12 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
     <div class="wrap vidrio rv">
       <img class="corona" src="../images/zoe15/corona.webp" alt="" style="width:130px;margin:-74px auto 10px">
       <h2>Mesa de <em>regalos</em></h2>
-      <p class="txt">Tu presencia es el mejor regalo, pero si deseás sorprenderme con un detalle especial, será bien recibido con mucho cariño y gratitud 🤍</p>
-      <img src="../images/zoe15/regalo.webp" alt="Caja de regalo" class="regalo">
+      <div class="duo">
+        <img src="../images/zoe15/regalo.webp" alt="Caja de regalo">
+        <p class="izq"><b>Tu presencia es el mejor regalo</b></p>
+        <p class="der">Pero si deseás sorprenderme con un detalle especial, será bien recibido con mucho cariño y gratitud 🤍</p>
+        <img class="s2" src="../images/zoe15/sobre.webp" alt="Sobre">
+      </div>
       <div id="regalo-alias" hidden>
         <button class="btn" id="ver-regalo" style="margin-top:20px">Ver alias 🎁</button>
         <div class="datos-caja" id="caja-regalo"><small>Alias para regalo</small><p class="alias" id="g-alias"></p><p class="txt" id="g-tit" style="font-size:.9rem"></p>
@@ -361,8 +372,6 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
         <div class="campo"><label>¿Venís?</label><div class="chips" id="r-asis"><button type="button" class="on" data-v="si">¡Sí, voy! 🦋</button><button type="button" data-v="no">No puedo</button></div></div>
         <div id="r-si">
           <div class="campo"><label for="r-cant">¿Cuántos son? (contándote)</label><select id="r-cant"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-          <div class="campo"><label>Menú</label><div class="chips multi" id="r-menu"></div></div>
-          <div class="campo"><label for="r-obs">Algo que tengamos que saber</label><input id="r-obs" placeholder="Opcional (alergias, menú de cada acompañante…)"></div>
         </div>
         <button class="btn" type="submit" style="margin-top:22px;width:100%">Confirmar por WhatsApp</button>
       </form>
@@ -407,8 +416,8 @@ const C = {
   nombre: "Zoe Aylin", corto: "Zoe",
   fechaISO: "2026-12-19T18:30:00-03:00", fechaLarga: "Sábado 19 de diciembre de 2026",
   lugares: [
-    { tipo: "Misa", hora: "18:30 hs", nombre: "Parroquia San Antonio de Padua", dir: "", mapa: "https://www.google.com/maps/search/?api=1&query=Parroquia+San+Antonio+de+Padua" },
-    { tipo: "Fiesta", hora: "A continuación", nombre: "Complejo Municipal", dir: "Hasta las 5 hs", mapa: "https://www.google.com/maps/search/?api=1&query=Complejo+Municipal" }
+    { tipo: "Ceremonia religiosa", hora: "18:30 hs", nombre: "Iglesia San Antonio de Padua", dir: "San Antonio de los Cobres, Salta", mapa: "" },
+    { tipo: "Recepción", hora: "20:30 hs", nombre: "Complejo Municipal SAC", dir: "", mapa: "" }
   ],
   frase1: "“Los sueños tienen momentos especiales,<br>y este es uno de ellos.<br>Me encantaría que formes parte de él.”",
   frase2: "Me hará muy feliz contar con tu compañía<br>en este día tan especial.",
@@ -419,7 +428,7 @@ const C = {
   menus: ["Clásico", "Vegetariano", "Vegano", "Sin TACC"],
   aliasRegalo: "", titularRegalo: "",
   whatsappNumero: "5493875865524",
-  cancion: "../images/zoe15/cancion.mp3",
+  cancion: "../images/zoe15/cancion2.mp3",
   trivia: [
     { p: "¿Cuáles son mis colores favoritos?", o: ["Rosa y blanco", "Negro y rojo vino", "Azul y gris", "Violeta y negro"], ok: 1 },
     { p: "¿Cuál es mi comida favorita?", o: ["Milanesa con puré", "Pizza", "Pastel de papa", "Empanadas"], ok: 2 },
@@ -436,7 +445,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* datos */
 $('frase1').innerHTML = C.frase1; $('frase2').innerHTML = C.frase2;
 $('l-fecha').textContent = C.fechaLarga;
-$('lugares').innerHTML = C.lugares.map(l => `<div class="lugar"><span class="hora">${l.tipo.toUpperCase()} · ${l.hora}</span><p class="dato">${l.nombre}${l.dir ? `<small>${l.dir}</small>` : ''}</p></div>`).join('');
+$('lugares').innerHTML = C.lugares.map((l, i) => (i ? '<div class="sep">✦</div>' : '') + `<div class="lugar"><span class="hora">${l.tipo.toUpperCase()} · ${l.hora}</span><p class="dato">${l.nombre}${l.dir ? `<small>${l.dir}</small>` : ''}</p></div>`).join('');
 $('rsvp-lim').textContent = C.confirmarAntes;
 $('playlist').href = C.playlist;
 if (C.aliasRegalo) { $('regalo-alias').hidden = false; $('g-alias').textContent = C.aliasRegalo; $('g-tit').textContent = C.titularRegalo ? 'Titular: ' + C.titularRegalo : ''; }
@@ -581,13 +590,11 @@ $('copiar').onclick = async () => {
 
 /* confirmación con menú */
 let asiste = 'si', menu = C.menus[0];
-$('r-menu').innerHTML = C.menus.map((m, i) => `<button type="button" class="${i ? '' : 'on'}" data-v="${m}">${m}</button>`).join('');
-$('r-menu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; menu = b.dataset.v; [...$('r-menu').children].forEach(x => x.classList.toggle('on', x === b)); });
 $('r-asis').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; asiste = b.dataset.v; [...$('r-asis').children].forEach(x => x.classList.toggle('on', x === b)); $('r-si').hidden = asiste !== 'si'; });
 $('f-rsvp').addEventListener('submit', e => {
-  e.preventDefault(); const n = $('r-nom').value.trim(); if (!n) return; const obs = $('r-obs').value.trim();
+  e.preventDefault(); const n = $('r-nom').value.trim(); if (!n) return;
   window.open(wa(asiste === 'si'
-    ? `🦋 ¡Confirmo mi asistencia a los XV de ${C.nombre}!\n👤 ${n}\n👥 Somos: ${$('r-cant').value}\n🍽️ Menú: ${menu}${obs ? '\n📝 ' + obs : ''}`
+    ? `🦋 ¡Confirmo mi asistencia a los XV de ${C.nombre}!\n👤 ${n}\n👥 Somos: ${$('r-cant').value}`
     : `💫 No voy a poder ir a los XV de ${C.nombre}.\n👤 ${n}`), '_blank');
 });
 
