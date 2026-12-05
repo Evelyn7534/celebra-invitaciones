@@ -205,6 +205,10 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
 .tv-res{font-family:var(--serif);font-size:4rem;line-height:1;color:var(--oro);text-shadow:0 0 20px rgba(255,214,140,.7)}
 .lugares{display:grid;gap:4px;margin-top:18px}
 .lugar{padding:6px 0}
+.frase .f1{display:block;font-style:normal;font-size:clamp(1.7rem,7.6vw,2.2rem);line-height:1.2}
+.frase .f2{display:block;font-family:var(--script);font-style:normal;font-size:clamp(2.5rem,11.5vw,3.3rem);line-height:1.15;margin:10px 0 12px}
+.frase .f3{display:block;font-size:clamp(1.3rem,5.8vw,1.5rem);color:var(--crema)}
+.lugar .hh{font-family:var(--serif);font-weight:500;font-size:2.2rem;line-height:1;font-variant-numeric:lining-nums;margin:-2px 0 8px}
 .l-gran{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,13vw,3.4rem);line-height:1.05;letter-spacing:.04em;font-variant-numeric:lining-nums;margin-top:4px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-items:center;margin-top:18px}
 .duo img{width:100%;max-width:130px;margin:0 auto;display:block;filter:drop-shadow(0 0 16px rgba(244,213,141,.45));animation:flota 3.6s ease-in-out infinite}
@@ -212,7 +216,7 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
 .duo p{font-size:1rem;line-height:1.5;color:var(--suave)}
 .duo p.izq{text-align:left}.duo p.der{text-align:right}
 .duo p b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;color:var(--crema);margin-bottom:2px}
-.lugar .hora{display:inline-block;margin-bottom:8px;padding:5px 14px;border-radius:999px;background:rgba(244,213,141,.16);border:1px solid rgba(244,213,141,.45);color:var(--oro);font-size:.7rem;letter-spacing:.1em;white-space:nowrap}
+.lugar .hora{display:inline-block;margin-bottom:8px;padding:5px 14px;border-radius:999px;background:rgba(244,213,141,.16);border:1px solid rgba(244,213,141,.45);color:var(--oro);font-size:.8rem;letter-spacing:.16em;white-space:nowrap}
 .campo select{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px;color:var(--crema);font:inherit;font-size:1rem;outline:none;appearance:none}
 .campo select option{color:#222}
 .chips.multi{flex-wrap:wrap}.chips.multi button{flex:1 1 40%}
@@ -419,7 +423,7 @@ const C = {
     { tipo: "Ceremonia religiosa", hora: "18:30 hs", nombre: "Iglesia San Antonio de Padua", dir: "San Antonio de los Cobres, Salta", mapa: "" },
     { tipo: "Recepción", hora: "20:30 hs", nombre: "Complejo Municipal SAC", dir: "", mapa: "" }
   ],
-  frase1: "“Los sueños tienen momentos especiales,<br>y este es uno de ellos.<br>Me encantaría que formes parte de él.”",
+  frase1: "<span class='f1'>Los sueños tienen<br>momentos especiales,</span><span class='f2 oro'>y este es uno de ellos</span><span class='f3'>Me encantaría que formes parte de él.</span>",
   frase2: "Me hará muy feliz contar con tu compañía<br>en este día tan especial.",
   fotos: [ { src: "../images/zoe15/foto-bebe.webp", full: "../images/zoe15/foto-bebe-full.webp", texto: "De bebé" }, { src: "../images/zoe15/foto-creciendo.webp", full: "../images/zoe15/foto-creciendo-full.webp", texto: "Creciendo" }, { src: "../images/zoe15/foto-hoy.webp", full: "../images/zoe15/foto-hoy-full.webp", texto: "Hoy" } ],
   fraseFotos: "De mis primeros pasos a mis 15 🦋",
@@ -445,7 +449,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* datos */
 $('frase1').innerHTML = C.frase1; $('frase2').innerHTML = C.frase2;
 $('l-fecha').textContent = C.fechaLarga;
-$('lugares').innerHTML = C.lugares.map((l, i) => (i ? '<div class="sep">✦</div>' : '') + `<div class="lugar"><span class="hora">${l.tipo.toUpperCase()} · ${l.hora}</span><p class="dato">${l.nombre}${l.dir ? `<small>${l.dir}</small>` : ''}</p></div>`).join('');
+$('lugares').innerHTML = C.lugares.map((l, i) => (i ? '<div class="sep">✦</div>' : '') + `<div class="lugar"><span class="hora">${l.tipo.toUpperCase()}</span><p class="hh oro">${l.hora}</p><p class="dato">${l.nombre}${l.dir ? `<small>${l.dir}</small>` : ''}</p></div>`).join('');
 $('rsvp-lim').textContent = C.confirmarAntes;
 $('playlist').href = C.playlist;
 if (C.aliasRegalo) { $('regalo-alias').hidden = false; $('g-alias').textContent = C.aliasRegalo; $('g-tit').textContent = C.titularRegalo ? 'Titular: ' + C.titularRegalo : ''; }
