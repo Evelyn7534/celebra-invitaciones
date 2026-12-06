@@ -181,6 +181,12 @@ footer.cmini{position:relative;z-index:2;display:flex;flex-direction:column;alig
 .cmini .cf-redes{display:flex;gap:14px}
 .cmini .cf-redes a{width:30px;height:30px;border-radius:50%;border:1px solid rgba(244,213,141,.4);display:flex;align-items:center;justify-content:center;color:rgba(240,244,238,.8)}
 .cmini .cf-redes svg{width:14px;height:14px}
+.qr-caja{display:none;margin-top:20px}
+.qr-caja.on{display:block;animation:aparece .5s ease}
+.qr-in{position:relative;width:min(230px,70vw);margin:0 auto;padding:16px;background:#FFF8EC;border-radius:22px;box-shadow:0 0 0 2px #F4D58D,0 0 0 7px rgba(244,213,141,.25),0 0 30px rgba(244,213,141,.45)}
+.qr-in img.qr{display:block;width:100%;height:auto;image-rendering:pixelated}
+.qr-logo{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#FFF8EC;box-shadow:0 0 0 2px #F4D58D;display:flex;align-items:center;justify-content:center}
+.qr-logo img{width:32px}
 .plata{color:#E4E8EE;text-shadow:0 0 10px rgba(220,230,240,.6),0 2px 6px rgba(0,0,0,.6)}
 .corona{display:block;margin:0 auto;width:110px;filter:drop-shadow(0 0 12px rgba(244,213,141,.7));animation:flota 3.4s ease-in-out infinite}
 .corona .gema{animation:titila 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
@@ -377,7 +383,8 @@ footer.cmini{position:relative;z-index:2;display:flex;flex-direction:column;alig
       <p class="kick">Álbum de la noche</p>
       <h2>Compartí <em>tus fotos</em></h2>
       <p class="txt">Subí tus fotos y videos de la fiesta a mi álbum compartido. En las mesas vas a encontrar el código QR 📸</p>
-      <a class="btn" id="album" target="_blank" rel="noopener" style="margin-top:20px">Subir mis fotos 📸</a>
+      <div class="botones"><a class="btn" id="album" target="_blank" rel="noopener">Subir mis fotos 📸</a><button class="btn lila" id="ver-qr">Ver QR</button></div>
+      <div class="qr-caja" id="qr-caja"><div class="qr-in"><img class="qr" src="../images/zoe15/qr-album.svg" alt="Código QR del álbum de fotos"><span class="qr-logo"><img src="../images/zoe15/mar1.webp" alt=""></span></div><p class="txt" style="font-size:.85rem;margin-top:10px">Escanealo con la cámara del celu 📷</p></div>
     </div>
   </section>
 
@@ -463,6 +470,7 @@ $('l-fecha').textContent = C.fechaLarga;
 $('lugares').innerHTML = C.lugares.map((l, i) => (i ? '<div class="sep">✦</div>' : '') + `<div class="lugar"><span class="hora">${l.tipo.toUpperCase()}</span><p class="hh oro">${l.hora}</p><p class="dato">${l.nombre}${l.dir ? `<small>${l.dir}</small>` : ''}</p></div>`).join('');
 $('rsvp-lim').textContent = C.confirmarAntes;
 $('playlist').href = C.playlist; $('album').href = C.album;
+$('ver-qr').onclick = () => { const on = $('qr-caja').classList.toggle('on'); $('ver-qr').textContent = on ? 'Ocultar QR' : 'Ver QR'; };
 if (C.aliasRegalo) { $('regalo-alias').hidden = false; $('g-alias').textContent = C.aliasRegalo; $('g-tit').textContent = C.titularRegalo ? 'Titular: ' + C.titularRegalo : ''; }
 if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
 const para = new URLSearchParams(location.search).get('para');
