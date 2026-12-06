@@ -175,6 +175,12 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
 .regalo{display:block;width:120px;margin:20px auto 0;filter:drop-shadow(0 0 18px rgba(244,213,141,.45));animation:flota 3.6s ease-in-out infinite}
 .estela{position:fixed;z-index:1;pointer-events:none;width:var(--w);opacity:.85;animation:estela var(--t) ease-in-out infinite alternate}
 @keyframes estela{from{transform:translate(0,0) rotate(-4deg);opacity:.45}to{transform:translate(var(--dx),-30px) rotate(4deg);opacity:.95}}
+footer.cmini{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 20px 96px;text-align:center;background:linear-gradient(180deg,transparent,rgba(4,14,9,.85) 40%)}
+.cm-marca{font-size:.78rem;letter-spacing:.04em;color:rgba(240,244,238,.7);text-decoration:none}
+.cm-marca b{font-weight:500;color:var(--oro)}
+.cmini .cf-redes{display:flex;gap:14px}
+.cmini .cf-redes a{width:30px;height:30px;border-radius:50%;border:1px solid rgba(244,213,141,.4);display:flex;align-items:center;justify-content:center;color:rgba(240,244,238,.8)}
+.cmini .cf-redes svg{width:14px;height:14px}
 .plata{color:#E4E8EE;text-shadow:0 0 10px rgba(220,230,240,.6),0 2px 6px rgba(0,0,0,.6)}
 .corona{display:block;margin:0 auto;width:110px;filter:drop-shadow(0 0 12px rgba(244,213,141,.7));animation:flota 3.4s ease-in-out infinite}
 .corona .gema{animation:titila 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
@@ -364,6 +370,17 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
     </div>
   </section>
 
+  <!-- Álbum QR -->
+  <section style="min-height:80svh">
+    <div class="wrap vidrio rv">
+      <img class="esq a" src="../images/zoe15/mar2.webp" alt="" style="width:52px;top:-22px;right:-8px;animation:flota 3s ease-in-out infinite">
+      <p class="kick">Álbum de la noche</p>
+      <h2>Compartí <em>tus fotos</em></h2>
+      <p class="txt">Subí tus fotos y videos de la fiesta a mi álbum compartido. En las mesas vas a encontrar el código QR 📸</p>
+      <a class="btn" id="album" target="_blank" rel="noopener" style="margin-top:20px">Subir mis fotos 📸</a>
+    </div>
+  </section>
+
   <!-- Confirmación con menú -->
   <section>
     <div class="wrap vidrio rv">
@@ -392,15 +409,8 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
   </section>
 </main>
 
-<footer class="cfooter">
-  <p class="cf-g">¿Te gustó esta invitación?</p>
-  <p class="cf-s">Diseñá la tuya con nosotros y compartila con todos tus invitados.</p>
-  <a class="cf-cta btn" id="quiero" target="_blank" rel="noopener">Quiero una así ✨</a>
-  <a class="ver-mas" href="https://celebrainvitaciones.com/catalogo" target="_blank" rel="noopener">Ver más diseños</a>
-  <span class="cf-sep"></span>
-  <a class="cf-marca" href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Celebra Invitaciones Web</a>
-  <p class="cf-der">Todos los derechos reservados.</p>
-  <a class="cf-mail" href="mailto:celebrainvitaciones@gmail.com">celebrainvitaciones@gmail.com</a>
+<footer class="cmini">
+  <a class="cm-marca" href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Hecha con 🤍 por <b>Celebra Invitaciones</b></a>
   <div class="cf-redes">
     <a href="https://wa.me/5491136218114" target="_blank" rel="noopener" aria-label="WhatsApp Celebra Invitaciones"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.11-1.34A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z"/></svg></a>
     <a href="https://www.instagram.com/celebrainvitacioness/" target="_blank" rel="noopener" aria-label="Instagram Celebra Invitaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
@@ -427,6 +437,7 @@ const C = {
   frase2: "Me hará muy feliz contar con tu compañía<br>en este día tan especial.",
   fotos: [ { src: "../images/zoe15/foto-bebe.webp", full: "../images/zoe15/foto-bebe-full.webp", texto: "De bebé" }, { src: "../images/zoe15/foto-creciendo.webp", full: "../images/zoe15/foto-creciendo-full.webp", texto: "Creciendo" }, { src: "../images/zoe15/foto-hoy.webp", full: "../images/zoe15/foto-hoy-full.webp", texto: "Hoy" } ],
   fraseFotos: "De mis primeros pasos a mis 15 🦋",
+  album: "https://photos.app.goo.gl/j5h3q2Dut6uNbjP49",
   playlist: "https://open.spotify.com/playlist/6pwto3WT3SkoiDjVbBxla8",
   confirmarAntes: "Confirmá antes del 12 de diciembre 🦋",
   menus: ["Clásico", "Vegetariano", "Vegano", "Sin TACC"],
@@ -451,7 +462,7 @@ $('frase1').innerHTML = C.frase1; $('frase2').innerHTML = C.frase2;
 $('l-fecha').textContent = C.fechaLarga;
 $('lugares').innerHTML = C.lugares.map((l, i) => (i ? '<div class="sep">✦</div>' : '') + `<div class="lugar"><span class="hora">${l.tipo.toUpperCase()}</span><p class="hh oro">${l.hora}</p><p class="dato">${l.nombre}${l.dir ? `<small>${l.dir}</small>` : ''}</p></div>`).join('');
 $('rsvp-lim').textContent = C.confirmarAntes;
-$('playlist').href = C.playlist;
+$('playlist').href = C.playlist; $('album').href = C.album;
 if (C.aliasRegalo) { $('regalo-alias').hidden = false; $('g-alias').textContent = C.aliasRegalo; $('g-tit').textContent = C.titularRegalo ? 'Titular: ' + C.titularRegalo : ''; }
 if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
 const para = new URLSearchParams(location.search).get('para');
@@ -544,7 +555,6 @@ function tic() {
 tic(); setInterval(tic, 1000);
 const ini = new Date(C.fechaISO), g = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 $('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Los XV de ' + C.nombre + ' 🦋') + '&dates=' + g(ini) + '/' + g(new Date(ini.getTime() + 10.5 * 3600e3)) + '&location=' + encodeURIComponent(C.lugares.map(l => l.nombre).join(' / '));
-$('quiero').href = 'https://wa.me/5491136218114?text=' + encodeURIComponent('¡Hola Celebra! Vi la invitación del bosque encantado y quiero una así 🦋');
 
 /* tira de fotos */
 const t = $('tira');
