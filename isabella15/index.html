@@ -156,13 +156,13 @@
   .info span{flex:0 0 auto;width:72px;font-size:.66rem;letter-spacing:.18em;font-weight:600;color:var(--malva);padding-top:3px;}
 
   /* ---- 4. Momentos (mazo de fotos) ---- */
-  .deck{position:relative;width:250px;height:330px;margin-top:22px;touch-action:none;}
-  .pola{position:absolute;inset:0;background:#fff;padding:10px 10px 46px;border-radius:4px;box-shadow:0 18px 40px -14px rgba(50,8,18,.5);cursor:grab;user-select:none;-webkit-user-select:none;
+  .deck{position:relative;width:min(310px,80vw);height:min(440px,58svh);margin-top:16px;touch-action:none;}
+  .pola{position:absolute;inset:0;background:#fff;padding:9px 9px 40px;border-radius:4px;box-shadow:0 18px 40px -14px rgba(50,8,18,.5);cursor:grab;user-select:none;-webkit-user-select:none;
     transition:transform .45s cubic-bezier(.2,.9,.2,1), opacity .45s;}
   .pola img{width:100%;height:100%;object-fit:cover;pointer-events:none;}
   .pola span{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:var(--hand);font-size:1.45rem;color:var(--tinta);}
   .pola.dragging{transition:none;cursor:grabbing;}
-  .deck-hint{margin-top:22px;font-size:.8rem;color:var(--gris);display:flex;align-items:center;gap:6px;}
+  .deck-hint{margin-top:14px;font-size:.8rem;color:var(--gris);display:flex;align-items:center;gap:6px;}
   .deck-count{font-size:.7rem;letter-spacing:.2em;font-weight:600;color:var(--malva);margin-top:6px;}
   .again{margin-top:14px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:9px 18px;font-size:.82rem;font-weight:600;color:var(--ciruela);cursor:pointer;display:none;}
 
@@ -338,7 +338,6 @@ const CONFIG = {
     { src: "../images/isabella15/foto4.jpg", texto: "" },
     { src: "../images/isabella15/foto2.jpg", texto: "" },
     { src: "../images/isabella15/foto5.jpg", texto: "" },
-    { src: "../images/isabella15/foto6.jpg", texto: "" },
     { src: "../images/isabella15/portada.jpg", texto: "" }
   ],
 
@@ -457,8 +456,7 @@ const CONFIG = {
     <!-- 4. MOMENTOS: mazo de fotos -->
     <section class="story s4 bg-blush" data-dur="0">
       <div class="content">
-        <span class="kicker pop" style="--d:.1s;color:var(--malva)">algunos de</span>
-        <h2 class="display pop" style="--d:.25s;font-size:3.1rem;margin-top:6px;color:var(--ciruela)">mis momentos</h2>
+        <h2 class="display pop" style="--d:.2s;font-size:2rem;color:var(--ciruela)">mis momentos</h2>
         <div class="deck pop ia" style="--d:.45s" id="deck"></div>
         <p class="deck-count pop" style="--d:.6s" id="deck-count"></p>
         <p class="deck-hint pop" style="--d:.7s" id="deck-hint">👆 Deslizá o tocá la foto</p>
