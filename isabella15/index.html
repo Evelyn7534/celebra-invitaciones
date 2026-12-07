@@ -185,6 +185,32 @@
   .gift small{display:block;font-size:.78rem;color:var(--gris);margin-top:1px;}
   .gift .arrow{margin-left:auto;color:var(--malva);transition:transform .3s;}
   .gift[aria-expanded="true"] .arrow{transform:rotate(90deg);}
+  .g-pane{display:none;margin-top:14px}
+  .g-intro[hidden]+.g-pane,.g-intro[hidden]~.g-pane{margin-top:0}
+  .g-pane.on{display:block;animation:fadeUp .35s ease both}
+  .g-tile{display:flex;align-items:center;gap:12px;width:100%;padding:15px 14px;margin-bottom:10px;border-radius:18px;border:1px solid var(--linea);background:#fff;text-align:left;cursor:pointer;color:var(--tinta)}
+  .g-tile:active{transform:scale(.98)}
+  .g-tile .g-ico{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:var(--blush)}
+  .g-tile b{display:block;font-weight:600;font-size:1rem}
+  .g-tile small{display:block;font-size:.8rem;color:var(--gris);margin-top:2px}
+  .g-tile small strong{color:var(--ciruela);font-weight:700}
+  .g-tile .arrow{margin-left:auto;color:var(--malva)}
+  .g-back{border:0;background:none;color:var(--malva);font-weight:600;font-size:.82rem;cursor:pointer;padding:0 0 8px}
+  .wl{display:flex;flex-direction:column;gap:8px}
+  .wl-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;border:1px solid var(--linea);background:#fff;transition:opacity .3s,filter .3s}
+  .wl-item .g-ico{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:var(--blush)}
+  .wl-item .wl-t{flex:1;min-width:0}
+  .wl-item b{display:block;font-weight:600;font-size:.86rem;line-height:1.2}
+  .wl-item a{font-size:.74rem;color:var(--malva);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .wl-btn{flex:0 0 auto;border:0;border-radius:999px;padding:8px 12px;font-weight:700;font-size:.74rem;cursor:pointer;background:var(--ciruela);color:#fff;white-space:nowrap}
+  .wl-btn.conf{background:#C9A15A;color:#2B1216}
+  .wl-item.res{filter:grayscale(.85);opacity:.6}
+  .wl-item.res a{pointer-events:none;text-decoration:none;color:var(--gris)}
+  .wl-item.res .wl-btn{background:transparent;color:var(--gris);border:1px solid var(--linea);cursor:default}
+  .wl-nota{font-size:.72rem;color:var(--gris);text-align:center;margin-top:10px;line-height:1.4}
+  .alias-big{text-align:center;padding:14px 10px;border-radius:16px;border:1.5px dashed rgba(107,15,36,.35);background:var(--blush)}
+  .alias-big small{display:block;font-size:.62rem;letter-spacing:.24em;font-weight:600;color:var(--malva)}
+  .alias-big b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--ciruela);margin-top:4px;word-break:break-all}
   .bank{display:none;padding:4px 6px 2px;}
   .bank.show{display:block;animation:fadeUp .4s ease both;}
   .bank-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--linea);}
@@ -211,15 +237,17 @@
   select.field{-webkit-appearance:none;appearance:none;margin-top:8px;background-image:linear-gradient(45deg,transparent 50%,var(--malva) 50%),linear-gradient(135deg,var(--malva) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;}
 
   /* ---- 8. Final + footer Celebra ---- */
-  .s-end .content{justify-content:flex-start;padding-top:150px;}
+  .s-end .content{justify-content:flex-end;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px));}
+  .end-shade{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(34,6,13,.55) 72%,rgba(34,6,13,.85) 100%)!important}
   .bye{font-family:var(--serif);font-style:italic;font-size:4.4rem;line-height:.9;}
   .love-btn{margin-top:20px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);border-radius:999px;padding:11px 22px;font-size:.88rem;font-weight:500;cursor:pointer;color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
-  .celebra{position:absolute;left:24px;right:24px;bottom:calc(92px + env(safe-area-inset-bottom,0px));padding-top:18px;border-top:1px solid rgba(255,255,255,.2);text-align:center;}
+  .celebra{position:absolute;left:24px;right:24px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;opacity:.75;}
   .celebra small{display:block;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;opacity:.7;}
-  .celebra .brand{display:inline-block;margin-top:6px;font-family:var(--serif);font-style:italic;font-size:1.7rem;color:#fff;text-decoration:none;}
-  .socials{display:flex;justify-content:center;gap:12px;margin-top:10px;}
-  .socials a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;}
-  .socials svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .celebra .brand{font-size:.66rem;letter-spacing:.04em;color:#fff;text-decoration:none;}
+  .celebra .brand b{font-weight:600}
+  .socials{display:flex;justify-content:center;gap:6px;}
+  .socials a{width:22px;height:22px;display:grid;place-items:center;}
+  .socials svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
   .quiero{display:inline-block;margin-top:12px;font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--champan);text-decoration:none;border-bottom:1px solid rgba(232,211,176,.6);padding-bottom:2px;}
 
   /* ===== TOQUES + PIE ===== */
@@ -286,6 +314,7 @@ const CONFIG = {
     { ico: "🌹", nombre: "Set facial de rosa asiático", url: "https://www.mercadolibre.com.ar/p/MLA2099017936?matt_tool=89488245&pdp_filters=item_id%3AMLA1952942661&ua=yUxvizW9GvvwvzzY2b8YX2Il5GU9AfUDK4BZ7_5bheUbvbw#origin=share&sid=share&wid=MLA1952942661" },
     { ico: "💄", nombre: "Combo de maquillaje", url: "https://www.mercadolibre.com.ar/p/MLA2102385818?matt_tool=89488245&pdp_filters=item_id%3AMLA1945485009&ua=fsRp_sZQfeEaDdvBIbn5gsZ7tCcX1aVgDgwV_OI4kAxMEB0#origin=share&sid=share&wid=MLA1945485009" }
   ],
+  reservasUrl: "",                   // planilla de reservas (Google Apps Script). Vacío = se guarda en el celular
   listaRegalosUrl: "#",
   listaRegalosTexto: "Mi wishlist",
   regaloAlias: "pizzain.mp",
@@ -305,8 +334,12 @@ const CONFIG = {
   portadaTexto: "abajo",
   fotoCuenta: "../images/isabella15/foto2.jpg",
   fotosMomentos: [
-    { src: "../images/isabella15/foto2.jpg", texto: "mis 15 ✨" },
-    { src: "../images/isabella15/portada.jpg", texto: "te espero 🤍" }
+    { src: "../images/isabella15/foto3.jpg", texto: "mis 15 ✨" },
+    { src: "../images/isabella15/foto4.jpg", texto: "" },
+    { src: "../images/isabella15/foto2.jpg", texto: "" },
+    { src: "../images/isabella15/foto5.jpg", texto: "" },
+    { src: "../images/isabella15/foto6.jpg", texto: "" },
+    { src: "../images/isabella15/portada.jpg", texto: "" }
   ],
 
   celebraWhatsapp: "5491136218114",
@@ -454,16 +487,30 @@ const CONFIG = {
         <span class="kicker pop" style="--d:.1s">mesa de regalos</span>
         <h2 class="display pop" style="--d:.25s;font-size:3rem;margin-top:8px">un mimo, si querés</h2>
         <div class="card card-pad pop ia" style="--d:.45s;margin-top:18px">
-          <p class="soft" style="text-align:center;margin:0 auto;color:var(--gris)">Tu presencia es mi mejor regalo 🤍</p>
-          <div class="gifts">
-            <p class="kicker" style="color:var(--malva);text-align:center;margin:4px 0 2px">mi wishlist</p>
-            <div id="wishlist"></div>
-            <button class="gift" type="button" id="transf" aria-expanded="false">
-              <span class="g-ico">💸</span><span><b>Transferencia</b><small>Ver alias</small></span>
+          <p class="soft g-intro" style="text-align:center;margin:0 auto;color:var(--gris)">Tu presencia es mi mejor regalo 🤍<br>Si querés sumar un detalle, elegí cómo:</p>
+          <!-- menú -->
+          <div class="g-pane on" id="g-menu">
+            <button class="g-tile" type="button" data-go="g-wish">
+              <span class="g-ico">🎁</span><span><b>Mi wishlist</b><small id="wish-count">Elegí algo de mi lista</small></span>
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
             </button>
-            <div class="bank" id="bank">
-              <div class="bank-row"><div><small>ALIAS</small><b id="alias"></b></div><button class="copy" type="button" data-copy="alias">Copiar</button></div>
+            <button class="g-tile" type="button" data-go="g-alias">
+              <span class="g-ico">💸</span><span><b>Transferencia</b><small>Alias: <strong id="alias-menu"></strong></small></span>
+              <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <!-- wishlist -->
+          <div class="g-pane" id="g-wish">
+            <button class="g-back" type="button" data-go="g-menu">← Volver</button>
+            <div class="wl" id="wishlist"></div>
+            <p class="wl-nota">Cuando elegís uno, queda reservado y nadie más lo puede elegir 🤫</p>
+          </div>
+          <!-- alias -->
+          <div class="g-pane" id="g-alias">
+            <button class="g-back" type="button" data-go="g-menu">← Volver</button>
+            <div class="alias-big"><small>ALIAS</small><b id="alias"></b></div>
+            <button class="btn" type="button" data-copy="alias">Copiar alias</button>
+            <div class="bank" style="display:block">
               <div class="bank-row"><div style="min-width:0"><small>CBU / CVU</small><b id="cbu" style="font-size:.84rem"></b></div><button class="copy" type="button" data-copy="cbu">Copiar</button></div>
               <div class="bank-row"><div><small>TITULAR</small><b id="titular"></b></div></div>
             </div>
@@ -500,23 +547,19 @@ const CONFIG = {
 
     <!-- 8. FINAL + FOOTER CELEBRA -->
     <section class="story s-end bg-night" data-dur="0">
-      <div class="photo" id="ph-final" style="opacity:.28"></div>
+      <div class="photo" id="ph-final"></div><div class="shade end-shade"></div>
       <div class="content">
         <p class="bye pop" style="--d:.2s">¡te espero!</p>
         <p class="hand pop" style="--d:.45s;margin-top:12px;color:var(--champan)">va a ser una noche mágica</p>
         <button class="love-btn pop ia" type="button" style="--d:.7s" id="love">♡ Mandale amor a <span class="nombre"></span></button>
       </div>
       <div class="celebra ia" style="z-index:16">
-        <small>Invitación diseñada por</small>
-        <a class="brand" id="celebra-web" href="#" target="_blank" rel="noopener">Celebra Invitaciones</a>
-        <p style="margin-top:4px;font-size:.68rem;opacity:.7">Todos los derechos reservados · <a href="mailto:celebrainvitaciones@gmail.com" style="color:inherit">celebrainvitaciones@gmail.com</a></p>
+        <a class="brand" id="celebra-web" href="#" target="_blank" rel="noopener">Invitación creada por <b>Celebra Invitaciones</b></a>
         <div class="socials">
           <a id="celebra-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram de Celebra"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
           <a id="celebra-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp de Celebra"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6z"/><path d="M9 8.6c.3 2.9 2.6 5.3 5.6 5.8l.9-1.3-1.7-.9-.8.8a4.4 4.4 0 0 1-2.4-2.4l.8-.8-.9-1.7z"/></svg></a>
           <a id="celebra-web2" href="#" target="_blank" rel="noopener" aria-label="Sitio de Celebra"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z"/></svg></a>
         </div>
-        <a class="quiero" id="quiero" href="#" target="_blank" rel="noopener">¿Te gustó esta invitación? Quiero una así 💜</a>
-    <a class="ver-mas-celebra" href="https://celebrainvitaciones.com/catalogo" target="_blank" rel="noopener" style="display:block;margin:14px auto 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;color:inherit;opacity:.8;width:max-content">Ver más diseños</a>
       </div>
     </section>
 
@@ -555,9 +598,36 @@ const CONFIG = {
   set('lugar', C.lugarNombre); set('direccion', C.lugarDireccion);
   set('fecha-texto', C.fechaTexto); set('hora', C.hora); set('dress', C.dressCode);
   set('alias', C.regaloAlias); set('cbu', C.regaloCbu); set('titular', C.regaloTitular);
-  $('wishlist').innerHTML = (C.wishlist || []).map(function (w) {
-    return '<a class="gift" href="' + w.url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener"><span class="g-ico">' + w.ico + '</span><span><b>' + w.nombre + '</b><small>Ver en Mercado Libre</small></span><svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>';
-  }).join('');
+  set('alias-menu', C.regaloAlias);
+  /* wishlist con reservas: un regalo elegido queda reservado para todos */
+  var RKEY = 'reservas-' + C.usuario, reservados = {};
+  try { reservados = JSON.parse(localStorage.getItem(RKEY) || '{}') || {}; } catch (e) {}
+  function pintarWishlist() {
+    var libres = 0;
+    $('wishlist').innerHTML = (C.wishlist || []).map(function (w, i) {
+      var r = !!reservados[i]; if (!r) libres++;
+      return '<div class="wl-item' + (r ? ' res' : '') + '" data-i="' + i + '"><span class="g-ico">' + w.ico + '</span><div class="wl-t"><b>' + w.nombre + '</b>' +
+        (r ? '<a>Ya lo regalan</a>' : '<a href="' + w.url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">Ver producto</a>') + '</div>' +
+        '<button class="wl-btn" type="button"' + (r ? ' disabled' : '') + '>' + (r ? '✓ Reservado' : 'Yo te lo regalo') + '</button></div>';
+    }).join('');
+    set('wish-count', libres ? libres + ' regalo' + (libres > 1 ? 's' : '') + ' disponible' + (libres > 1 ? 's' : '') : '¡Ya regalaron todo! 🤍');
+  }
+  function cargarReservas() {
+    if (!C.reservasUrl) return;
+    fetch(C.reservasUrl + '?accion=lista&inv=' + encodeURIComponent(C.usuario)).then(function (r) { return r.json(); }).then(function (d) {
+      (d.reservados || []).forEach(function (i) { reservados[i] = 1; }); pintarWishlist();
+    }).catch(function () {});
+  }
+  $('wishlist').addEventListener('click', function (e) {
+    var b = e.target.closest('.wl-btn'); if (!b || b.disabled) return;
+    var it = b.closest('.wl-item'), i = +it.getAttribute('data-i');
+    if (!b.classList.contains('conf')) { b.classList.add('conf'); b.textContent = '¿Confirmás?'; setTimeout(function () { if (b.isConnected && b.classList.contains('conf')) { b.classList.remove('conf'); b.textContent = 'Yo te lo regalo'; } }, 4000); return; }
+    reservados[i] = 1;
+    try { localStorage.setItem(RKEY, JSON.stringify(reservados)); } catch (e2) {}
+    if (C.reservasUrl) fetch(C.reservasUrl + '?accion=reservar&inv=' + encodeURIComponent(C.usuario) + '&item=' + i).catch(function () {});
+    pintarWishlist(); toast('¡Reservado! Es un secreto 🤫'); burst(['🎁', '🤍', '✨'], 8, viewer.clientWidth / 2, viewer.clientHeight / 2);
+  });
+  pintarWishlist(); cargarReservas();
   if (!C.regaloCbu) $('cbu').closest('.bank-row').hidden = true;
   if (!C.regaloTitular) $('titular').closest('.bank-row').hidden = true;
   set('frase', C.frase); set('confirmar-antes', C.confirmarAntes);
@@ -568,10 +638,10 @@ const CONFIG = {
   bg('ph-portada', C.fotoPortada);
   if (C.portadaTexto === 'arriba') document.querySelector('.s1').classList.add('top'); bg('ph-cuenta', C.fotoCuenta); bg('ph-rsvp', C.fotoPortada); bg('ph-final', C.fotoCuenta);
   bg('backdrop', C.fotoPortada); bg('ph-frase', C.fotoCuenta); bg('lock', C.fotoPortada);
-  $('celebra-web').href = $('celebra-web2').href = C.celebraWeb;
+  $('celebra-web').href = C.celebraWeb; if ($('celebra-web2')) $('celebra-web2').href = C.celebraWeb;
   $('celebra-ig').href = C.celebraInstagram;
   $('celebra-wa').href = wa(C.celebraWhatsapp, 'Hola Celebra! 💜 Vi una invitación de ustedes y quiero consultar.');
-  $('quiero').href = wa(C.celebraWhatsapp, 'Hola Celebra! Vi la invitación estilo historias de Instagram y quiero una así ✨');
+  if ($('quiero')) $('quiero').href = wa(C.celebraWhatsapp, 'Hola Celebra! Vi la invitación estilo historias de Instagram y quiero una así ✨');
 
   var sel = $('r-menu');
   (C.menus || []).forEach(function (m) { var o = document.createElement('option'); o.textContent = m; sel.appendChild(o); });
@@ -748,9 +818,11 @@ const CONFIG = {
   });
 
   /* ---------- Mesa de regalos ---------- */
-  $('transf').addEventListener('click', function () {
-    var open = $('bank').classList.toggle('show');
-    $('transf').setAttribute('aria-expanded', open);
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.g-pane').forEach(function (p) { p.classList.toggle('on', p.id === b.getAttribute('data-go')); });
+      document.querySelector('.g-intro').hidden = b.getAttribute('data-go') !== 'g-menu';
+    });
   });
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
