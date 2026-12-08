@@ -245,8 +245,9 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
       <p class="k">Un feliz no-cumpleaños</p>
       <h2>Regalos</h2>
       <p class="txt">Tu presencia es mi mejor regalo. Si además querés hacerme un obsequio, te dejo mis datos.</p>
-      <div class="alias-caja"><small>Alias</small><p class="alias" id="g-alias"></p><p class="txt" id="g-tit" style="font-size:.95rem"></p></div>
-      <button class="btn" id="copiar" style="margin-top:10px">Copiar alias</button>
+      <div class="alias-caja"><small>Alias</small><p class="alias" id="g-alias"></p><p class="txt" id="g-tit" style="font-size:.95rem"></p><p class="txt" id="g-cbu" style="font-size:.95rem;white-space:pre-line;overflow-wrap:anywhere"></p></div>
+      <button class="btn" id="copiar" style="margin-top:10px;min-width:230px">Copiar alias</button>
+      <button class="btn" id="copiar-cbu" style="margin-top:10px;min-width:230px">Copiar CBU</button>
     </div>
   </section>
 
@@ -307,7 +308,7 @@ const C = {
   mapaBusqueda: "Mira Eventos, Av. Fuerza Aérea Argentina 2170, Córdoba",
   mapaLink: "https://maps.app.goo.gl/HiLMXekRa7jZUY8dA",
   confirmarAntes: "Confirmá tu asistencia ♥",   // PENDIENTE: fecha límite
-  alias: "", titular: "",                       // PENDIENTE: alias y titular
+  alias: "jaz.charras", titular: "Jazmin Abigail Charras", cbu: "4530000800016419209420", banco: "Naranja X",
   whatsappNumero: "543517422383",
   cancion: "../images/alicia/cancion.mp3"          // PENDIENTE: canción de Jazmín
 };
@@ -322,7 +323,8 @@ $('l-hora').firstChild.textContent = C.hora; $('l-fecha').textContent = C.fechaL
 $('l-mapa').src = 'https://www.google.com/maps?q=' + encodeURIComponent(C.mapaBusqueda) + '&output=embed';
 $('l-link').href = C.mapaLink || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.mapaBusqueda);
 $('rsvp-lim').textContent = C.confirmarAntes;
-if (C.alias) { $('g-alias').textContent = C.alias; $('g-tit').textContent = C.titular ? 'Titular: ' + C.titular : ''; } else $('g-alias').closest('section').hidden = true;
+if (C.alias) { $('g-alias').textContent = C.alias; $('g-tit').textContent = C.titular ? 'Titular: ' + C.titular : '';
+  $('g-cbu').textContent = C.cbu ? 'CBU: ' + C.cbu + (C.banco ? '\n' + C.banco : '') : (C.banco || ''); if (!C.cbu) $('copiar-cbu').hidden = true; } else $('g-alias').closest('section').hidden = true;
 $('cierre-firma').textContent = C.nombre + ' ♥';
 if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
 const para = new URLSearchParams(location.search).get('para');
@@ -386,6 +388,12 @@ $('f-rsvp').addEventListener('submit', e => {
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
 document.querySelectorAll('.rv,.rv2').forEach(el => io.observe(el));
 }
+/* copiar CBU */
+document.getElementById('copiar-cbu').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(C.cbu); }
+  catch { const i = document.createElement('textarea'); i.value = C.cbu; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); }
+  const t = document.getElementById('toast'); if (t) { t.textContent = '¡CBU copiado! ♥'; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+});
 </script>
 </body>
 </html>
