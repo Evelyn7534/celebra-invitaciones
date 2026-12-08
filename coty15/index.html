@@ -47,7 +47,7 @@ a{color:inherit}
 .deco{position:fixed;z-index:1;pointer-events:none}
 .titila{animation:titila var(--d,3s) ease-in-out infinite alternate}
 @keyframes titila{from{opacity:.3;transform:scale(.85) rotate(0)}to{opacity:1;transform:scale(1.08) rotate(12deg)}}
-.vuela{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform}
+.vuela{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;opacity:0;transition:opacity .6s ease}
 main{position:relative;z-index:2}
 
 /* ============ Mariposas reales que baten las alas ============ */
@@ -105,10 +105,10 @@ h2 em{font-family:var(--script);font-style:normal;font-weight:400;font-size:1.45
 .rv.in{opacity:1;transform:none;filter:none}
 
 /* ============ Portada ============ */
-.p-mis{margin-bottom:6px;font-family:var(--serif);font-size:1.5rem;letter-spacing:.55em;text-transform:uppercase;color:var(--luz);text-shadow:0 2px 10px rgba(110,30,70,.7)}
-.p-nom{font-family:var(--script);font-weight:400;font-size:min(9.5rem,38vw);line-height:1.05;padding:0 .15em}
-.p-15{font-family:var(--serif);font-size:min(5rem,20vw);line-height:1;margin-top:-6px}
-.p-fecha{margin-top:20px;font-variant-numeric:lining-nums;display:inline-flex;gap:14px;align-items:center;font-size:1.15rem;letter-spacing:.34em;color:var(--luz);font-weight:400;text-shadow:0 2px 10px rgba(110,30,70,.8)}
+.p-mis{margin-bottom:4px;font-family:var(--serif);font-size:2.1rem;letter-spacing:.5em;text-transform:uppercase;color:var(--luz);text-shadow:0 2px 10px rgba(110,30,70,.7)}
+.p-nom{font-family:var(--script);font-weight:400;font-size:min(12rem,46vw);line-height:1.05;padding:0 .15em}
+.p-15{font-family:var(--serif);font-size:min(6.5rem,26vw);line-height:1;margin-top:-10px}
+.p-fecha{margin-top:24px;font-variant-numeric:lining-nums;display:inline-flex;gap:12px;align-items:center;font-size:clamp(1.5rem,6.6vw,2rem);letter-spacing:.14em;font-family:var(--serif);font-weight:500;padding:4px 18px;border-radius:99px;background:radial-gradient(closest-side,rgba(110,30,70,.45),transparent);color:var(--luz);font-weight:400;text-shadow:0 2px 10px rgba(110,30,70,.8)}
 .p-fecha::before,.p-fecha::after{content:"✦";color:var(--blush)}
 .bajar{margin-top:40px;font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--luz);text-shadow:0 2px 10px rgba(110,30,70,.8);cursor:pointer;background:none}
 .bajar span{display:block;font-style:normal;animation:baja 1.8s ease-in-out infinite}
@@ -205,7 +205,7 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
       <p class="p-mis rv">Mis</p>
       <h1 class="p-nom luz rv" id="nombre">Coty</h1>
       <p class="p-15 luz rv">XV</p>
-      <p class="p-fecha rv" id="p-fecha">20 · 03 · 2027</p>
+      <p class="p-fecha rv" id="p-fecha">20/03/2027</p>
       <button class="bajar" id="bajar">Seguí a las mariposas<span>↓</span></button>
     </div>
   </section>
@@ -308,7 +308,7 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
     <div class="wrap rv">
       <div data-mp="2" style="--w:160px;margin:0 auto;animation:flota 3.2s ease-in-out infinite;display:inline-block"></div>
       <p class="p-nom luz" style="font-size:min(5rem,19vw);line-height:1.15;margin-top:6px;white-space:nowrap;text-shadow:0 0 18px rgba(255,255,255,.7),0 0 40px rgba(232,110,150,.8),0 3px 14px rgba(110,30,70,.8)">¡Te espero!</p>
-      <p class="p-fecha" style="margin-top:6px;font-size:1.3rem;letter-spacing:.3em">Coty · XV</p>
+      <p class="p-fecha" style="margin-top:6px;font-size:1.3rem;letter-spacing:.3em;font-family:var(--sans);font-weight:400">Coty · XV</p>
     </div>
   </section>
 </main>
@@ -385,30 +385,48 @@ const deco = $('decos');
   const i = new Image(); i.src = IMG + img + '.webp'; i.alt = ''; i.className = 'deco titila';
   i.style.cssText = `left:${x}%;top:${y}%;width:${w}px;--d:${d}s`; deco.appendChild(i);
 });
-/* mariposas que vuelan libres por toda la pantalla, en cualquier dirección */
+/* mariposas: cada una cruza la pantalla en un vuelo amplio, sale por un borde,
+   desaparece un rato y vuelve a entrar por otro lado. Se esquivan para no amontonarse. */
 const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (a, b) => a + Math.random() * (b - a);
+function entrar(f, t, espera) {
+  const W = innerWidth, H = innerHeight, m = f.w;
+  const lado = Math.floor(Math.random() * 4);                 // 0 izq, 1 der, 2 arriba, 3 abajo
+  const pts = [[-m, rnd(.1, .9) * H], [W + m, rnd(.1, .9) * H], [rnd(.1, .9) * W, -m], [rnd(.1, .9) * W, H + m]];
+  const dest = [[W + m, rnd(.1, .9) * H], [-m, rnd(.1, .9) * H], [rnd(.1, .9) * W, H + m], [rnd(.1, .9) * W, -m]];
+  [f.x, f.y] = pts[lado]; [f.tx, f.ty] = dest[lado];
+  f.a = Math.atan2(f.ty - f.y, f.tx - f.x); f.giro = 0; f.vel = rnd(1.1, 1.9);
+  f.vuelve = t + espera; f.el.style.opacity = '0';
+}
 const vuelan = [[118,1,.26],[64,2,.28],[96,2,.3],[58,1,.24],[84,1,.27]].map(([w,n,b], k) => {
   const v = document.createElement('div'); v.className = 'vuela'; v.innerHTML = mp(n, `--w:${w}px;--b:${b}s`); deco.appendChild(v);
-  return { el: v, w, h: w * 180 / 233, x: Math.random() * innerWidth, y: (k + .5) / 5 * innerHeight, a: Math.random() * 6.28, giro: 0,
-           vel: .9 + Math.random() * .7, fase: Math.random() * 6.28 };
+  const f = { el: v, w, h: w * 180 / 233, fase: Math.random() * 6.28 };
+  entrar(f, performance.now(), k * 2600 + rnd(0, 1200));      // entran escalonadas
+  return f;
 });
 let tPrev = performance.now();
 function volar(t) {
   const dt = Math.min(3, (t - tPrev) / 16.7); tPrev = t; const W = innerWidth, H = innerHeight;
   vuelan.forEach(f => {
-    f.giro += (Math.random() - .5) * .06 * dt; f.giro *= .97; f.giro = Math.max(-.05, Math.min(.05, f.giro));
-    f.a += f.giro * dt;
-    if (f.x < 30 || f.x > W - 30 || f.y < 50 || f.y > H - 50) {           // cerca del borde: vuelve hacia el centro
-      let d = Math.atan2(H * (.3 + Math.random() * .4) - f.y, W * (.3 + Math.random() * .4) - f.x) - f.a;
-      d = Math.atan2(Math.sin(d), Math.cos(d)); f.a += d * .04 * dt;
-    }
-    const vel = f.vel * (1 + .35 * Math.sin(t / 900 + f.fase));
-    f.x += Math.cos(f.a) * vel * dt; f.y += Math.sin(f.a) * vel * dt + Math.sin(t / 380 + f.fase) * .35;
+    if (t < f.vuelve) return;                                 // todavía escondida
+    f.el.style.opacity = '1';
+    // rumbo hacia su destino con vaivén amplio
+    let d = Math.atan2(f.ty - f.y, f.tx - f.x) - f.a; d = Math.atan2(Math.sin(d), Math.cos(d));
+    f.giro += (Math.random() - .5) * .05 * dt; f.giro *= .96;
+    f.a += (d * .012 + f.giro * .6 + Math.sin(t / 1400 + f.fase) * .012) * dt;
+    // se esquivan entre sí
+    vuelan.forEach(o => { if (o === f || t < o.vuelve) return; const dx = f.x - o.x, dy = f.y - o.y, dd = Math.hypot(dx, dy);
+      if (dd < 160) { let e = Math.atan2(dy, dx) - f.a; e = Math.atan2(Math.sin(e), Math.cos(e)); f.a += e * .03 * dt * (1 - dd / 160); } });
+    const vel = f.vel * (1 + .3 * Math.sin(t / 900 + f.fase));
+    f.x += Math.cos(f.a) * vel * dt; f.y += Math.sin(f.a) * vel * dt + Math.sin(t / 380 + f.fase) * .3;
     f.el.style.transform = `translate(${f.x - f.w / 2}px,${f.y - f.h / 2}px) rotate(${f.a + Math.PI / 2}rad)`;
+    const m = f.w * 1.2;
+    if (f.x < -m || f.x > W + m || f.y < -m || f.y > H + m) entrar(f, t, rnd(1500, 5000));   // salió: vuelve más tarde
   });
   requestAnimationFrame(volar);
 }
-if (reduceM) vuelan.forEach(f => f.el.style.transform = `translate(${f.x}px,${f.y}px)`); else requestAnimationFrame(volar);
+if (reduceM) vuelan.forEach((f, k) => { f.el.style.opacity = '1'; f.el.style.transform = `translate(${innerWidth * (.15 + k * .17)}px,${innerHeight * (.2 + (k % 3) * .25)}px)`; });
+else requestAnimationFrame(volar);
 
 /* lucecitas en canvas: rosa, durazno y perla */
 const cv = $('magia'), ctx = cv.getContext('2d'); let W, H, dpr, luces = [];
