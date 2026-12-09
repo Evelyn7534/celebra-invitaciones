@@ -47,7 +47,7 @@ a{color:inherit}
 .deco{position:fixed;z-index:1;pointer-events:none}
 .titila{animation:titila var(--d,3s) ease-in-out infinite alternate}
 @keyframes titila{from{opacity:.3;transform:scale(.85) rotate(0)}to{opacity:1;transform:scale(1.08) rotate(12deg)}}
-.vuela{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;opacity:0;transition:opacity .6s ease}
+.vuela{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;opacity:0;transition:opacity 1.2s ease}
 main{position:relative;z-index:2}
 
 /* ============ Mariposas reales que baten las alas ============ */
@@ -71,6 +71,14 @@ main{position:relative;z-index:2}
 .e-kick{font-family:var(--serif);font-style:italic;font-size:1.65rem;color:var(--luz);text-shadow:0 2px 12px rgba(110,30,70,.7)}
 .e-nom{font-family:var(--script);font-size:min(8.5rem,34vw);line-height:1.1;padding:0 .15em}
 .e-mp{margin:10px auto 30px;animation:flota 3.2s ease-in-out infinite}
+/* hadas */
+.e-hada{display:block;width:min(170px,44vw);margin:6px auto 26px;animation:hadaflota 4.2s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,215,232,.9)) drop-shadow(0 0 36px rgba(255,150,195,.5))}
+.portada-w{position:relative}
+.hada-p{position:absolute;z-index:3;right:-6%;top:-140px;width:min(195px,48vw);animation:hadaflota 4.2s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,210,230,.85)) drop-shadow(0 0 40px rgba(255,150,195,.5))}
+@keyframes hadaflota{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(6px,-14px) rotate(2deg)}}
+.hada-v{position:fixed;left:0;top:0;z-index:4;pointer-events:none;opacity:0;transition:opacity 1.2s ease;will-change:transform}
+.hada-v img{display:block;width:100%;filter:drop-shadow(0 0 14px rgba(255,210,230,.9));animation:aleteoH .5s ease-in-out infinite alternate}
+@keyframes aleteoH{to{transform:translateY(-3px) scaleY(.985)}}
 @keyframes flota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 34px;border-radius:999px;font-family:var(--sans);font-weight:500;font-size:.95rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px rgba(150,40,80,.45);background:linear-gradient(115deg,#FF9EC2,#F77FAE 25%,#FFB8D1 45%,#EE6A9E 65%,#FF9EC2 85%,#F77FAE) 0 0/220% 100%;box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 0 24px rgba(247,127,174,.7),0 12px 26px -10px rgba(110,30,70,.55);text-decoration:none;position:relative;overflow:hidden;transition:transform .2s;white-space:nowrap;animation:fluye 4s linear infinite,latido 2.4s ease-in-out infinite}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-120%);animation:brillo 3.2s ease-in-out infinite}
@@ -179,7 +187,7 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
 .cfooter .cf-redes{display:flex;gap:16px;margin-top:18px}
 .cfooter .cf-redes a{width:40px;height:40px;border-radius:50%;border:1px solid var(--rosa2);display:flex;align-items:center;justify-content:center}
 .cfooter .cf-redes svg{width:18px;height:18px}
-@media (prefers-reduced-motion:reduce){.btn,.btn::before,h2 em,.p-nom.luz,.e-nom.luz,.vidrio::before,.fondo,.rayos,.titila,.e-mp,.btn::after,.orbe,.bajar span,.mp img,.perfil{animation:none}.rv{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.btn,.btn::before,h2 em,.p-nom.luz,.e-nom.luz,.vidrio::before,.fondo,.rayos,.titila,.e-mp,.e-hada,.hada-p,.hada-v img,.btn::after,.orbe,.bajar span,.mp img,.perfil{animation:none}.rv{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body class="cerrada">
@@ -193,7 +201,7 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
 <div id="entrada">
   <p class="e-kick" id="e-kick">Tenés una invitación mágica de</p>
   <p class="e-nom luz">Coty</p>
-  <div class="e-mp" data-mp="1" style="--w:200px"></div>
+  <img class="e-hada" src="../images/coty15/hada-principal.webp" alt="">
   <button class="btn" id="abrir">Tocá la magia ✨</button>
   <p class="e-pista">con música ♪</p>
 </div>
@@ -201,12 +209,13 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
 <main>
   <!-- 1. Portada -->
   <section>
-    <div class="wrap">
+    <div class="wrap portada-w">
+      <img class="hada-p rv" src="../images/coty15/hada-principal.webp" alt="">
       <p class="p-mis rv">Mis</p>
       <h1 class="p-nom luz rv" id="nombre">Coty</h1>
       <p class="p-15 luz rv">XV</p>
       <p class="p-fecha rv" id="p-fecha">20/03/2027</p>
-      <button class="bajar" id="bajar">Seguí a las mariposas<span>↓</span></button>
+      <button class="bajar" id="bajar">Seguí a las hadas<span>↓</span></button>
     </div>
   </section>
 
@@ -277,7 +286,6 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
   <!-- 7. Regalos -->
   <section>
     <div class="wrap vidrio rv">
-      <span class="posada" data-mp="1" style="--w:118px;left:-22px;top:-58px;transform:rotate(-18deg)"></span>
       <p class="kick">Regalos</p>
       <h2>Tu presencia es <em>mi regalo</em></h2>
       <p class="txt">Si además querés hacerme un obsequio, te dejo mis datos.</p>
@@ -385,47 +393,40 @@ const deco = $('decos');
   const i = new Image(); i.src = IMG + img + '.webp'; i.alt = ''; i.className = 'deco titila';
   i.style.cssText = `left:${x}%;top:${y}%;width:${w}px;--d:${d}s`; deco.appendChild(i);
 });
-/* mariposas: cada una cruza la pantalla en un vuelo amplio, sale por un borde,
-   desaparece un rato y vuelve a entrar por otro lado. Se esquivan para no amontonarse. */
+/* mariposas y hadita: vuelo tranquilo. Cada una cruza la pantalla despacio, casi derecho,
+   en su propia franja (arriba, medio, abajo), así nunca se juntan. Sale, espera y vuelve a pasar. */
 const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd = (a, b) => a + Math.random() * (b - a);
-function entrar(f, t, espera) {
-  const W = innerWidth, H = innerHeight, m = f.w;
-  const lado = Math.floor(Math.random() * 4);                 // 0 izq, 1 der, 2 arriba, 3 abajo
-  const pts = [[-m, rnd(.1, .9) * H], [W + m, rnd(.1, .9) * H], [rnd(.1, .9) * W, -m], [rnd(.1, .9) * W, H + m]];
-  const dest = [[W + m, rnd(.1, .9) * H], [-m, rnd(.1, .9) * H], [rnd(.1, .9) * W, H + m], [rnd(.1, .9) * W, -m]];
-  [f.x, f.y] = pts[lado]; [f.tx, f.ty] = dest[lado];
-  f.a = Math.atan2(f.ty - f.y, f.tx - f.x); f.giro = 0; f.vel = rnd(1.1, 1.9);
-  f.vuelve = t + espera; f.el.style.opacity = '0';
+const franjas = [.18, .5, .8];
+function pasada(f, t, espera) {
+  f.dir = Math.random() < .5 ? 1 : -1;
+  f.y0 = franjas[f.k] * innerHeight + rnd(-.05, .05) * innerHeight;
+  f.dy = rnd(-.08, .08) * innerHeight; f.dur = rnd(17000, 23000); f.ini = t + espera;
 }
-const vuelan = [[118,1,.26],[64,2,.28],[96,2,.3],[58,1,.24],[84,1,.27]].map(([w,n,b], k) => {
-  const v = document.createElement('div'); v.className = 'vuela'; v.innerHTML = mp(n, `--w:${w}px;--b:${b}s`); deco.appendChild(v);
-  const f = { el: v, w, h: w * 180 / 233, fase: Math.random() * 6.28 };
-  entrar(f, performance.now(), k * 2600 + rnd(0, 1200));      // entran escalonadas
+function pos(f, u) {
+  const W = innerWidth, m = f.w;
+  return [f.dir > 0 ? -m + (W + 2 * m) * u : W + m - (W + 2 * m) * u, f.y0 + f.dy * u + Math.sin(u * Math.PI * 2 + f.fase) * 22];
+}
+const vuelan = [['mp',1,96,.34,0],['hada',0,92,0,1],['mp',2,78,.38,2]].map(([tipo,n,w,b,k], i) => {
+  const v = document.createElement('div'); v.className = tipo === 'hada' ? 'hada-v' : 'vuela'; v.style.width = w + 'px';
+  v.innerHTML = tipo === 'hada' ? `<img src="${IMG}hada-vuela.webp" alt="">` : mp(n, `--w:${w}px;--b:${b}s`); deco.appendChild(v);
+  const f = { el: v, tipo, k, w, h: tipo === 'hada' ? w * 1.52 : w * 180 / 233, fase: Math.random() * 6.28 };
+  pasada(f, performance.now(), 1500 + i * 7000);                                // aparecen de a una
   return f;
 });
-let tPrev = performance.now();
 function volar(t) {
-  const dt = Math.min(3, (t - tPrev) / 16.7); tPrev = t; const W = innerWidth, H = innerHeight;
   vuelan.forEach(f => {
-    if (t < f.vuelve) return;                                 // todavía escondida
-    f.el.style.opacity = '1';
-    // rumbo hacia su destino con vaivén amplio
-    let d = Math.atan2(f.ty - f.y, f.tx - f.x) - f.a; d = Math.atan2(Math.sin(d), Math.cos(d));
-    f.giro += (Math.random() - .5) * .05 * dt; f.giro *= .96;
-    f.a += (d * .012 + f.giro * .6 + Math.sin(t / 1400 + f.fase) * .012) * dt;
-    // se esquivan entre sí
-    vuelan.forEach(o => { if (o === f || t < o.vuelve) return; const dx = f.x - o.x, dy = f.y - o.y, dd = Math.hypot(dx, dy);
-      if (dd < 160) { let e = Math.atan2(dy, dx) - f.a; e = Math.atan2(Math.sin(e), Math.cos(e)); f.a += e * .03 * dt * (1 - dd / 160); } });
-    const vel = f.vel * (1 + .3 * Math.sin(t / 900 + f.fase));
-    f.x += Math.cos(f.a) * vel * dt; f.y += Math.sin(f.a) * vel * dt + Math.sin(t / 380 + f.fase) * .3;
-    f.el.style.transform = `translate(${f.x - f.w / 2}px,${f.y - f.h / 2}px) rotate(${f.a + Math.PI / 2}rad)`;
-    const m = f.w * 1.2;
-    if (f.x < -m || f.x > W + m || f.y < -m || f.y > H + m) entrar(f, t, rnd(1500, 5000));   // salió: vuelve más tarde
+    const u = (t - f.ini) / f.dur;
+    if (u < 0) { f.el.style.opacity = '0'; return; }
+    if (u > 1) { f.el.style.opacity = '0'; pasada(f, t, rnd(6000, 12000)); return; }
+    const [x, y] = pos(f, u); f.el.style.opacity = '1';
+    if (f.tipo === 'hada') { f.el.style.transform = `translate(${x - f.w / 2}px,${y - f.h / 2}px) scaleX(${f.dir > 0 ? -1 : 1})`; return; }
+    const [x2, y2] = pos(f, Math.min(1, u + .004));
+    f.el.style.transform = `translate(${x - f.w / 2}px,${y - f.h / 2}px) rotate(${Math.atan2(y2 - y, x2 - x) + Math.PI / 2}rad)`;
   });
   requestAnimationFrame(volar);
 }
-if (reduceM) vuelan.forEach((f, k) => { f.el.style.opacity = '1'; f.el.style.transform = `translate(${innerWidth * (.15 + k * .17)}px,${innerHeight * (.2 + (k % 3) * .25)}px)`; });
+if (reduceM) vuelan.forEach((f, k) => { f.el.style.opacity = '1'; f.el.style.transform = `translate(${innerWidth * (.15 + k * .3)}px,${innerHeight * franjas[f.k]}px)`; });
 else requestAnimationFrame(volar);
 
 /* lucecitas en canvas: rosa, durazno y perla */
