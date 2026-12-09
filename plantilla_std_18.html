@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Save the Date · Mis 18 · Tomás</title>
+<meta name="description" content="Save the date digital para 18 años · negro y plateado.">
+<meta property="og:title" content="Save the Date · Los 18 de Tomás">
+<meta property="og:description" content="Guardá la fecha · Tocá para abrir">
+<meta property="og:image" content="https://celebrainvitaciones.com/images/std18/globo-18.webp">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   ocasión: save the date de 18 para varón, sobrio y con onda de fiesta
+   IDEA    una noche en negro y plateado, como un globo metalizado bajo luces
+   PICTURE el globo "18" plateado grande, con los globos y el brindis
+   COLOUR  negro grafito, plata cromada y blanco
+   TYPE    Bebas Neue (títulos) + Inter (datos)
+   LAYOUT  una columna; entrada a pantalla completa, después la tarjeta */
+:root{--negro:#0E0F12;--grafito:#1A1C21;--plata:#C9CDD4;--plata2:#8E949E;--blanco:#F4F5F7;
+  --tit:"Bebas Neue",Impact,sans-serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:var(--negro);color:var(--blanco);font-family:var(--sans);font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.cerrada{overflow:hidden}
+body.cerrada main,body.cerrada footer{opacity:0}
+main,footer{transition:opacity 1s ease .2s}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.fondo{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(60% 40% at 50% 0%,rgba(201,205,212,.16),transparent 70%),
+  radial-gradient(50% 35% at 50% 100%,rgba(201,205,212,.10),transparent 70%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 6px),var(--negro)}
+.cromo{background:linear-gradient(180deg,#FFFFFF 0%,#D9DDE3 35%,#8E949E 52%,#E9ECF0 68%,#A9AFB8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* entrada */
+#entrada{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:inherit;transition:opacity .8s ease,visibility 0s .8s}
+#entrada::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 45% at 50% 40%,#23262C,var(--negro) 75%)}
+#entrada.fin{opacity:0;visibility:hidden}
+.e-kick{font-size:.8rem;letter-spacing:.4em;text-transform:uppercase;color:var(--plata2)}
+.e-18{width:min(250px,64vw);animation:flota 4s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+@keyframes flota{50%{transform:translateY(-12px) rotate(-2deg)}}
+.e-nom{font-family:var(--tit);font-size:min(4.4rem,18vw);line-height:1;letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;border-radius:4px;font-family:var(--sans);font-weight:600;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--negro);background:linear-gradient(180deg,#FFFFFF,#C9CDD4 55%,#A9AFB8);box-shadow:0 0 0 1px rgba(255,255,255,.4),0 10px 24px -10px rgba(0,0,0,.8);white-space:nowrap}
+.btn:active{scale:.97}
+.btn.linea{color:var(--blanco);background:transparent;border:1px solid var(--plata2);box-shadow:none}
+
+/* tarjeta */
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:46px 22px 20px;text-align:center}
+.std{font-family:var(--tit);font-size:clamp(3.4rem,17vw,4.6rem);line-height:.9;letter-spacing:.04em}
+.std small{display:block;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.42em;color:var(--plata2);margin-bottom:10px;-webkit-text-fill-color:var(--plata2)}
+.hero{position:relative;margin:18px auto 6px;width:min(330px,82vw)}
+.hero .g18{width:100%;filter:drop-shadow(0 20px 32px rgba(0,0,0,.65))}
+.hero .gb{position:absolute;width:28%;right:-6%;top:-8%;animation:flota 5s ease-in-out infinite}
+.nom{font-family:var(--tit);font-size:clamp(3.6rem,19vw,5rem);line-height:1;letter-spacing:.06em;margin-top:4px}
+.raya{width:70px;height:2px;margin:14px auto;background:linear-gradient(90deg,transparent,var(--plata),transparent)}
+.datos{display:grid;gap:10px;margin-top:8px;text-align:left}
+.datos div{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(201,205,212,.22);border-radius:10px;background:rgba(255,255,255,.03)}
+.datos img{width:30px;height:30px;object-fit:contain;filter:brightness(2.3)}
+.datos b{display:block;font-family:var(--tit);font-weight:400;font-size:1.55rem;line-height:1;letter-spacing:.04em}
+.datos span{font-size:.92rem;color:var(--plata)}
+.reloj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.reloj div{padding:12px 2px 8px;border-radius:8px;background:linear-gradient(180deg,#22252B,#15171B);border:1px solid rgba(201,205,212,.22)}
+.reloj b{display:block;font-family:var(--tit);font-weight:400;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.reloj small{display:block;margin-top:4px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--plata2)}
+.botones{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:24px}
+.brindis{width:min(170px,44vw);margin:30px auto 0;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+.nota{font-family:var(--tit);font-size:1.8rem;letter-spacing:.06em;line-height:1.05;margin-top:6px}
+.nota small{display:block;font-family:var(--sans);font-size:.9rem;letter-spacing:0;color:var(--plata);margin-top:6px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+footer{position:relative;z-index:1;padding:22px 20px 90px;text-align:center;font-size:.72rem;color:var(--plata2)}
+footer a{text-decoration:none}
+#musica{position:fixed;right:14px;bottom:14px;z-index:30;width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#A9AFB8);color:var(--negro);font-size:1.2rem;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -8px rgba(0,0,0,.8)}
+body.cerrada #musica{display:none}
+#musica.pausa{opacity:.6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="cerrada">
+<div class="fondo" aria-hidden="true"></div>
+
+<div id="entrada">
+  <p class="e-kick">Save the date</p>
+  <img class="e-18" src="images/std18/globo-18.webp" alt="18">
+  <p class="e-nom cromo" id="e-nom">Tomás</p>
+  <button class="btn" id="abrir" style="margin-top:10px">Abrir</button>
+</div>
+
+<main>
+  <h1 class="std cromo rv"><small>Guardá la fecha</small>Save the date</h1>
+  <div class="hero rv">
+    <img class="g18" src="images/std18/globo-18.webp" alt="18">
+    <img class="gb" src="images/std18/globos.webp" alt="">
+  </div>
+  <p class="nom cromo rv" id="nombre">Tomás</p>
+  <div class="raya"></div>
+  <div class="datos rv">
+    <div><img src="images/std18/ic-calendario.webp" alt=""><p><b id="d-fecha">Sábado 15 de mayo</b><span id="d-anio">2027</span></p></div>
+    <div><img src="images/std18/ic-reloj.webp" alt=""><p><b id="d-hora">22:00 hs</b><span>¡No llegues tarde!</span></p></div>
+    <div><img src="images/std18/ic-ubicacion.webp" alt=""><p><b id="d-lugar">Salón de eventos</b><span id="d-ciudad">Ciudad</span></p></div>
+  </div>
+  <div class="reloj rv" aria-live="polite">
+    <div><b id="cd-d">00</b><small>Días</small></div>
+    <div><b id="cd-h">00</b><small>Horas</small></div>
+    <div><b id="cd-m">00</b><small>Min</small></div>
+    <div><b id="cd-s">00</b><small>Seg</small></div>
+  </div>
+  <div class="botones rv">
+    <a class="btn" id="agendar" target="_blank" rel="noopener">Agendar la fecha</a>
+    <a class="btn linea" id="mapa" target="_blank" rel="noopener">Ver ubicación</a>
+  </div>
+  <img class="brindis rv" src="images/std18/brindis.webp" alt="">
+  <p class="nota cromo rv">Brindemos juntos<small>La invitación con todos los detalles llega pronto</small></p>
+</main>
+
+<footer><a href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Creada por Celebra Invitaciones</a></footer>
+<button id="musica" aria-label="Pausar o reanudar la música">♪</button>
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+/* ============ Datos ============ */
+const C = {
+  nombre: "Tomás",
+  fechaISO: "2027-05-15T22:00:00-03:00",
+  fechaTexto: "Sábado 15 de mayo", anio: "2027", hora: "22:00 hs",
+  lugar: "Salón de eventos", ciudad: "Ciudad",
+  mapaLink: "https://maps.google.com",
+  cancion: ""              // ej: "images/std18/cancion.mp3"
+};
+{
+const $ = id => document.getElementById(id);
+document.title = 'Save the Date · Mis 18 · ' + C.nombre;
+$('e-nom').textContent = C.nombre; $('nombre').textContent = C.nombre;
+$('d-fecha').textContent = C.fechaTexto; $('d-anio').textContent = C.anio; $('d-hora').textContent = C.hora;
+$('d-lugar').textContent = C.lugar; $('d-ciudad').textContent = C.ciudad; $('mapa').href = C.mapaLink;
+if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
+$('abrir').onclick = () => { $('entrada').classList.add('fin'); document.body.classList.remove('cerrada'); if (C.cancion) $('audio').play().catch(() => {}); };
+$('musica').onclick = () => { const a = $('audio'); a.paused ? a.play() : a.pause(); $('musica').classList.toggle('pausa', a.paused); };
+const meta = new Date(C.fechaISO).getTime(), p2 = n => String(n).padStart(2, '0');
+function tic() { const d = Math.max(0, meta - Date.now()) / 1000;
+  [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), Math.floor(d % 60)].forEach((v, i) => $(['cd-d','cd-h','cd-m','cd-s'][i]).textContent = p2(v)); }
+tic(); setInterval(tic, 1000);
+const ini = new Date(C.fechaISO), g = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+$('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Los 18 de ' + C.nombre) + '&dates=' + g(ini) + '/' + g(new Date(ini.getTime() + 6 * 3600e3)) + '&location=' + encodeURIComponent(C.lugar + ', ' + C.ciudad);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
