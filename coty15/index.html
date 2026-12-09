@@ -72,7 +72,7 @@ main{position:relative;z-index:2}
 .e-nom{font-family:var(--script);font-size:min(8.5rem,34vw);line-height:1.1;padding:0 .15em}
 .e-mp{margin:10px auto 30px;animation:flota 3.2s ease-in-out infinite}
 /* hadas */
-.e-hada{display:block;width:min(170px,44vw);margin:6px auto 26px;animation:hadaflota 4.2s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,215,232,.9)) drop-shadow(0 0 36px rgba(255,150,195,.5))}
+.e-hada{display:block;width:min(190px,48vw);margin:6px auto 26px;animation:hadaflota 4.2s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,215,232,.9)) drop-shadow(0 0 36px rgba(255,150,195,.5))}
 .portada-w{position:relative}
 .hada-p{position:absolute;z-index:3;right:-6%;top:-140px;width:min(195px,48vw);animation:hadaflota 4.2s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,210,230,.85)) drop-shadow(0 0 40px rgba(255,150,195,.5))}
 @keyframes hadaflota{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(6px,-14px) rotate(2deg)}}
@@ -116,7 +116,7 @@ h2 em{font-family:var(--script);font-style:normal;font-weight:400;font-size:1.45
 .p-mis{margin-bottom:4px;font-family:var(--serif);font-size:2.1rem;letter-spacing:.5em;text-transform:uppercase;color:var(--luz);text-shadow:0 2px 10px rgba(110,30,70,.7)}
 .p-nom{font-family:var(--script);font-weight:400;font-size:min(12rem,46vw);line-height:1.05;padding:0 .15em}
 .p-15{font-family:var(--serif);font-size:min(6.5rem,26vw);line-height:1;margin-top:-10px}
-.p-fecha{margin-top:24px;font-variant-numeric:lining-nums;display:inline-flex;gap:12px;align-items:center;font-size:clamp(1.5rem,6.6vw,2rem);letter-spacing:.14em;font-family:var(--serif);font-weight:500;padding:4px 18px;border-radius:99px;background:radial-gradient(closest-side,rgba(110,30,70,.45),transparent);color:var(--luz);font-weight:400;text-shadow:0 2px 10px rgba(110,30,70,.8)}
+.p-fecha{margin-top:24px;font-variant-numeric:lining-nums;display:inline-flex;gap:12px;align-items:center;font-size:clamp(2.1rem,9.4vw,2.8rem);letter-spacing:.08em;font-family:var(--serif);font-weight:500;padding:6px 22px;border-radius:99px;background:radial-gradient(closest-side,rgba(110,30,70,.45),transparent);color:var(--luz);font-weight:400;text-shadow:0 2px 10px rgba(110,30,70,.8)}
 .p-fecha::before,.p-fecha::after{content:"✦";color:var(--blush)}
 .bajar{margin-top:40px;font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--luz);text-shadow:0 2px 10px rgba(110,30,70,.8);cursor:pointer;background:none}
 .bajar span{display:block;font-style:normal;animation:baja 1.8s ease-in-out infinite}
@@ -124,6 +124,9 @@ h2 em{font-family:var(--script);font-style:normal;font-weight:400;font-size:1.45
 
 /* ============ Frase ============ */
 .frase{font-family:var(--serif);font-style:italic;font-size:clamp(1.7rem,7.4vw,2.2rem);line-height:1.35;color:var(--luz);text-shadow:0 2px 14px rgba(110,30,70,.95)}
+.frase .f1{display:block;font-size:clamp(1.65rem,7vw,2.1rem);line-height:1.3}
+.frase .f2{display:block;font-family:var(--script);font-style:normal;font-size:clamp(3.6rem,17vw,4.8rem);line-height:1.15;margin:8px 0 4px;text-shadow:0 0 16px rgba(255,255,255,.6),0 0 38px rgba(232,110,150,.8),0 3px 12px rgba(110,30,70,.8)}
+.frase .f3{display:block;font-size:clamp(1.9rem,8.2vw,2.5rem);font-weight:500;line-height:1.25}
 .caja-frase{padding:34px 22px;border-radius:30px;background:radial-gradient(closest-side,rgba(120,40,80,.45),rgba(120,40,80,.22) 70%,transparent)}
 
 /* ============ Cuenta regresiva: burbujas ============ */
@@ -223,7 +226,7 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
   <section style="min-height:75svh">
     <div class="wrap caja-frase">
       <img src="../images/coty15/destellos-perla.webp" alt="" class="titila rv" style="width:84px;--d:2.2s">
-      <p class="frase rv">“Hay noches que nacen de un deseo pedido a una estrella…<br>esta es la mía.<br>Vení a brillar conmigo.”</p>
+      <p class="frase rv"><span class="f1">“Hay noches que nacen de un deseo pedido a una estrella…</span><span class="f2">esta es la mía.</span><span class="f3">Vení a brillar conmigo.”</span></p>
     </div>
   </section>
 
@@ -407,10 +410,10 @@ function pos(f, u) {
   const W = innerWidth, m = f.w;
   return [f.dir > 0 ? -m + (W + 2 * m) * u : W + m - (W + 2 * m) * u, f.y0 + f.dy * u + Math.sin(u * Math.PI * 2 + f.fase) * 22];
 }
-const vuelan = [['mp',1,96,.34,0],['hada',0,92,0,1],['mp',2,78,.38,2]].map(([tipo,n,w,b,k], i) => {
+const vuelan = [['mp',1,96,.34,0],['hada',0,110,0,1],['mp',2,78,.38,2]].map(([tipo,n,w,b,k], i) => {
   const v = document.createElement('div'); v.className = tipo === 'hada' ? 'hada-v' : 'vuela'; v.style.width = w + 'px';
   v.innerHTML = tipo === 'hada' ? `<img src="${IMG}hada-vuela.webp" alt="">` : mp(n, `--w:${w}px;--b:${b}s`); deco.appendChild(v);
-  const f = { el: v, tipo, k, w, h: tipo === 'hada' ? w * 1.52 : w * 180 / 233, fase: Math.random() * 6.28 };
+  const f = { el: v, tipo, k, w, h: tipo === 'hada' ? w * 1.31 : w * 180 / 233, fase: Math.random() * 6.28 };
   pasada(f, performance.now(), 1500 + i * 7000);                                // aparecen de a una
   return f;
 });
