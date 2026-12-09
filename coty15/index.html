@@ -191,6 +191,18 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
 .cfooter .cf-redes a{width:40px;height:40px;border-radius:50%;border:1px solid var(--rosa2);display:flex;align-items:center;justify-content:center}
 .cfooter .cf-redes svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){.btn,.btn::before,h2 em,.p-nom.luz,.e-nom.luz,.vidrio::before,.fondo,.rayos,.titila,.e-mp,.e-hada,.hada-p,.hada-v img,.btn::after,.orbe,.bajar span,.mp img,.perfil{animation:none}.rv{opacity:1;transform:none;filter:none}}
+/* ============ Rendimiento: sin animaciones pesadas para que no se tilde ============ */
+.btn{animation:none}
+.btn::after,.btn::before{display:none}
+h2 em{animation:none}
+.p-nom.luz,.e-nom.luz{animation:none}
+.vidrio{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,245,248,.9)}
+.vidrio::before{animation:none}
+.vidrio.in::after{display:none}
+.mp{filter:none}
+.hada-v img{animation:none}
+.fondo{translate:none}
+.rayos{animation:none;mix-blend-mode:normal;opacity:.55}
 </style>
 </head>
 <body class="cerrada">
@@ -277,7 +289,7 @@ footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display
       <p class="kick">Lo que tenés que saber</p>
       <h2>Información <em>importante</em></h2>
       <div class="info">
-        <div><span class="ic">🎟️</span><span><b>Pago de tarjetas</b><p id="i-tarjetas">Del 20 de enero al 1 de marzo.</p></span></div>
+        <div><span class="ic">🎟️</span><span><b>Pago de tarjetas</b><p id="i-tarjetas">Del 1 de enero al 1 de marzo.</p></span></div>
         <div><span class="ic">💌</span><span><b>Confirmación</b><p id="i-confirma"></p></span></div>
       </div>
       <button class="btn" id="ver-tarjeta" style="margin-top:20px">Pagar mi tarjeta 🎟️</button>
@@ -356,7 +368,7 @@ const C = {
   direccion: "Fighiera, Santa Fe",
   mapaLink: "https://maps.app.goo.gl/jVn9Lsp3NG4gXEqU6",
   confirmarAntes: "Confirmá tu asistencia antes del 1 de marzo ✨",   // PENDIENTE: fecha límite real
-  tarjetas: "Se pueden abonar desde el 20 de enero hasta el 1 de marzo.",
+  tarjetas: "Se pueden abonar desde el 1 de enero hasta el 1 de marzo.",
   aliasTarjeta: "Dany.lilo22", titularTarjeta: "",
   aliasRegalo: "Dany.lilo22", titularRegalo: "",
   whatsappNumero: "5493402531760",
@@ -439,7 +451,7 @@ const tonos = ['255,214,226', '255,201,180', '255,246,236', '242,150,182'];
 function crear() {
   dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
   cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
-  luces = Array.from({ length: Math.round(innerWidth * innerHeight / 9000) }, () => ({
+  luces = Array.from({ length: Math.round(innerWidth * innerHeight / 16000) }, () => ({
     x: Math.random() * W, y: Math.random() * H, r: (.8 + Math.random() * 1.8) * dpr,
     vx: (Math.random() - .5) * .25 * dpr, vy: (-.15 - Math.random() * .35) * dpr,
     f: .6 + Math.random() * 1.6, fase: Math.random() * 6.28, c: tonos[Math.floor(Math.random() * tonos.length)]
