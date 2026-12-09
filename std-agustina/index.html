@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Save the Date · Agustina</title>
+<title>Save the Date · Mis XV · Agustina</title>
 <meta name="description" content="Reservá la fecha: 26 de febrero de 2027 · Salón Victoria, Oberá.">
-<meta property="og:title" content="Save the Date · Agustina 🎠">
+<meta property="og:title" content="Save the Date · Los 15 de Agustina 🎠">
 <meta property="og:description" content="26 · 02 · 2027 · Tocá para abrir el sobre">
 <meta property="og:image" content="https://celebrainvitaciones.com/images/std-agustina/sobre-cerrado.webp">
 <meta name="theme-color" content="#F7EFE3">
@@ -57,6 +57,7 @@ main{max-width:460px;margin:0 auto;padding:34px 22px 30px;text-align:center}
 .std{font-family:var(--vict);font-size:1.55rem;letter-spacing:.16em;color:var(--azul)}
 .carrusel{display:block;width:min(340px,86vw);margin:10px auto 0;transform-origin:50% 90%;animation:gira 7s ease-in-out infinite}
 @keyframes gira{50%{transform:translateY(-6px) rotate(.6deg)}}
+.xv{margin-top:8px;font-family:var(--vict);font-size:1.35rem;letter-spacing:.3em;color:var(--oro)}
 .nom{font-family:var(--script);font-weight:400;font-size:min(5.4rem,21vw);line-height:1.05;color:var(--tinta);margin-top:6px}
 .adorno{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--oro);margin:8px 0 10px}
 .adorno::before,.adorno::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
@@ -80,6 +81,10 @@ main{max-width:460px;margin:0 auto;padding:34px 22px 30px;text-align:center}
 footer{max-width:460px;margin:0 auto;padding:10px 22px 40px;text-align:center;font-family:var(--sans);font-size:.78rem;color:var(--tinta2)}
 footer a{text-decoration:none}
 footer .sep{display:block;width:40px;height:1px;background:var(--oro2);margin:0 auto 12px}
+/* música */
+#musica{position:fixed;right:14px;bottom:14px;z-index:30;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#9E2A30,var(--lacre));border:1px solid var(--oro2);box-shadow:0 0 0 3px var(--papel),0 0 0 4px var(--oro2),0 8px 18px -8px rgba(110,20,30,.7);color:#FFF4E6;font-size:1.4rem;display:flex;align-items:center;justify-content:center;transition:opacity 1s ease}
+body.cerrada #musica{opacity:0;pointer-events:none}
+#musica.pausa{opacity:.6}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -94,13 +99,15 @@ footer .sep{display:block;width:40px;height:1px;background:var(--oro2);margin:0 
     <img class="abierto" src="../images/std-agustina/sobre-abierto.webp" alt="">
   </div>
   <button class="btn" id="abrir">Abrir el sobre</button>
+  <p class="s-txt" style="font-size:.85rem">con música ♪</p>
 </div>
 
 <main>
   <div class="carta rv">
     <p class="std">Save the Date</p>
     <img class="carrusel" src="../images/std-agustina/carrusel.webp" alt="Carrusel victoriano con flores y moños">
-    <h1 class="nom" id="nombre">Agustina</h1>
+    <p class="xv">Mis XV</p>
+    <h1 class="nom" id="nombre" style="margin-top:0">Agustina</h1>
     <div class="adorno">✦</div>
     <p class="fecha" id="fecha">26 · 02 · 2027</p>
     <p class="dia" id="dia">Viernes 26 de febrero · 20:30 hs</p>
@@ -118,6 +125,9 @@ footer .sep{display:block;width:40px;height:1px;background:var(--oro2);margin:0 
     <p class="nota">Reservá la fecha. La invitación con todos los detalles llegará pronto ✨</p>
   </div>
 </main>
+
+<button id="musica" aria-label="Pausar o reanudar la música">♪</button>
+<audio id="audio" src="../images/std-agustina/cancion.mp3" loop preload="none"></audio>
 
 <footer>
   <span class="sep"></span>
@@ -143,7 +153,7 @@ if (para) document.querySelector('.s-txt').textContent = para + ', tenés una ca
 
 /* abrir el sobre */
 $('abrir').onclick = () => {
-  $('caja').classList.add('abre'); $('abrir').disabled = true;
+  $('caja').classList.add('abre'); $('abrir').disabled = true; $('audio').play().catch(() => {});
   setTimeout(() => { $('sobre').classList.add('fin'); document.body.classList.remove('cerrada'); document.querySelectorAll('.rv').forEach(e => e.classList.add('in')); }, 1500);
 };
 
@@ -152,8 +162,9 @@ const meta = new Date(C.fechaISO).getTime(), p2 = n => String(n).padStart(2, '0'
 function tic() { const d = Math.max(0, meta - Date.now()) / 1000;
   [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), Math.floor(d % 60)].forEach((v, i) => $(['cd-d','cd-h','cd-m','cd-s'][i]).textContent = p2(v)); }
 tic(); setInterval(tic, 1000);
+$('musica').onclick = () => { const a = $('audio'); a.paused ? a.play() : a.pause(); $('musica').classList.toggle('pausa', a.paused); };
 const ini = new Date(C.fechaISO), g = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-$('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Agustina · Save the Date 🎠') + '&dates=' + g(ini) + '/' + g(new Date(ini.getTime() + 6 * 3600e3)) + '&location=' + encodeURIComponent(C.lugar + ', ' + C.ciudad);
+$('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Los 15 de Agustina 🎠') + '&dates=' + g(ini) + '/' + g(new Date(ini.getTime() + 6 * 3600e3)) + '&location=' + encodeURIComponent(C.lugar + ', ' + C.ciudad);
 }
 </script>
 </body>
