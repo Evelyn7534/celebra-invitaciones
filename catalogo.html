@@ -139,6 +139,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="cumple" aria-pressed="false">Cumpleaños</button>
       <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="boda" aria-pressed="false">Casamientos</button>
       <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="comunion" aria-pressed="false">Comunión</button>
+      <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="std" aria-pressed="false">Save the Date</button>
     </div>
   </section>
 
@@ -152,6 +153,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           data-cat ("15" o "18-25"), el color de fondo del .stage, la imagen,
           el link de la demo, el nombre, las etiquetas y el texto de WhatsApp.
         -->
+
+        <!-- NUEVO. VALENTINA · MINIMALISTA · PLAN CLÁSICA -->
+        <article class="design-card reveal flex flex-col" data-cat="15" data-name="Valentina">
+          <a href="plantilla_15_simple.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
+            <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">♥ NUEVO</span>
+            <img src="images/mockup-valentina15.webp" alt="Invitación digital de 15 años minimalista con foto de portada y carrusel, celeste grisáceo" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
+          </a>
+          <div class="px-1 flex flex-col gap-3 flex-1 text-center">
+            <div>
+              <h2 class="font-serif text-lg sm:text-2xl leading-tight">Valentina</h2>
+              <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Minimalista con fotos · Plan Clásica</p>
+            </div>
+            <div class="mt-auto grid sm:grid-cols-2 gap-2">
+              <a href="plantilla_15_simple.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
+              <a href="https://wa.me/5491136218114?text=Hola%21%20Me%20gust%C3%B3%20el%20dise%C3%B1o%20Valentina%20%2815%20minimalista%2C%20plan%20Cl%C3%A1sica%29%20para%20mi%20invitaci%C3%B3n" target="_blank" rel="noopener" data-choose class="inline-flex items-center justify-center rounded-xl bg-primary text-white text-xs sm:text-sm font-bold py-2.5 hover:bg-primaryDark transition-colors">Elegir este</a>
+            </div>
+          </div>
+        </article>
 
         <!-- NUEVO. MÍA -->
         <article class="design-card reveal flex flex-col" data-cat="15" data-name="Mía">
@@ -172,7 +191,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- NUEVO. JOSEFINA -->
-        <article class="design-card reveal flex flex-col" data-cat="15" data-name="Josefina">
+        <article class="design-card reveal flex flex-col" data-cat="15 std" data-name="Josefina">
           <a href="plantilla_std_victoriano.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">♥ NUEVO</span>
             <img src="images/mockup-std-victoriano.webp" alt="Save the date digital de 15 años con carrusel victoriano y sobre lacrado" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -364,7 +383,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- NUEVO. TOMÁS · SAVE THE DATE 18 -->
-        <article class="design-card reveal flex flex-col" data-cat="18-25" data-name="Tomás">
+        <article class="design-card reveal flex flex-col" data-cat="18-25 std" data-name="Tomás">
           <a href="plantilla_std_18.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">♥ NUEVO</span>
             <img src="images/mockup-std18.webp" alt="Save the date digital de 18 años, negro y plateado con globo 18 metalizado" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -853,7 +872,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     filters.forEach(function(x){ var on = x.getAttribute('data-filter') === cat; x.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) hay = true; });
     if (!hay) return mostrar('15');
     cards.forEach(function(c){
-      var show = c.getAttribute('data-cat') === cat;
+      var show = (' ' + c.getAttribute('data-cat') + ' ').indexOf(' ' + cat + ' ') > -1;
       c.hidden = !show;
       if (show) c.classList.add('in');
     });
