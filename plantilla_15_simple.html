@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis 15 · Valentina</title>
+<meta name="description" content="Invitación digital simple y elegante para 15 años · Plan Clásica.">
+<meta property="og:title" content="Mis 15 · Valentina ✨">
+<meta property="og:description" content="Tocá para ver la invitación">
+<meta name="theme-color" content="#99A9C0">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plantilla simple · Plan Clásica
+   Bandas alternadas (blanco / color), íconos de línea, nombre en caligrafía.
+   Para cambiar toda la paleta alcanza con tocar --c, --c2 y --c3. */
+:root{
+  --c:#99A9C0;      /* color principal de las bandas */
+  --c2:#E8EDF4;     /* tono claro */
+  --c3:#5D6D86;     /* tono oscuro para textos sobre blanco */
+  --blanco:#FFFFFF; --tinta:#3E4859;
+  --script:"Allura",cursive; --sans:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--c2);color:var(--tinta);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.cerrada{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.app{max-width:480px;margin:0 auto;background:var(--blanco);min-height:100svh;box-shadow:0 0 40px rgba(0,0,0,.06)}
+
+/* entrada */
+#entrada{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--c2);transition:opacity .8s ease,visibility 0s .8s}
+#entrada.fin{opacity:0;visibility:hidden}
+.e-card{width:min(360px,100%);padding:48px 26px;background:#fff;border-radius:22px;text-align:center;box-shadow:0 20px 50px -20px rgba(62,72,89,.35)}
+.e-tit{font-size:1.35rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--c3)}
+.e-sub{margin:8px 0 22px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;border-radius:6px;background:var(--c);color:#fff;font-family:var(--sans);font-weight:500;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.btn:active{scale:.97}
+.btn.borde{background:transparent;color:inherit;border:1px solid currentColor}
+.btn.blanco{background:#fff;color:var(--c3)}
+
+/* bandas */
+.band{padding:64px 26px;text-align:center}
+.band.color{background:var(--c);color:#fff}
+.ico{width:46px;height:46px;margin:0 auto 12px;display:block;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.band:not(.color) .ico{color:var(--c)}
+.tit{font-size:1.35rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.band:not(.color) .tit{color:var(--c3)}
+.sub{font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.txt{font-size:1rem;margin-top:8px}
+.linea{width:160px;height:1px;background:currentColor;opacity:.5;margin:18px auto}
+.band:not(.color) .linea{background:var(--c)}
+
+/* portada */
+.portada{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:40px 24px 54px;text-align:center;color:#fff;overflow:hidden;background:var(--c)}
+.portada .p-foto{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 22%}
+.portada>*{position:relative;z-index:2}
+.portada .p-foto{z-index:0}
+.portada::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(40,52,72,0) 38%,rgba(64,80,106,.55) 62%,rgba(52,66,90,.9) 100%)}
+.chispa{position:absolute;color:#fff;opacity:.85;font-size:var(--s);animation:titila var(--d) ease-in-out infinite alternate}
+@keyframes titila{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.1)}}
+.p-mis{position:relative;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.p-nom{position:relative;font-family:var(--script);font-weight:400;font-size:min(6.6rem,25vw);line-height:1.05;margin:2px 0 14px;padding:0 .1em;text-shadow:0 4px 18px rgba(40,55,80,.35)}
+.reloj{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:6px}
+.reloj div{min-width:58px}
+.reloj b{display:block;font-size:1.9rem;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
+.reloj small{display:block;margin-top:4px;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.reloj i{font-style:normal;font-size:1.6rem;line-height:1}
+.p-baja{position:relative;margin-top:20px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+.p-baja span{display:block;font-size:1.2rem;animation:baja 1.8s ease-in-out infinite}
+@keyframes baja{50%{transform:translateY(6px)}}
+
+/* carrusel de fotos · pantalla completa, foto entera */
+.fotos{position:relative;height:100svh;min-height:560px;background:var(--c3);overflow:hidden}
+.car{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.car figure{position:relative;flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;overflow:hidden}
+.car figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(52,66,90,.45),rgba(52,66,90,0) 18%,rgba(52,66,90,0) 82%,rgba(52,66,90,.45))}
+.car .foto{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.fotos .tit{position:absolute;z-index:2;top:max(28px,env(safe-area-inset-top));left:0;right:0;text-align:center;color:#fff;pointer-events:none}
+.puntos{position:absolute;z-index:2;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.puntos button{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.5;transition:opacity .3s,width .3s}
+.puntos button.on{opacity:1;width:22px;border-radius:4px}
+.flecha{position:absolute;z-index:2;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:rgba(255,255,255,.85);color:var(--c3);font-size:1.2rem;line-height:40px;text-align:center}
+.flecha.izq{left:12px}.flecha.der{right:12px}
+
+/* frases */
+.frase{font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c3);line-height:1.7;max-width:320px;margin:0 auto}
+.frase b{font-weight:600}
+
+/* datos */
+.dato{font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.caja{display:none;margin:16px auto 0;max-width:320px;padding:16px;border:1px dashed currentColor;border-radius:10px}
+.caja.on{display:block}
+.caja small{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.alias{font-size:1.25rem;font-weight:500;margin:4px 0 10px;word-break:break-all}
+
+/* confirmación */
+.form{max-width:340px;margin:20px auto 0;padding:20px 18px;background:rgba(255,255,255,.92);border-radius:14px;color:var(--tinta);text-align:left}
+.form label{display:block;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--c3);margin:12px 0 6px}
+.form label:first-child{margin-top:0}
+.form input{width:100%;padding:12px 14px;border:1px solid #D3DBE6;border-radius:8px;font:inherit;font-size:1rem;color:var(--tinta);background:#fff;outline:none}
+.form input:focus{border-color:var(--c)}
+.chips{display:flex;gap:8px}
+.chips button{flex:1;padding:11px 6px;border:1px solid #D3DBE6;border-radius:8px;font-size:.85rem;background:#fff}
+.chips button.on{background:var(--c);border-color:var(--c);color:#fff}
+.form .btn{width:100%;margin-top:16px}
+
+/* cierre */
+.cierre{padding:70px 26px 90px;text-align:center;background:var(--c);color:#fff}
+.cierre .p-nom{font-size:min(5.6rem,24vw);margin:6px 0 0}
+.cierre .frase{color:#fff}
+footer{padding:22px 20px 90px;text-align:center;font-size:.72rem;letter-spacing:.06em;color:var(--c3);background:#fff}
+footer a{text-decoration:none}
+
+/* música */
+#musica{position:fixed;right:14px;bottom:14px;z-index:30;width:50px;height:50px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px -6px rgba(62,72,89,.6)}
+#musica svg{width:18px;height:18px;fill:currentColor}
+body.cerrada #musica{display:none}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,16px);padding:10px 18px;border-radius:99px;background:var(--c3);color:#fff;font-size:.85rem;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="cerrada">
+
+<div id="entrada">
+  <div class="e-card">
+    <p class="e-tit" id="e-tit">Mis 15 Valentina</p>
+    <p class="e-sub">Quiero que seas parte de este momento tan importante para mí</p>
+    <button class="btn" id="ingresar">Ingresar</button>
+  </div>
+</div>
+
+<div class="app">
+  <!-- Portada -->
+  <header class="portada">
+    <img class="p-foto" src="images/valentina15/portada.webp" alt="Valentina">
+    <p class="p-mis">Mis 15 años</p>
+    <h1 class="p-nom" id="nombre">Valentina</h1>
+    <div class="reloj" aria-live="polite">
+      <div><b id="cd-d">00</b><small>Días</small></div><i>:</i>
+      <div><b id="cd-h">00</b><small>Horas</small></div><i>:</i>
+      <div><b id="cd-m">00</b><small>Minutos</small></div><i>:</i>
+      <div><b id="cd-s">00</b><small>Segundos</small></div>
+    </div>
+    <p class="p-baja">Deslizá<span>↓</span></p>
+  </header>
+
+  <!-- Frase -->
+  <section class="band rv">
+    <div class="linea"></div>
+    <p class="frase" id="frase">Hay momentos inolvidables que se guardan en el corazón para siempre. Por eso quiero que compartas conmigo esta noche tan especial.</p>
+    <div class="linea"></div>
+  </section>
+
+  <!-- Carrusel de fotos (hasta 5) -->
+  <section class="fotos">
+    <p class="tit">Mis momentos</p>
+    <div class="car" id="car">
+      <figure><img class="foto" src="images/valentina15/foto-1.webp" alt="Foto 1" loading="lazy"></figure>
+      <figure><img class="foto" src="images/valentina15/foto-2.webp" alt="Foto 2" loading="lazy"></figure>
+      <figure><img class="foto" src="images/valentina15/foto-3.webp" alt="Foto 3" loading="lazy"></figure>
+      <figure><img class="foto" src="images/valentina15/foto-4.webp" alt="Foto 4" loading="lazy"></figure>
+      <figure><img class="foto" src="images/valentina15/foto-5.webp" alt="Foto 5" loading="lazy"></figure>
+    </div>
+    <button class="flecha izq" id="ant" aria-label="Foto anterior">‹</button>
+    <button class="flecha der" id="sig" aria-label="Foto siguiente">›</button>
+    <div class="puntos" id="puntos"></div>
+  </section>
+
+  <!-- Cuándo -->
+  <section class="band color rv">
+    <svg class="ico" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="3"/><path d="M7 19h34M16 6v8M32 6v8"/><text x="24" y="35" text-anchor="middle" font-size="11" fill="currentColor" stroke="none" font-family="Montserrat">31</text></svg>
+    <p class="tit">¿Cuándo?</p>
+    <p class="dato" id="c-fecha">28 de agosto 2027</p>
+    <p class="dato" id="c-hora">| 21:00 hs |</p>
+    <a class="btn blanco" id="agendar" target="_blank" rel="noopener" style="margin-top:18px">Agendar</a>
+  </section>
+
+  <!-- Dónde -->
+  <section class="band rv">
+    <svg class="ico" viewBox="0 0 48 48"><path d="M24 43s-13-12.5-13-23a13 13 0 0 1 26 0c0 10.5-13 23-13 23z"/><circle cx="24" cy="20" r="5"/></svg>
+    <p class="tit">¿Dónde?</p>
+    <p class="dato" id="d-lugar">Salón de eventos</p>
+    <p class="txt" id="d-dir"></p>
+    <a class="btn borde" id="d-mapa" target="_blank" rel="noopener" style="margin-top:16px;color:var(--c3)">Cómo llegar</a>
+  </section>
+
+  <!-- Dress code -->
+  <section class="band color rv">
+    <svg class="ico" viewBox="0 0 48 48"><path d="M14 9h20l8 10-18 22L6 19z"/><path d="M6 19h36M18 9l-4 10 10 22 10-22-4-10"/></svg>
+    <p class="tit">Dress code</p>
+    <p class="dato" id="dress">Elegante sport</p>
+    <div class="linea"></div>
+  </section>
+
+  <!-- Regalos -->
+  <section class="band rv" id="s-regalo">
+    <svg class="ico" viewBox="0 0 48 48"><rect x="7" y="19" width="34" height="22" rx="2"/><path d="M5 13h38v6H5zM24 13v28M24 13c-3-7-12-7-10-1M24 13c3-7 12-7 10-1"/></svg>
+    <p class="tit">Regalos</p>
+    <p class="txt">Tu presencia es mi mejor regalo. Si querés hacerme un obsequio, te dejo mis datos.</p>
+    <button class="btn" id="ver-alias" style="margin-top:16px">Ver alias</button>
+    <div class="caja" id="caja" style="color:var(--c3)"><small>Alias</small><p class="alias" id="alias"></p><button class="btn" id="copiar">Copiar alias</button></div>
+  </section>
+
+  <!-- Confirmación -->
+  <section class="band color rv">
+    <svg class="ico" viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="25" rx="2"/><path d="M6 14l18 13 18-13"/></svg>
+    <p class="tit">Confirmá tu asistencia</p>
+    <p class="sub" id="limite">Antes del 28 de julio 2027</p>
+    <form class="form" id="f-rsvp">
+      <label for="r-nom">Nombre y apellido</label>
+      <input id="r-nom" required autocomplete="name">
+      <label>¿Venís?</label>
+      <div class="chips" id="r-asis"><button type="button" class="on" data-v="si">¡Sí, voy!</button><button type="button" data-v="no">No puedo</button></div>
+      <label for="r-ali">Restricción alimentaria</label>
+      <input id="r-ali" placeholder="Opcional">
+      <button class="btn" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- Cierre -->
+  <section class="cierre rv">
+    <p class="frase">El recuerdo de tu presencia en esta noche nunca lo olvidaré</p>
+    <p class="p-nom" id="firma">Valentina</p>
+  </section>
+
+  <footer><a href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Invitación creada por Celebra Invitaciones</a></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<button id="musica" aria-label="Pausar o reanudar la música"><svg viewBox="0 0 24 24" id="ic-musica"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+/* ============ Datos de la invitación ============ */
+const C = {
+  nombre: "Valentina",
+  fechaISO: "2027-08-28T21:00:00-03:00",
+  fechaTexto: "28 de agosto 2027", hora: "21:00 hs",
+  lugar: "Salón de eventos", direccion: "Dirección del salón",
+  mapaLink: "https://maps.google.com",
+  dressCode: "Elegante sport",
+  confirmarAntes: "Antes del 28 de julio 2027",
+  alias: "alias.de.ejemplo",
+  whatsappNumero: "5491136218114",
+  cancion: "images/lara-15/mis-iconos/musicachopin.mp3"   // canción de la invitación
+};
+{
+const $ = id => document.getElementById(id);
+document.title = 'Mis 15 · ' + C.nombre;
+$('e-tit').textContent = 'Mis 15 ' + C.nombre; $('nombre').textContent = C.nombre; $('firma').textContent = C.nombre;
+$('c-fecha').textContent = C.fechaTexto; $('c-hora').textContent = '| ' + C.hora + ' |';
+$('d-lugar').textContent = C.lugar; $('d-dir').textContent = C.direccion; $('d-mapa').href = C.mapaLink;
+$('dress').textContent = C.dressCode; $('limite').textContent = C.confirmarAntes;
+if (C.alias) $('alias').textContent = C.alias; else $('ver-alias').hidden = true;
+if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
+
+$('ingresar').onclick = () => { $('entrada').classList.add('fin'); document.body.classList.remove('cerrada'); if (C.cancion) $('audio').play().catch(() => {}); };
+const ico = $('ic-musica');
+$('musica').onclick = () => { const a = $('audio'); a.paused ? a.play() : a.pause();
+  ico.innerHTML = a.paused ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>'; };
+
+const meta = new Date(C.fechaISO).getTime(), p2 = n => String(n).padStart(2, '0');
+function tic() { const d = Math.max(0, meta - Date.now()) / 1000;
+  [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), Math.floor(d % 60)].forEach((v, i) => $(['cd-d','cd-h','cd-m','cd-s'][i]).textContent = p2(v)); }
+tic(); setInterval(tic, 1000);
+const ini = new Date(C.fechaISO), g = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+$('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Los 15 de ' + C.nombre) + '&dates=' + g(ini) + '/' + g(new Date(ini.getTime() + 7 * 3600e3)) + '&location=' + encodeURIComponent(C.lugar);
+
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2000); }
+$('ver-alias').onclick = () => $('caja').classList.toggle('on');
+$('copiar').onclick = async () => { try { await navigator.clipboard.writeText(C.alias); } catch {} toast('¡Alias copiado!'); };
+
+let asiste = 'si';
+$('r-asis').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; asiste = b.dataset.v; [...$('r-asis').children].forEach(x => x.classList.toggle('on', x === b)); });
+$('f-rsvp').addEventListener('submit', e => { e.preventDefault(); const n = $('r-nom').value.trim(), al = $('r-ali').value.trim(); if (!n) return;
+  window.open('https://wa.me/' + C.whatsappNumero + '?text=' + encodeURIComponent(asiste === 'si' ? `¡Confirmo mi asistencia a los 15 de ${C.nombre}! ✨\n👤 ${n}${al ? '\n🍽️ ' + al : ''}` : `No voy a poder ir a los 15 de ${C.nombre}.\n👤 ${n}`), '_blank'); });
+
+// carrusel: puntos, foto activa y avance suave cada 4 s
+const car = $('car'), figs = [...car.children], pts = $('puntos');
+figs.forEach((f, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.onclick = () => ir(i, true); pts.appendChild(b); });
+let act = 0, toque = 0;
+function ir(i, manual) { act = (i + figs.length) % figs.length; car.scrollTo({ left: figs[act].offsetLeft, behavior: 'smooth' }); if (manual) toque = Date.now(); }
+function marcar() { const c = car.scrollLeft + car.clientWidth / 2; let m = 0, d = 1e9;
+  figs.forEach((f, i) => { const x = Math.abs(f.offsetLeft + f.clientWidth / 2 - c); if (x < d) { d = x; m = i; } });
+  act = m; figs.forEach((f, i) => f.classList.toggle('act', i === m)); [...pts.children].forEach((b, i) => b.classList.toggle('on', i === m)); }
+car.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+car.addEventListener('touchstart', () => toque = Date.now(), { passive: true });
+$('ant').onclick = () => ir(act - 1, true); $('sig').onclick = () => ir(act + 1, true);
+marcar();
+setInterval(() => { if (document.body.classList.contains('cerrada') || Date.now() - toque < 6000) return; ir(act + 1); }, 4000);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
