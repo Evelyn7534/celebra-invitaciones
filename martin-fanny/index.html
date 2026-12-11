@@ -7,7 +7,7 @@
 <meta name="description" content="Martín y Fanny celebran su ceremonia el 3 de enero de 2027 en el Hotel El Caminante. Te esperamos.">
 <meta property="og:title" content="Martín & Fanny · Nuestra ceremonia">
 <meta property="og:description" content="Domingo 3 de enero de 2027 · Hotel El Caminante">
-<meta property="og:image" content="https://celebrainvitaciones.com/images/martin-fanny/foto-1.webp">
+<meta property="og:image" content="https://celebrainvitaciones.com/images/martin-fanny/foto-2.webp">
 <meta name="theme-color" content="#F7F3EB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 <style>
 /* Martín & Fanny · ceremonia vintage campestre · Plan Exclusiva
    Papelería cálida: marfil, arena, canela y sepia · Pinyon Script + Cormorant Garamond + Montserrat
-   Sobre que se abre → portada con foto → frase → postal del hotel → dress code → confirmación y regalos → rollo de fotos (QR) → cierre */
+   Sobre que se abre → portada con foto → frase → postal del hotel → dress code → confirmación y regalos → mensaje para los novios → cierre */
 :root{
   --fondo:#F7F3EB; --papel:#FCF9F4; --arena:#E6DAC8; --canela:#B89B7E; --sepia:#8C6D53; --tinta:#3E3127; --tinta2:#6E5A4B;
   --script:'Pinyon Script',cursive; --serif:'Cormorant Garamond',Georgia,serif; --sans:'Montserrat',system-ui,sans-serif;
@@ -62,8 +62,9 @@ a{color:inherit}
 .env-frente{position:absolute;inset:0;z-index:3;border-radius:6px;background:linear-gradient(160deg,#E8DBC7,#D9C6AC);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
 .env-frente::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(140,109,83,.18) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.6%,rgba(140,109,83,.18) 50%,transparent 50.6%)}
 .env-solapa{position:absolute;left:0;right:0;top:0;height:56%;transform-origin:50% 0;background:linear-gradient(180deg,#E3D4BE,#D3BEA2);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s ease;z-index:4}
-.sello{position:absolute;left:50%;top:52%;z-index:5;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#A6866A,#7E5F46 70%);color:#F5EBDD;font-family:var(--script);font-size:1.75rem;box-shadow:0 6px 14px -4px rgba(62,49,39,.55),inset 0 0 0 4px rgba(245,235,221,.18);transition:opacity .4s ease,transform .4s ease}
+.sello{position:absolute;left:50%;top:52%;z-index:5;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#A6866A,#7E5F46 70%);color:#F5EBDD;font-family:var(--script);font-size:1.5rem;line-height:1;white-space:nowrap;padding-right:3px;box-shadow:0 6px 14px -4px rgba(62,49,39,.55),inset 0 0 0 4px rgba(245,235,221,.18);transition:opacity .4s ease,transform .4s ease}
 #sobre.abierto .sello{opacity:0;transform:scale(.7)}
+.sello i{font-family:var(--serif);font-style:italic;font-size:.72em;margin:0 .06em;opacity:.85}
 #sobre.abierto .env-solapa{transform:rotateX(180deg);z-index:0}
 #sobre.abierto .env-carta{z-index:2}
 #sobre.abierto .env-carta{transform:translateY(-46%)}
@@ -88,7 +89,7 @@ a{color:inherit}
 <style>
 .portada{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-align:center}
 .portada .foto{position:absolute;inset:0}
-.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.08);transition:transform 6s ease-out}
+.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform:scale(1.08);transition:transform 6s ease-out}
 .portada.in .foto img{transform:scale(1)}
 .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,243,235,0) 34%,rgba(247,243,235,.62) 58%,rgba(247,243,235,.97) 80%)}
 .p-cont{position:relative;z-index:2;padding:0 22px calc(40px + env(safe-area-inset-bottom,0px))}
@@ -103,7 +104,7 @@ a{color:inherit}
 .cuenta small{font-family:var(--sans);font-size:.55rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--sepia)}
 </style>
 <header class="portada" id="portada">
-  <div class="foto"><img src="../images/martin-fanny/foto-1.webp" alt="Martín y Fanny"></div>
+  <div class="foto"><img src="../images/martin-fanny/foto-2.webp" alt="Martín y Fanny"></div>
   <div class="p-cont">
     <p class="p-nota" id="p-nota">Celebramos nuestra ceremonia</p>
     <h1 class="nombres"><span id="n1">Martín</span><span><i>&amp;</i><b id="n2" style="font-weight:400">Fanny</b></span></h1>
@@ -133,7 +134,7 @@ a{color:inherit}
   <p class="frase" id="frase">Por tanto, lo que Dios juntó, no lo separe el hombre.</p>
   <p class="cita" id="cita">MARCOS 10:9</p>
   <div class="tira">
-    <figure><img src="../images/martin-fanny/foto-2.webp" alt="Martín y Fanny" loading="lazy"></figure>
+    <figure><img src="../images/martin-fanny/foto-1.webp" alt="Martín y Fanny" loading="lazy" style="object-position:50% 30%"></figure>
     <figure><img src="../images/martin-fanny/foto-3.webp" alt="Martín y Fanny" loading="lazy" style="object-position:50% 20%"></figure>
   </div>
 </section>
@@ -148,8 +149,11 @@ a{color:inherit}
 .direccion{font-family:var(--sans);font-size:.78rem;letter-spacing:.06em;line-height:1.7;color:var(--tinta2);margin-top:16px}
 .nota{max-width:340px;margin:26px auto 0;padding:18px;border-top:1px dashed var(--canela);border-bottom:1px dashed var(--canela);text-align:left;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
 .nota svg{width:34px;height:34px;fill:none;stroke:var(--sepia);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.nota p{font-family:var(--sans);font-size:.8rem;line-height:1.7;color:var(--tinta2)}
-.nota b{font-weight:500;color:var(--tinta)}
+.nota-tit{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.3rem;color:var(--tinta);line-height:1.2;margin-bottom:8px}
+.nota-lista{list-style:none}
+.nota-lista li{position:relative;padding:6px 0 6px 16px;font-family:var(--sans);font-size:.78rem;line-height:1.6;color:var(--tinta2)}
+.nota-lista li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--canela)}
+.nota-lista b{font-weight:500;color:var(--tinta)}
 </style>
 <section class="sec arena rv">
   <p class="antetitulo">Dónde</p>
@@ -169,7 +173,10 @@ a{color:inherit}
   </div>
   <div class="nota">
     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="6"/><path d="M20 3v3M20 22v3M9 14H6M34 14h-3M12 6l2 2M28 6l-2 2M5 32c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"/></svg>
-    <p id="nota-calor"></p>
+    <div>
+      <p class="nota-tit">Un día de verano en el campo</p>
+      <ul class="nota-lista" id="nota-lista"></ul>
+    </div>
   </div>
   <div class="botones"><a class="btn" id="mapa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a></div>
   <div class="botones" style="margin-top:12px"><a class="btn borde" id="agendar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar fecha</a></div>
@@ -193,7 +200,11 @@ a{color:inherit}
 
 <!-- ========== 6 · CONFIRMACIÓN Y REGALOS ========== -->
 <style>
-.limite{font-family:var(--sans);font-size:.74rem;letter-spacing:.08em;color:var(--sepia);margin-top:12px}
+.limite{font-family:var(--sans);font-size:.74rem;line-height:1.7;letter-spacing:.04em;color:var(--sepia);max-width:310px;margin:14px auto 0}
+.limite b{font-weight:500;color:var(--tinta)}
+.cerrado{display:inline-block;margin-top:22px;padding:12px 20px;border:1px dashed var(--canela);border-radius:30px;font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;color:var(--sepia)}
+.cerrado[hidden]{display:none}
+.botones[hidden]{display:none}
 .regalo{max-width:340px;margin:54px auto 0;padding:30px 22px 26px;background:var(--papel);border:1px solid #EFE6D8;outline:1px solid var(--arena);outline-offset:-8px;box-shadow:0 18px 34px -26px rgba(62,49,39,.6)}
 .regalo .lbl{font-family:var(--sans);font-size:.56rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--sepia);margin-top:18px}
 .regalo .alias{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.75rem;color:var(--tinta);line-height:1.2}
@@ -207,7 +218,8 @@ a{color:inherit}
   <h2 class="h2">¿Nos acompañás?</h2>
   <p class="txt">Nos encantaría saber si vas a estar con nosotros en este día tan especial.</p>
   <p class="limite" id="limite"></p>
-  <div class="botones"><a class="btn" id="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.5 2 2.3 4 4.5 4.8l1.2-1.1 2 .9-.6 1.8c-3.5 0-7.8-3.6-8-7.3l1.8-.7 1 1.9z"/></svg>Confirmar por WhatsApp</a></div>
+  <p class="cerrado" id="cerrado" hidden>La confirmación ya está cerrada. ¡Gracias!</p>
+  <div class="botones" id="rsvp-b"><a class="btn" id="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.5 2 2.3 4 4.5 4.8l1.2-1.1 2 .9-.6 1.8c-3.5 0-7.8-3.6-8-7.3l1.8-.7 1 1.9z"/></svg>Confirmar por WhatsApp</a></div>
 
   <div class="regalo">
     <p class="antetitulo">Regalos</p>
@@ -219,37 +231,30 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- ========== 7 · ÁLBUM POR QR (rollo de fotos) ========== -->
+<!-- ========== 7 · MENSAJE PARA LOS NOVIOS ========== -->
 <style>
-.rollo{max-width:360px;margin:30px auto 0;background:var(--papel);box-shadow:0 22px 40px -26px rgba(62,49,39,.6)}
-.perfo{height:30px;background-color:#4A3A2E;background-image:repeating-linear-gradient(90deg,transparent 0 9px,#F1E7D9 9px 21px,transparent 21px 30px);background-size:30px 12px;background-repeat:repeat-x;background-position:0 50%}
-.rollo-in{padding:26px 22px 28px;border-left:1px dashed var(--canela);border-right:1px dashed var(--canela)}
-.rollo-cab{display:flex;justify-content:space-between;font-family:var(--sans);font-size:.55rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--sepia)}
-.rollo h3{font-family:var(--script);font-weight:400;font-size:2.5rem;line-height:1.1;color:var(--tinta);margin-top:14px}
-.qr-marco{display:inline-block;margin-top:16px;padding:12px;background:#fff;border:1px solid var(--arena);position:relative}
-.qr-marco::before,.qr-marco::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--sepia)}
-.qr-marco::before{left:-7px;top:-7px;border-right:0;border-bottom:0}
-.qr-marco::after{right:-7px;bottom:-7px;border-left:0;border-top:0}
-#qr{width:170px;height:170px}
-#qr img,#qr canvas{width:170px!important;height:170px!important}
-.pasos{list-style:none;margin-top:22px;text-align:left;counter-reset:p}
-.pasos li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 0;border-top:1px dashed var(--arena);font-family:var(--sans);font-size:.78rem;line-height:1.6;color:var(--tinta2)}
-.pasos li::before{content:counter(p,decimal-leading-zero);font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--sepia);line-height:1.2}
+.carta{max-width:350px;margin:28px auto 0;padding:30px 22px 26px;background:var(--papel);border:1px solid #EFE6D8;box-shadow:0 20px 36px -26px rgba(62,49,39,.6);position:relative;text-align:left}
+.carta::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(230,218,200,.85);transform:rotate(-3deg)}
+.carta label{display:block;font-family:var(--sans);font-size:.56rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--sepia);margin:0 0 6px}
+.carta input,.carta textarea{width:100%;border:0;background:transparent;font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:34px;color:var(--tinta);outline:none}
+.carta input{border-bottom:1px solid var(--arena);margin-bottom:20px;padding:0 2px}
+.carta textarea{resize:none;min-height:170px;padding:0 2px;background-image:repeating-linear-gradient(180deg,transparent 0 33px,rgba(184,155,126,.3) 33px 34px);background-attachment:local}
+.carta input:focus-visible,.carta textarea:focus-visible{background:rgba(230,218,200,.25)}
+.carta .firma{font-family:var(--script);font-size:1.8rem;color:var(--sepia);text-align:right;margin-top:4px}
+.carta .botones{margin-top:18px}
 </style>
 <section class="sec arena rv">
-  <p class="antetitulo">Álbum compartido</p>
-  <h2 class="h2">Las fotos del día</h2>
-  <div class="rollo">
-    <div class="perfo"></div>
-    <div class="rollo-in">
-      <div class="rollo-cab"><span>Rollo nº 01</span><span>03 · 01 · 27</span></div>
-      <h3>Compartí tus fotos</h3>
-      <div class="qr-marco"><div id="qr" role="img" aria-label="Código QR del álbum"></div></div>
-      <ol class="pasos" id="pasos"></ol>
-      <div class="botones" id="album-b"><a class="btn borde" id="album" target="_blank" rel="noopener">Abrir el álbum</a></div>
-    </div>
-    <div class="perfo"></div>
-  </div>
+  <p class="antetitulo">Mensaje para los novios</p>
+  <h2 class="h2">Dejanos unas lindas palabras</h2>
+  <p class="txt">Un deseo, un consejo o un recuerdo: lo vamos a guardar para siempre.</p>
+  <form class="carta" id="f-msj">
+    <label for="msj-nom">Tu nombre</label>
+    <input id="msj-nom" autocomplete="name" required>
+    <label for="msj-txt">Tu mensaje</label>
+    <textarea id="msj-txt" rows="5" maxlength="800" required placeholder="Querida Fanny, querido Martín..."></textarea>
+    <p class="firma">con cariño</p>
+    <div class="botones"><button class="btn" type="submit"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>Enviar mi mensaje</button></div>
+  </form>
 </section>
 
 <!-- ========== 8 · CIERRE ========== -->
@@ -280,7 +285,6 @@ a{color:inherit}
 <audio id="audio" loop preload="none"></audio>
 <div id="toast" role="status"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
 /* ================= CONFIGURACIÓN ================= */
@@ -295,8 +299,14 @@ const C = {
   hotel: "Hotel El Caminante",
   direccion: "Domingo 3 de enero · de 9:30 a 20:00 hs",   // PENDIENTE: dirección exacta del hotel, si la quieren mostrar
   mapaLink: "https://maps.app.goo.gl/GwL5ajhkrQ9bNP9A9",
-  notaCalor: "Va a hacer calor y va a estar <b>habilitada la piscina</b>: traé ropa de baño o algo cómodo. El hotel tiene <b>estacionamiento</b> y podés <b>reservar con tiempo la estadía</b> para quedarte esa noche.",
-  limite: "Confirmá antes del 27 de diciembre",
+  notaLugar: [
+    "Es pleno verano: va a hacer calor y la <b>pileta va a estar habilitada</b>.",
+    "<b>Traete algo para pasar el día</b>: malla, toallón, protector solar y ropa cómoda para la tarde.",
+    "El hotel tiene <b>estacionamiento</b>.",
+    "Si querés quedarte esa noche, podés <b>reservar la estadía</b> en el hotel con tiempo."
+  ],
+  limiteISO: "2026-12-21T23:59:59-03:00",
+  limite: "Podés confirmar <b>hasta el 21 de diciembre</b>. Después de esa fecha la confirmación queda inhabilitada.",
   whatsapp: "5492994244410",   // +54 9 299 424-4410
   alias: "MARFANNY03",
   cbu: "4530000800018422526084",
@@ -304,8 +314,6 @@ const C = {
   dressTitulo: "Tonos tierra y verano",
   dressColores: [["#F3EBDD","Marfil"],["#E6DAC8","Arena"],["#B89B7E","Canela"],["#8C6D53","Sepia"]],
   dressTexto: "Es solo una sugerencia: nos encantaría verte en beige, crema o marrones suaves. Elegí telas frescas y lo que te haga sentir cómodo, ¡va a ser un día de calor y pileta!",
-  album: "",               // PENDIENTE: link del álbum compartido (Google Fotos / Drive)
-  qrPasos: ["Escaneá el código con la cámara de tu celular.", "Subí las fotos y videos que saques en la ceremonia y en la pileta.", "¡Listo! Así guardamos el día desde tus ojos."],
   cancion: "../images/martin-fanny/cancion.mp3"
 };
 
@@ -314,32 +322,37 @@ const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add
 
 /* textos */
 $('s-nombres').textContent = `${C.novio} & ${C.novia}`;
-$('s-sello').textContent = C.iniciales; $('s-carta').textContent = C.iniciales.replace('&', ' & ');
+{ const [a, b] = C.iniciales.split('&'); const s = $('s-sello'); s.textContent = '';
+  s.append(a, Object.assign(document.createElement('i'), { textContent: '&' }), b); } $('s-carta').textContent = C.iniciales.replace('&', ' & ');
 $('n1').textContent = C.novio; $('n2').textContent = C.novia;
 $('p-nota').textContent = C.nota; $('p-fecha').textContent = C.fechaTexto;
 $('frase').textContent = C.frase; $('cita').textContent = C.cita;
 $('lugar').textContent = C.hotel; $('direccion').textContent = C.direccion;
-$('nota-calor').innerHTML = C.notaCalor;   // texto fijo del config, con negritas
-$('mapa').href = C.mapaLink; $('limite').textContent = C.limite;
+$('nota-lista').innerHTML = C.notaLugar.map(t => `<li>${t}</li>`).join('');   // texto fijo del config, con negritas
+$('mapa').href = C.mapaLink; $('limite').innerHTML = C.limite;   // texto fijo del config
 $('alias').textContent = C.alias; $('cbu').textContent = C.cbu; $('titular').textContent = C.titular;
 $('dress-t').textContent = C.dressTitulo; $('dress-txt').textContent = C.dressTexto;
 $('paleta').innerHTML = C.dressColores.map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
-$('pasos').innerHTML = C.qrPasos.map(p => `<li>${p}</li>`).join('');
 
 /* agendar */
 const gcal = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 $('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(`Ceremonia de ${C.novio} y ${C.novia}`) +
   '&dates=' + gcal(C.fechaISO) + '/' + gcal(C.finISO) + '&location=' + encodeURIComponent(C.hotel);
 
-/* WhatsApp */
+/* WhatsApp: confirmación habilitada hasta la fecha límite */
+const wa = t => 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(t);
 const msj = `¡Hola! Confirmo mi asistencia a la ceremonia de ${C.novio} y ${C.novia} 💛\nNombre:\nSomos:\n¿Nos quedamos la noche en el hotel?:`;
-$('whatsapp').href = C.whatsapp ? 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msj) : '#';
-$('whatsapp').addEventListener('click', e => { if (!C.whatsapp) { e.preventDefault(); toast('Pronto vas a poder confirmar desde acá'); } });
+const rsvpAbierto = () => Date.now() <= new Date(C.limiteISO).getTime();
+const estadoRsvp = () => { const ok = rsvpAbierto(); $('rsvp-b').hidden = !ok; $('cerrado').hidden = ok; };
+$('whatsapp').href = wa(msj);
+$('whatsapp').addEventListener('click', e => { if (!rsvpAbierto()) { e.preventDefault(); estadoRsvp(); } });
+estadoRsvp(); setInterval(estadoRsvp, 60000);
 
-/* QR del álbum */
-const albumURL = C.album || location.href.split('#')[0];
-$('album').href = albumURL; $('album-b').hidden = !C.album;
-try { new QRCode($('qr'), { text: albumURL, width: 340, height: 340, colorDark: '#3E3127', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {}
+/* mensaje para los novios */
+$('f-msj').addEventListener('submit', e => { e.preventDefault();
+  const n = $('msj-nom').value.trim(), t = $('msj-txt').value.trim(); if (!n || !t) return;
+  window.open(wa(`💌 Mensaje para ${C.novio} y ${C.novia}\n\n${t}\n\n— ${n}`), '_blank'); });
+
 
 /* copiar */
 document.querySelectorAll('.copias button').forEach(b => b.onclick = () => {
