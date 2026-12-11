@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Martín & Fanny · Nuestra ceremonia</title>
+<meta name="description" content="Martín y Fanny celebran su ceremonia el 3 de enero de 2027 en el Hotel El Caminante. Te esperamos.">
+<meta property="og:title" content="Martín & Fanny · Nuestra ceremonia">
+<meta property="og:description" content="Domingo 3 de enero de 2027 · Hotel El Caminante">
+<meta property="og:image" content="https://celebrainvitaciones.com/images/martin-fanny/foto-1.webp">
+<meta name="theme-color" content="#F7F3EB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Martín & Fanny · ceremonia vintage campestre · Plan Exclusiva
+   Papelería cálida: marfil, arena, canela y sepia · Pinyon Script + Cormorant Garamond + Montserrat
+   Sobre que se abre → portada con foto → frase → postal del hotel → dress code → confirmación y regalos → rollo de fotos (QR) → cierre */
+:root{
+  --fondo:#F7F3EB; --papel:#FCF9F4; --arena:#E6DAC8; --canela:#B89B7E; --sepia:#8C6D53; --tinta:#3E3127; --tinta2:#6E5A4B;
+  --script:'Pinyon Script',cursive; --serif:'Cormorant Garamond',Georgia,serif; --sans:'Montserrat',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--tinta);font-family:var(--serif);font-size:19px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body.cerrada{overflow:hidden;height:100svh}
+img{display:block;max-width:100%}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+a{color:inherit}
+.app{max-width:480px;margin:0 auto;background:var(--fondo);overflow:hidden;position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== utilidades ===== */
+.sec{padding:84px 28px;text-align:center;position:relative}
+.sec.papel{background:var(--papel)}
+.sec.arena{background:linear-gradient(180deg,#EFE5D6,var(--fondo))}
+.antetitulo{font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--sepia)}
+.h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:2.1rem;line-height:1.15;color:var(--tinta);margin-top:8px}
+.txt{font-size:1.12rem;color:var(--tinta2);max-width:330px;margin:14px auto 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:40px;background:var(--sepia);color:var(--papel);font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 22px -14px rgba(62,49,39,.8)}
+.btn.borde{background:transparent;color:var(--sepia);border:1px solid var(--canela);box-shadow:none}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.botones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.filete{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0;color:var(--canela)}
+.filete::before,.filete::after{content:"";width:58px;height:1px;background:currentColor}
+.filete svg{width:14px;height:14px;fill:currentColor}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.2s ease,transform 1.2s ease}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body class="cerrada">
+
+<!-- ========== 1 · SOBRE INTERACTIVO ========== -->
+<style>
+#sobre{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:24px;background:radial-gradient(ellipse at 50% 40%,#FBF7F0,#EFE6D8 75%);transition:opacity 1s ease 1.3s,visibility 1s ease 1.3s}
+#sobre.abierto{opacity:0;visibility:hidden}
+.s-para{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--tinta2);text-align:center}
+.s-para b{display:block;font-family:var(--script);font-weight:400;font-style:normal;font-size:2.6rem;color:var(--tinta);line-height:1.1}
+.env{position:relative;width:min(84vw,340px);aspect-ratio:1.42;perspective:900px;margin-top:70px}
+.env-cuerpo{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#EADFCD,#DCCBB3);box-shadow:0 26px 40px -24px rgba(62,49,39,.6)}
+.env-carta{position:absolute;z-index:1;left:7%;right:7%;top:8%;height:84%;border-radius:4px;background:var(--papel);display:flex;align-items:center;justify-content:center;font-family:var(--script);font-size:2.2rem;color:var(--sepia);transition:transform 1s ease .55s;box-shadow:0 2px 8px rgba(62,49,39,.12)}
+.env-frente{position:absolute;inset:0;z-index:3;border-radius:6px;background:linear-gradient(160deg,#E8DBC7,#D9C6AC);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.env-frente::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(140,109,83,.18) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.6%,rgba(140,109,83,.18) 50%,transparent 50.6%)}
+.env-solapa{position:absolute;left:0;right:0;top:0;height:56%;transform-origin:50% 0;background:linear-gradient(180deg,#E3D4BE,#D3BEA2);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s ease;z-index:4}
+.sello{position:absolute;left:50%;top:52%;z-index:5;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#A6866A,#7E5F46 70%);color:#F5EBDD;font-family:var(--script);font-size:1.75rem;box-shadow:0 6px 14px -4px rgba(62,49,39,.55),inset 0 0 0 4px rgba(245,235,221,.18);transition:opacity .4s ease,transform .4s ease}
+#sobre.abierto .sello{opacity:0;transform:scale(.7)}
+#sobre.abierto .env-solapa{transform:rotateX(180deg);z-index:0}
+#sobre.abierto .env-carta{z-index:2}
+#sobre.abierto .env-carta{transform:translateY(-46%)}
+.s-tocar{font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--sepia);text-align:center}
+.s-tocar small{display:block;font-family:var(--serif);font-style:italic;font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--tinta2);margin-top:4px}
+</style>
+<div id="sobre" role="button" tabindex="0" aria-label="Abrir la invitación">
+  <p class="s-para">Tenés una invitación de<b id="s-nombres">Martín & Fanny</b></p>
+  <div class="env">
+    <div class="env-cuerpo"></div>
+    <div class="env-carta" id="s-carta">M &amp; F</div>
+    <div class="env-frente"></div>
+    <div class="env-solapa"></div>
+    <div class="sello" id="s-sello">M&amp;F</div>
+  </div>
+  <p class="s-tocar">Tocá el sobre para abrir<small>con música ♪</small></p>
+</div>
+
+<div class="app">
+
+<!-- ========== 2 · PORTADA ========== -->
+<style>
+.portada{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-align:center}
+.portada .foto{position:absolute;inset:0}
+.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.08);transition:transform 6s ease-out}
+.portada.in .foto img{transform:scale(1)}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,243,235,0) 34%,rgba(247,243,235,.62) 58%,rgba(247,243,235,.97) 80%)}
+.p-cont{position:relative;z-index:2;padding:0 22px calc(40px + env(safe-area-inset-bottom,0px))}
+.p-nota{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--tinta2)}
+.nombres{font-family:var(--script);font-weight:400;font-size:min(4.2rem,17vw);line-height:1;color:var(--tinta);margin-top:6px}
+.nombres span{display:block}
+.nombres i{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--canela);font-size:.62em;padding-right:.12em;vertical-align:.08em}
+.p-fecha{font-family:var(--sans);font-size:.74rem;font-weight:500;letter-spacing:.34em;color:var(--sepia);margin-top:16px}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);max-width:330px;margin:22px auto 0;border-top:1px solid var(--arena);border-bottom:1px solid var(--arena);padding:12px 0}
+.cuenta div+div{border-left:1px solid var(--arena)}
+.cuenta b{display:block;font-family:var(--sans);font-weight:300;font-size:1.75rem;line-height:1.1;color:var(--tinta)}
+.cuenta small{font-family:var(--sans);font-size:.55rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--sepia)}
+</style>
+<header class="portada" id="portada">
+  <div class="foto"><img src="../images/martin-fanny/foto-1.webp" alt="Martín y Fanny"></div>
+  <div class="p-cont">
+    <p class="p-nota" id="p-nota">Celebramos nuestra ceremonia</p>
+    <h1 class="nombres"><span id="n1">Martín</span><span><i>&amp;</i><b id="n2" style="font-weight:400">Fanny</b></span></h1>
+    <p class="p-fecha" id="p-fecha">DOMINGO 03 · 01 · 2027</p>
+    <div class="cuenta" aria-label="Cuenta regresiva">
+      <div><b id="cd-d">0</b><small>días</small></div>
+      <div><b id="cd-h">00</b><small>horas</small></div>
+      <div><b id="cd-m">00</b><small>min</small></div>
+      <div><b id="cd-s">00</b><small>seg</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== 3 · FRASE ========== -->
+<style>
+.frase-sec{padding:92px 30px}
+.comilla{font-family:var(--script);font-size:4.4rem;line-height:.6;color:var(--canela);height:34px}
+.frase{font-family:var(--serif);font-style:italic;font-weight:500;font-size:min(2.05rem,8.2vw);line-height:1.25;color:var(--tinta);max-width:340px;margin:6px auto 0}
+.cita{font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:.32em;color:var(--sepia);margin-top:22px}
+.tira{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
+.tira figure{background:var(--papel);padding:8px 8px 30px;box-shadow:0 14px 26px -18px rgba(62,49,39,.55);transform:rotate(-2deg)}
+.tira figure+figure{transform:rotate(2.2deg) translateY(16px)}
+.tira img{aspect-ratio:3/4;width:100%;object-fit:cover;object-position:50% 25%}
+</style>
+<section class="sec frase-sec rv">
+  <p class="comilla">“</p>
+  <p class="frase" id="frase">Por tanto, lo que Dios juntó, no lo separe el hombre.</p>
+  <p class="cita" id="cita">MARCOS 10:9</p>
+  <div class="tira">
+    <figure><img src="../images/martin-fanny/foto-2.webp" alt="Martín y Fanny" loading="lazy"></figure>
+    <figure><img src="../images/martin-fanny/foto-3.webp" alt="Martín y Fanny" loading="lazy" style="object-position:50% 20%"></figure>
+  </div>
+</section>
+
+<!-- ========== 4 · LUGAR (postal editorial) ========== -->
+<style>
+.postal{background:var(--papel);padding:14px 14px 30px;max-width:350px;margin:28px auto 0;box-shadow:0 22px 40px -26px rgba(62,49,39,.55);border:1px solid #EFE6D8}
+.postal .marco{border:1px solid var(--arena);padding:6px}
+.postal img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
+.lugar{font-family:var(--script);font-weight:400;font-size:min(2.35rem,9.4vw);white-space:nowrap;line-height:1.1;color:var(--tinta);margin-top:20px}
+.orn-anillos{width:170px;margin:6px auto 0;color:var(--canela)}
+.direccion{font-family:var(--sans);font-size:.78rem;letter-spacing:.06em;line-height:1.7;color:var(--tinta2);margin-top:16px}
+.nota{max-width:340px;margin:26px auto 0;padding:18px;border-top:1px dashed var(--canela);border-bottom:1px dashed var(--canela);text-align:left;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.nota svg{width:34px;height:34px;fill:none;stroke:var(--sepia);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.nota p{font-family:var(--sans);font-size:.8rem;line-height:1.7;color:var(--tinta2)}
+.nota b{font-weight:500;color:var(--tinta)}
+</style>
+<section class="sec arena rv">
+  <p class="antetitulo">Dónde</p>
+  <h2 class="h2">Nos encontramos en</h2>
+  <div class="postal">
+    <div class="marco"><img src="../images/martin-fanny/hotel-2.webp" alt="El hotel con la pileta al atardecer" loading="lazy"></div>
+    <p class="lugar" id="lugar">Hotel El Caminante</p>
+    <svg class="orn-anillos" viewBox="0 0 170 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+        <circle cx="78" cy="21" r="9"/><circle cx="92" cy="21" r="9"/>
+        <path d="M66 21C52 21 40 17 24 21M50 21c-3-5-8-7-13-6 2 4 7 6 13 6zM40 20c-2-4-6-6-11-6 2 4 6 6 11 6zM50 22c-3 4-8 6-13 5 2-4 7-5 13-5zM40 22c-2 4-6 5-11 5 2-4 6-5 11-5z"/>
+        <path d="M104 21c14 0 26-4 42 0M120 21c3-5 8-7 13-6-2 4-7 6-13 6zM130 20c2-4 6-6 11-6-2 4-6 6-11 6zM120 22c3 4 8 6 13 5-2-4-7-5-13-5zM130 22c2 4 6 5 11 5-2-4-6-5-11-5z"/>
+      </g>
+      <circle cx="85" cy="12" r="1.6" fill="currentColor"/>
+    </svg>
+    <p class="direccion" id="direccion"></p>
+  </div>
+  <div class="nota">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="6"/><path d="M20 3v3M20 22v3M9 14H6M34 14h-3M12 6l2 2M28 6l-2 2M5 32c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"/></svg>
+    <p id="nota-calor"></p>
+  </div>
+  <div class="botones"><a class="btn" id="mapa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a></div>
+  <div class="botones" style="margin-top:12px"><a class="btn borde" id="agendar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar fecha</a></div>
+</section>
+
+<!-- ========== 5 · DRESS CODE ========== -->
+<style>
+.dress-ic{width:130px;margin:0 auto 14px}
+.paleta{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.paleta span{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--sans);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta2)}
+.paleta i{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(62,49,39,.12),0 6px 12px -8px rgba(62,49,39,.5)}
+.sugerencia{font-family:var(--sans);font-size:.78rem;line-height:1.75;color:var(--tinta2);max-width:320px;margin:22px auto 0}
+</style>
+<section class="sec papel rv">
+  <img class="dress-ic" src="../images/martin-fanny/dress.webp" alt="" loading="lazy">
+  <p class="antetitulo">Dress code</p>
+  <h2 class="h2" id="dress-t">Tonos tierra y verano</h2>
+  <div class="paleta" id="paleta"></div>
+  <p class="sugerencia" id="dress-txt"></p>
+</section>
+
+<!-- ========== 6 · CONFIRMACIÓN Y REGALOS ========== -->
+<style>
+.limite{font-family:var(--sans);font-size:.74rem;letter-spacing:.08em;color:var(--sepia);margin-top:12px}
+.regalo{max-width:340px;margin:54px auto 0;padding:30px 22px 26px;background:var(--papel);border:1px solid #EFE6D8;outline:1px solid var(--arena);outline-offset:-8px;box-shadow:0 18px 34px -26px rgba(62,49,39,.6)}
+.regalo .lbl{font-family:var(--sans);font-size:.56rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--sepia);margin-top:18px}
+.regalo .alias{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.75rem;color:var(--tinta);line-height:1.2}
+.regalo .cbu{font-family:var(--sans);font-size:.86rem;letter-spacing:.06em;color:var(--tinta);word-break:break-all}
+.regalo .tit{font-family:var(--serif);font-size:1.2rem;color:var(--tinta)}
+.copias{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.copias button{padding:11px 16px;border-radius:30px;border:1px solid var(--canela);font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--sepia)}
+</style>
+<section class="sec rv">
+  <p class="antetitulo">Confirmación</p>
+  <h2 class="h2">¿Nos acompañás?</h2>
+  <p class="txt">Nos encantaría saber si vas a estar con nosotros en este día tan especial.</p>
+  <p class="limite" id="limite"></p>
+  <div class="botones"><a class="btn" id="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.5 2 2.3 4 4.5 4.8l1.2-1.1 2 .9-.6 1.8c-3.5 0-7.8-3.6-8-7.3l1.8-.7 1 1.9z"/></svg>Confirmar por WhatsApp</a></div>
+
+  <div class="regalo">
+    <p class="antetitulo">Regalos</p>
+    <p class="txt" style="margin-top:8px">Tu presencia es nuestro mejor regalo. Si querés tener un detalle con nosotros:</p>
+    <p class="lbl">Alias</p><p class="alias" id="alias"></p>
+    <p class="lbl">CBU</p><p class="cbu" id="cbu"></p>
+    <p class="lbl">Titular</p><p class="tit" id="titular"></p>
+    <div class="copias"><button data-c="alias">Copiar alias</button><button data-c="cbu">Copiar CBU</button></div>
+  </div>
+</section>
+
+<!-- ========== 7 · ÁLBUM POR QR (rollo de fotos) ========== -->
+<style>
+.rollo{max-width:360px;margin:30px auto 0;background:var(--papel);box-shadow:0 22px 40px -26px rgba(62,49,39,.6)}
+.perfo{height:30px;background-color:#4A3A2E;background-image:repeating-linear-gradient(90deg,transparent 0 9px,#F1E7D9 9px 21px,transparent 21px 30px);background-size:30px 12px;background-repeat:repeat-x;background-position:0 50%}
+.rollo-in{padding:26px 22px 28px;border-left:1px dashed var(--canela);border-right:1px dashed var(--canela)}
+.rollo-cab{display:flex;justify-content:space-between;font-family:var(--sans);font-size:.55rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--sepia)}
+.rollo h3{font-family:var(--script);font-weight:400;font-size:2.5rem;line-height:1.1;color:var(--tinta);margin-top:14px}
+.qr-marco{display:inline-block;margin-top:16px;padding:12px;background:#fff;border:1px solid var(--arena);position:relative}
+.qr-marco::before,.qr-marco::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--sepia)}
+.qr-marco::before{left:-7px;top:-7px;border-right:0;border-bottom:0}
+.qr-marco::after{right:-7px;bottom:-7px;border-left:0;border-top:0}
+#qr{width:170px;height:170px}
+#qr img,#qr canvas{width:170px!important;height:170px!important}
+.pasos{list-style:none;margin-top:22px;text-align:left;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 0;border-top:1px dashed var(--arena);font-family:var(--sans);font-size:.78rem;line-height:1.6;color:var(--tinta2)}
+.pasos li::before{content:counter(p,decimal-leading-zero);font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--sepia);line-height:1.2}
+</style>
+<section class="sec arena rv">
+  <p class="antetitulo">Álbum compartido</p>
+  <h2 class="h2">Las fotos del día</h2>
+  <div class="rollo">
+    <div class="perfo"></div>
+    <div class="rollo-in">
+      <div class="rollo-cab"><span>Rollo nº 01</span><span>03 · 01 · 27</span></div>
+      <h3>Compartí tus fotos</h3>
+      <div class="qr-marco"><div id="qr" role="img" aria-label="Código QR del álbum"></div></div>
+      <ol class="pasos" id="pasos"></ol>
+      <div class="botones" id="album-b"><a class="btn borde" id="album" target="_blank" rel="noopener">Abrir el álbum</a></div>
+    </div>
+    <div class="perfo"></div>
+  </div>
+</section>
+
+<!-- ========== 8 · CIERRE ========== -->
+<style>
+.cierre{padding:96px 28px calc(110px + env(safe-area-inset-bottom,0px));text-align:center;background:linear-gradient(180deg,var(--fondo),#EFE5D6)}
+.cierre .nombres{font-size:min(3.6rem,15vw)}
+.cierre .txt{font-style:italic}
+.pie{font-family:var(--sans);font-size:.62rem;letter-spacing:.1em;color:var(--canela);margin-top:46px}
+.pie a{text-decoration:none}
+#musica{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:30px;background:rgba(252,249,244,.95);border:1px solid var(--arena);box-shadow:0 10px 22px -14px rgba(62,49,39,.7);font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sepia)}
+#musica[hidden]{display:none}
+#musica .ic{width:28px;height:28px;border-radius:50%;background:var(--sepia);color:var(--papel);display:flex;align-items:center;justify-content:center}
+#musica svg{width:12px;height:12px;fill:currentColor}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:90;padding:10px 18px;border-radius:30px;background:var(--tinta);color:var(--papel);font-family:var(--sans);font-size:.75rem;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.ver{opacity:1}
+</style>
+<footer class="cierre rv">
+  <p class="antetitulo">Los esperamos</p>
+  <p class="nombres" style="margin-top:14px"><span>Martín</span><span><i>&amp;</i>Fanny</span></p>
+  <div class="filete"><svg viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z"/></svg></div>
+  <p class="txt">Gracias por ser parte de nuestra historia.</p>
+  <p class="pie">Invitación creada por <a href="https://celebrainvitaciones.com" target="_blank" rel="noopener">Celebra Invitaciones</a></p>
+</footer>
+
+</div>
+
+<button id="musica" hidden aria-label="Pausar música"><span class="ic" id="m-ic"></span><span id="m-txt">Música</span></button>
+<audio id="audio" loop preload="none"></audio>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ================= CONFIGURACIÓN ================= */
+const C = {
+  novio: "Martín", novia: "Fanny", iniciales: "M&F",
+  fechaISO: "2027-01-03T09:30:00-03:00",
+  finISO:   "2027-01-03T20:00:00-03:00",
+  fechaTexto: "DOMINGO 03 · 01 · 2027",
+  nota: "Celebramos nuestra ceremonia",
+  frase: "Por tanto, lo que Dios juntó, no lo separe el hombre.",
+  cita: "MARCOS 10:9",
+  hotel: "Hotel El Caminante",
+  direccion: "Domingo 3 de enero · de 9:30 a 20:00 hs",   // PENDIENTE: dirección exacta del hotel, si la quieren mostrar
+  mapaLink: "https://maps.app.goo.gl/GwL5ajhkrQ9bNP9A9",
+  notaCalor: "Va a hacer calor y va a estar <b>habilitada la piscina</b>: traé ropa de baño o algo cómodo. El hotel tiene <b>estacionamiento</b> y podés <b>reservar con tiempo la estadía</b> para quedarte esa noche.",
+  limite: "Confirmá antes del 27 de diciembre",
+  whatsapp: "5492994244410",   // +54 9 299 424-4410
+  alias: "MARFANNY03",
+  cbu: "4530000800018422526084",
+  titular: "Carlos Martin Saez",
+  dressTitulo: "Tonos tierra y verano",
+  dressColores: [["#F3EBDD","Marfil"],["#E6DAC8","Arena"],["#B89B7E","Canela"],["#8C6D53","Sepia"]],
+  dressTexto: "Es solo una sugerencia: nos encantaría verte en beige, crema o marrones suaves. Elegí telas frescas y lo que te haga sentir cómodo, ¡va a ser un día de calor y pileta!",
+  album: "",               // PENDIENTE: link del álbum compartido (Google Fotos / Drive)
+  qrPasos: ["Escaneá el código con la cámara de tu celular.", "Subí las fotos y videos que saques en la ceremonia y en la pileta.", "¡Listo! Así guardamos el día desde tus ojos."],
+  cancion: "../images/martin-fanny/cancion.mp3"
+};
+
+const $ = id => document.getElementById(id);
+const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('ver'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('ver'), 2200); };
+
+/* textos */
+$('s-nombres').textContent = `${C.novio} & ${C.novia}`;
+$('s-sello').textContent = C.iniciales; $('s-carta').textContent = C.iniciales.replace('&', ' & ');
+$('n1').textContent = C.novio; $('n2').textContent = C.novia;
+$('p-nota').textContent = C.nota; $('p-fecha').textContent = C.fechaTexto;
+$('frase').textContent = C.frase; $('cita').textContent = C.cita;
+$('lugar').textContent = C.hotel; $('direccion').textContent = C.direccion;
+$('nota-calor').innerHTML = C.notaCalor;   // texto fijo del config, con negritas
+$('mapa').href = C.mapaLink; $('limite').textContent = C.limite;
+$('alias').textContent = C.alias; $('cbu').textContent = C.cbu; $('titular').textContent = C.titular;
+$('dress-t').textContent = C.dressTitulo; $('dress-txt').textContent = C.dressTexto;
+$('paleta').innerHTML = C.dressColores.map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
+$('pasos').innerHTML = C.qrPasos.map(p => `<li>${p}</li>`).join('');
+
+/* agendar */
+const gcal = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+$('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(`Ceremonia de ${C.novio} y ${C.novia}`) +
+  '&dates=' + gcal(C.fechaISO) + '/' + gcal(C.finISO) + '&location=' + encodeURIComponent(C.hotel);
+
+/* WhatsApp */
+const msj = `¡Hola! Confirmo mi asistencia a la ceremonia de ${C.novio} y ${C.novia} 💛\nNombre:\nSomos:\n¿Nos quedamos la noche en el hotel?:`;
+$('whatsapp').href = C.whatsapp ? 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msj) : '#';
+$('whatsapp').addEventListener('click', e => { if (!C.whatsapp) { e.preventDefault(); toast('Pronto vas a poder confirmar desde acá'); } });
+
+/* QR del álbum */
+const albumURL = C.album || location.href.split('#')[0];
+$('album').href = albumURL; $('album-b').hidden = !C.album;
+try { new QRCode($('qr'), { text: albumURL, width: 340, height: 340, colorDark: '#3E3127', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {}
+
+/* copiar */
+document.querySelectorAll('.copias button').forEach(b => b.onclick = () => {
+  const v = C[b.dataset.c];
+  (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('¡Copiado!'), () => toast(v));
+});
+
+/* cuenta regresiva */
+const meta = new Date(C.fechaISO).getTime();
+const tic = () => { let s = Math.max(0, Math.floor((meta - Date.now()) / 1000));
+  $('cd-d').textContent = Math.floor(s / 86400); s %= 86400;
+  $('cd-h').textContent = String(Math.floor(s / 3600)).padStart(2, '0'); s %= 3600;
+  $('cd-m').textContent = String(Math.floor(s / 60)).padStart(2, '0'); $('cd-s').textContent = String(s % 60).padStart(2, '0'); };
+tic(); setInterval(tic, 1000);
+
+/* música */
+const audio = $('audio'), bm = $('musica');
+const icoPausa = '<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9" rx=".6"/><rect x="7" y="1.5" width="3" height="9" rx=".6"/></svg>';
+const icoPlay = '<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
+const pintar = () => { $('m-ic').innerHTML = audio.paused ? icoPlay : icoPausa; $('m-txt').textContent = audio.paused ? 'Música' : 'Pausar'; bm.setAttribute('aria-label', audio.paused ? 'Reproducir música' : 'Pausar música'); };
+bm.onclick = () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); };
+audio.addEventListener('play', pintar); audio.addEventListener('pause', pintar); pintar();
+
+/* abrir el sobre */
+let abierto = false;
+const abrir = () => {
+  if (abierto) return; abierto = true;
+  audio.src = C.cancion; audio.play().catch(() => {});
+  $('sobre').classList.add('abierto');
+  setTimeout(() => { document.body.classList.remove('cerrada'); bm.hidden = false; $('portada').classList.add('in'); }, 1500);
+};
+$('sobre').addEventListener('click', abrir);
+$('sobre').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+
+/* apariciones suaves */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .14 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
