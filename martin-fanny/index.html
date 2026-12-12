@@ -7,7 +7,7 @@
 <meta name="description" content="Martín y Fanny celebran su ceremonia el 3 de enero de 2027 en el Hotel El Caminante. Te esperamos.">
 <meta property="og:title" content="Martín & Fanny · Nuestra ceremonia">
 <meta property="og:description" content="Domingo 3 de enero de 2027 · Hotel El Caminante">
-<meta property="og:image" content="https://celebrainvitaciones.com/images/martin-fanny/foto-2.webp">
+<meta property="og:image" content="https://celebrainvitaciones.com/images/martin-fanny/portada.webp">
 <meta name="theme-color" content="#F7F3EB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,10 +88,11 @@ a{color:inherit}
 <!-- ========== 2 · PORTADA ========== -->
 <style>
 .portada{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-align:center}
-.portada .foto{position:absolute;inset:0}
-.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform:scale(1.08);transition:transform 6s ease-out}
+.portada .foto{position:absolute;left:0;right:0;top:0;height:66%}
+.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:46% 35%;transform:scale(1.08);transition:transform 6s ease-out}
 .portada.in .foto img{transform:scale(1)}
-.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,243,235,0) 34%,rgba(247,243,235,.62) 58%,rgba(247,243,235,.97) 80%)}
+.portada{background:var(--fondo)}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,243,235,0) 40%,rgba(247,243,235,.6) 53%,var(--fondo) 64%)}
 .p-cont{position:relative;z-index:2;padding:0 22px calc(40px + env(safe-area-inset-bottom,0px))}
 .p-nota{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--tinta2)}
 .nombres{font-family:var(--script);font-weight:400;font-size:min(4.2rem,17vw);line-height:1;color:var(--tinta);margin-top:6px}
@@ -104,7 +105,7 @@ a{color:inherit}
 .cuenta small{font-family:var(--sans);font-size:.55rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--sepia)}
 </style>
 <header class="portada" id="portada">
-  <div class="foto"><img src="../images/martin-fanny/foto-2.webp" alt="Martín y Fanny"></div>
+  <div class="foto"><img src="../images/martin-fanny/portada.webp" alt="Martín y Fanny"></div>
   <div class="p-cont">
     <p class="p-nota" id="p-nota">Celebramos nuestra ceremonia</p>
     <h1 class="nombres"><span id="n1">Martín</span><span><i>&amp;</i><b id="n2" style="font-weight:400">Fanny</b></span></h1>
@@ -124,18 +125,16 @@ a{color:inherit}
 .comilla{font-family:var(--script);font-size:4.4rem;line-height:.6;color:var(--canela);height:34px}
 .frase{font-family:var(--serif);font-style:italic;font-weight:500;font-size:min(2.05rem,8.2vw);line-height:1.25;color:var(--tinta);max-width:340px;margin:6px auto 0}
 .cita{font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:.32em;color:var(--sepia);margin-top:22px}
-.tira{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
-.tira figure{background:var(--papel);padding:8px 8px 30px;box-shadow:0 14px 26px -18px rgba(62,49,39,.55);transform:rotate(-2deg)}
-.tira figure+figure{transform:rotate(2.2deg) translateY(16px)}
-.tira img{aspect-ratio:3/4;width:100%;object-fit:cover;object-position:50% 25%}
+.tira{margin:46px auto 0;max-width:250px}
+.tira figure{background:var(--papel);padding:10px 10px 44px;box-shadow:0 18px 30px -18px rgba(62,49,39,.55);transform:rotate(-2.5deg)}
+.tira img{aspect-ratio:4/5;width:100%;object-fit:cover;object-position:50% 22%}
 </style>
 <section class="sec frase-sec rv">
   <p class="comilla">“</p>
   <p class="frase" id="frase">Por tanto, lo que Dios juntó, no lo separe el hombre.</p>
   <p class="cita" id="cita">MARCOS 10:9</p>
   <div class="tira">
-    <figure><img src="../images/martin-fanny/foto-1.webp" alt="Martín y Fanny" loading="lazy" style="object-position:50% 30%"></figure>
-    <figure><img src="../images/martin-fanny/foto-3.webp" alt="Martín y Fanny" loading="lazy" style="object-position:50% 20%"></figure>
+    <figure><img src="../images/martin-fanny/polaroid.webp" alt="Martín y Fanny" loading="lazy"></figure>
   </div>
 </section>
 
@@ -174,7 +173,7 @@ a{color:inherit}
   <div class="nota">
     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="6"/><path d="M20 3v3M20 22v3M9 14H6M34 14h-3M12 6l2 2M28 6l-2 2M5 32c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"/></svg>
     <div>
-      <p class="nota-tit">Un día de verano en el campo</p>
+      <p class="nota-tit">Para tener en cuenta</p>
       <ul class="nota-lista" id="nota-lista"></ul>
     </div>
   </div>
@@ -297,7 +296,7 @@ const C = {
   frase: "Por tanto, lo que Dios juntó, no lo separe el hombre.",
   cita: "MARCOS 10:9",
   hotel: "Hotel El Caminante",
-  direccion: "Domingo 3 de enero · de 9:30 a 20:00 hs",   // PENDIENTE: dirección exacta del hotel, si la quieren mostrar
+  direccion: "Neuquén capital · Domingo 3 de enero · de 9:30 a 20:00 hs",   // PENDIENTE: dirección exacta del hotel, si la quieren mostrar
   mapaLink: "https://maps.app.goo.gl/GwL5ajhkrQ9bNP9A9",
   notaLugar: [
     "Es pleno verano: va a hacer calor y la <b>pileta va a estar habilitada</b>.",
