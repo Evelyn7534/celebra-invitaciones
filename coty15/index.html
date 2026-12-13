@@ -156,6 +156,11 @@ h2 em{font-family:var(--script);font-style:normal;font-weight:400;font-size:1.45
 .info span.ic{font-size:1.6rem;line-height:1.2}
 .info b{display:block;font-weight:500;font-size:1.1rem;color:var(--tinta)}
 .info p{font-size:1.02rem;color:var(--tinta2);font-weight:400}
+.tks{display:grid;gap:14px;margin-top:22px}
+.btn.tk{flex-direction:column;gap:4px;width:100%;padding:14px 18px;white-space:normal;letter-spacing:.12em;font-size:.82rem;line-height:1.3}
+.btn.tk b{font-weight:600;font-size:1.35rem;letter-spacing:.04em}
+.btn.tk.sel{box-shadow:0 0 0 3px #fff,0 0 28px rgba(247,127,174,.95),0 12px 26px -10px rgba(110,30,70,.55)}
+.tk-monto{font-weight:500;font-size:1.25rem;color:var(--tinta);margin-top:6px}
 .datos-caja{display:none;margin-top:16px;padding:16px;border-radius:18px;border:1px dashed rgba(229,127,158,.6);background:rgba(255,255,255,.55)}
 .datos-caja.on{display:block;animation:aparece .5s ease}
 @keyframes aparece{from{opacity:0;transform:translateY(-6px)}}
@@ -292,8 +297,11 @@ h2 em{animation:none}
         <div><span class="ic">🎟️</span><span><b>Pago de tarjetas</b><p id="i-tarjetas">Del 1 de enero al 1 de marzo.</p></span></div>
         <div><span class="ic">💌</span><span><b>Confirmación</b><p id="i-confirma"></p></span></div>
       </div>
-      <button class="btn" id="ver-tarjeta" style="margin-top:20px">Pagar mi tarjeta 🎟️</button>
-      <div class="datos-caja" id="caja-tarjeta"><small>Alias para tarjetas</small><p class="alias" id="t-alias"></p><p class="txt" id="t-tit" style="font-size:.9rem"></p>
+      <div class="tks">
+        <button class="btn tk" data-tk="0"><span>Tarjeta adulto 🎟️</span><b id="tk-p0">$65.000</b></button>
+        <button class="btn tk" data-tk="1"><span>Tarjeta adolescente 🎟️</span><b id="tk-p1">$50.000</b></button>
+      </div>
+      <div class="datos-caja" id="caja-tarjeta"><small id="tk-sel">Alias para tarjetas</small><p class="tk-monto" id="tk-monto"></p><p class="alias" id="t-alias"></p><p class="txt" id="t-tit" style="font-size:.9rem"></p>
         <button class="btn claro" data-copiar="tarjeta" style="margin-top:12px">Copiar alias</button></div>
     </div>
   </section>
@@ -369,6 +377,7 @@ const C = {
   mapaLink: "https://maps.app.goo.gl/jVn9Lsp3NG4gXEqU6",
   confirmarAntes: "Confirmá tu asistencia antes del 1 de marzo ✨",   // PENDIENTE: fecha límite real
   tarjetas: "Se pueden abonar desde el 1 de enero hasta el 1 de marzo.",
+  tarjetasValores: [["Tarjeta adulto", "$65.000"], ["Tarjeta adolescente", "$50.000"]],
   aliasTarjeta: "Dany.lilo22", titularTarjeta: "",
   aliasRegalo: "Dany.lilo22", titularRegalo: "",
   whatsappNumero: "5493402531760",
@@ -391,6 +400,7 @@ $('l-hora').firstChild.textContent = C.hora; $('l-fecha').textContent = C.fechaL
 $('l-link').href = C.mapaLink;
 $('rsvp-lim').textContent = C.confirmarAntes; $('i-confirma').textContent = C.confirmarAntes;
 $('i-tarjetas').textContent = C.tarjetas;
+C.tarjetasValores.forEach(([n, v], i) => { $('tk-p' + i).textContent = v; });
 $('t-alias').textContent = C.aliasTarjeta; $('t-tit').textContent = C.titularTarjeta ? 'Titular: ' + C.titularTarjeta : '';
 $('g-alias').textContent = C.aliasRegalo; $('g-tit').textContent = C.titularRegalo ? 'Titular: ' + C.titularRegalo : '';
 if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
@@ -518,7 +528,14 @@ $('quiero').href = 'https://wa.me/5491136218114?text=' + encodeURIComponent('¡H
 
 /* tarjetas y regalos */
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
-$('ver-tarjeta').onclick = () => $('caja-tarjeta').classList.toggle('on');
+document.querySelectorAll('[data-tk]').forEach(b => b.onclick = () => {
+  const [n, v] = C.tarjetasValores[+b.dataset.tk], caja = $('caja-tarjeta');
+  const misma = b.classList.contains('sel') && caja.classList.contains('on');
+  document.querySelectorAll('[data-tk]').forEach(x => x.classList.remove('sel'));
+  if (misma) { caja.classList.remove('on'); return; }
+  b.classList.add('sel'); $('tk-sel').textContent = n; $('tk-monto').textContent = v;
+  caja.classList.remove('on'); void caja.offsetWidth; caja.classList.add('on');
+});
 $('ver-regalo').onclick = () => $('caja-regalo').classList.toggle('on');
 document.querySelectorAll('[data-copiar]').forEach(b => b.onclick = async () => {
   const txt = b.dataset.copiar === 'tarjeta' ? C.aliasTarjeta : C.aliasRegalo;
