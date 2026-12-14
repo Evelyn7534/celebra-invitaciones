@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Te invito a celebrar mis XV. Sábado 20 de febrero de 2027 · Las Adoratrices, Santa Rosa.">
+<meta property="og:title" content="Mis XV · Umma ✨">
+<meta property="og:description" content="Sábado 20 de febrero · Tocá para ver la invitación y confirmar tu asistencia.">
+<meta property="og:image" content="https://celebrainvitaciones.com/images/umma15/portada.webp">
+<meta property="og:type" content="website">
+<title>Umma · Mis XV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          creamBg: '#F8F1E9',
+          blush: '#F3DEDD',
+          rose: '#E7C1C8',
+          roseDeep: '#E3B7C0',
+          ink: '#382A40',
+          musicPink: '#EA8EBB'
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html{scroll-behavior:smooth;}
+  .fade-in{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease;}
+  .fade-in.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){.fade-in{opacity:1;transform:none;transition:none;} html{scroll-behavior:auto;}}
+
+  .carrusel-track{display:flex;transition:transform .45s cubic-bezier(.65,0,.35,1);touch-action:pan-y;}
+  .carrusel-slide{flex:0 0 100%;}
+  .dot{width:7px;height:7px;border-radius:999px;background:rgba(56,42,64,0.25);transition:all .3s ease;}
+  .dot.active{width:20px;background:#382A40;}
+
+  .music-btn{box-shadow:0 10px 26px -8px rgba(56,42,64,0.45);}
+
+  @keyframes bounceSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-bounce-slow {
+    animation: bounceSlow 2.5s infinite ease-in-out;
+  }
+
+  /* Textura de papel (sin imágenes, no pesa) */
+  .btn-agenda{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 20px;border-radius:999px;border:1px solid #382A40;color:#382A40;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.55);transition:transform .15s, background-color .2s;}
+  .btn-agenda:hover{background:#382A40;color:#FDF2F8;transform:translateY(-1px);}
+  /* Pantalla de apertura */
+  #apertura{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;transition:opacity .7s ease, visibility .7s ease;}
+  #apertura.oculta{opacity:0;visibility:hidden;}
+  #apertura .sello{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#F3C9D6,#E3A3B5 55%,#C9849A);box-shadow:0 14px 30px -12px rgba(56,42,64,.55), inset 0 0 0 3px rgba(255,255,255,.35);animation:latido 2.4s ease-in-out infinite;}
+  @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  body.bloqueado{overflow:hidden;}
+  /* Aviso de demo */
+  #demo-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:70;background:#382A40;color:#FDF2F8;font-size:12px;padding:10px 16px;border-radius:999px;max-width:88vw;text-align:center;transition:all .3s ease;pointer-events:none;}
+  #demo-toast.ver{opacity:1;transform:translateX(-50%) translateY(0);}
+  /* Confirmación con menú */
+  .rsvp{background:rgba(255,255,255,.7);border:1px solid #E7C1C8;border-radius:22px;padding:22px 18px}
+  .rsvp label,.rsvp .grupo{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75;margin:16px 0 7px}
+  .rsvp label:first-child{margin-top:0}
+  .rsvp .grupo{margin-top:20px;padding-top:14px;border-top:1px solid rgba(56,42,64,.12);font-family:"Playfair Display",serif;font-size:17px;letter-spacing:0;text-transform:none;font-style:italic;opacity:1}
+  .rsvp input{width:100%;padding:12px 14px;border:1px solid #E3B7C0;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#382A40;outline:none}
+  .rsvp input:focus{border-color:#382A40}
+  .rsvp .chips{display:flex;gap:8px}
+  .rsvp .chips button{flex:1;padding:11px 6px;border:1px solid #E3B7C0;border-radius:12px;background:#fff;font-size:14px;font-weight:600;color:#382A40}
+  .rsvp .chips button.on{background:#382A40;border-color:#382A40;color:#FDF2F8}
+  .rsvp .fila{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;font-size:15px}
+  .rsvp .cont{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #E3B7C0;border-radius:999px;padding:3px}
+  .rsvp .cont button{width:34px;height:34px;border-radius:50%;background:#F3DEDD;color:#382A40;font-size:19px;line-height:1;font-weight:600}
+  .rsvp .cont b{min-width:26px;text-align:center;font-size:16px}
+  .rsvp .error{margin-top:12px;font-size:13px;color:#A23B5A;text-align:center}
+  .rsvp .enviar{width:100%;margin-top:20px;padding:15px;border-radius:999px;background:#E7C1C8;color:#382A40;font-weight:700;font-size:14px;box-shadow:0 8px 18px -10px rgba(56,42,64,.5)}
+</style>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../favicon.png">
+</head>
+<body class="font-sans antialiased overflow-x-hidden tex-soft bloqueado" style="background:#F8F1E9; color:#382A40;">
+
+<!-- ======================================================= -->
+<!-- PANEL DE CONFIGURACIÓN — editá solo esto para reutilizar -->
+<!-- ======================================================= -->
+<script>
+const CONFIG = {
+  nombre: "Umma",
+  subtitulo: "Mis XV",
+  frase: "Quince años de sueños, de ilusiones y de momentos que quedarán para siempre en mi corazón. Hoy celebro no solo mis XV, sino también el amor de quienes me acompañan y hacen que este día sea inolvidable. Que esta nueva etapa esté llena de felicidad, nuevas aventuras y sueños cumplidos.",
+  fechaISO: "2027-02-20T21:00:00-03:00",
+  horaRecepcion: "De 21:00 a 06:00 hs",
+  fechaTexto: "Sábado 20 de febrero",
+  lugarNombre: "Las Adoratrices",
+  lugarDireccion: "Raúl B. Díaz 1356, Santa Rosa, La Pampa",
+  duracionHoras: 9,
+  mapsUrl: "https://maps.app.goo.gl/dC7GGuMwUvfF3V8NA",
+  dressCodeTitulo: "Formal",
+  dressCodeDescripcion: "Por favor, evitar colores claros.",
+  whatsappNumero: "5492954610889",
+  limiteISO: "2027-01-20T23:59:59-03:00",
+  limiteTexto: "Hasta el 20 de enero",
+  regaloTitular: "Umma Pierina Correa",
+  regaloAlias: "Umma.correa.1902",
+  audioUrl: "../images/umma15/cancion.mp3",
+  tituloRegalos: "Regalos",
+  mensajeRegalos: "Tu presencia es mi mayor regalo. Pero si querés hacerme un detalle, te dejo mis datos:",
+  fotoPortada: "../images/umma15/portada.webp",
+  fotoRSVP: "../images/umma15/rsvp.webp"
+};
+</script>
+ 
+<!-- ======================================================= -->
+<!-- MARCADO — no hace falta tocar nada de acá abajo          -->
+<!-- ======================================================= -->
+
+<!-- PANTALLA DE APERTURA (activa la música al tocar) -->
+<div id="apertura" class="tex" style="background-color:#F8F1E9;">
+  <p class="font-serif italic text-lg opacity-80">Tenés una invitación</p>
+  <h2 class="font-serif text-6xl leading-none" id="apertura-nombre"></h2>
+  <p class="text-[11px] font-bold uppercase tracking-[.35em] opacity-70">Mis XV</p>
+  <button id="abrir-btn" type="button" class="sello mt-4" aria-label="Abrir la invitación">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FDF2F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+  </button>
+  <p class="text-[11px] uppercase tracking-[.3em] opacity-60">Tocá para abrir 🎶</p>
+</div>
+<div id="demo-toast" role="status" aria-live="polite"></div>
+
+<main>
+
+  <!-- PORTADA -->
+  <section class="relative min-h-[100svh] flex items-end overflow-hidden">
+    <img id="portada-img" src="../images/umma15/portada.webp" alt="Umma" class="absolute inset-0 w-full h-full object-cover" style="object-position:50% 30%;">
+    <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"></div>
+    <div class="relative z-10 w-full px-6 pb-14 pt-32 text-right text-white">
+      <h1 id="nombre-titulo" class="font-serif text-6xl sm:text-7xl leading-none mb-2"></h1>
+      <p id="subtitulo-titulo" class="font-serif italic text-2xl sm:text-3xl" style="color:#E7C1C8;"></p>
+      <p id="fecha-portada" class="text-[11px] font-bold uppercase tracking-[.3em] mt-4 text-white/90"></p>
+    </div>
+  </section>
+
+  <!-- FRASE -->
+  <section class="bg-blush tex px-6 py-20">
+    <div class="fade-in max-w-sm mx-auto text-center flex flex-col items-center">
+      <p id="frase-texto" class="font-serif italic text-xl leading-relaxed"></p>
+    </div>
+  </section>
+
+  <!-- FOTO + CUENTA REGRESIVA -->
+  <section>
+    <div class="bg-roseDeep tex flex items-center justify-center px-8 py-16">
+      <div class="fade-in text-center relative pt-8">
+        <img 
+          src="../images/lara-15/mis-iconos/mariposa.svg" 
+          alt="Mariposa" 
+          class="absolute pointer-events-none transform -rotate-12 z-10 w-14 sm:w-20 h-auto -left-6 sm:-left-12 -top-4 sm:-top-6"
+        />
+
+        <p class="font-serif italic text-xl mb-8">¡Cada vez falta menos!</p>
+        <div id="countdown" class="flex items-center justify-center gap-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO: RECEPCIÓN / UBICACIÓN / DRESS CODE -->
+  <section class="bg-creamBg tex px-6 py-20">
+    <div class="fade-in max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 text-center">
+      
+      <!-- 1. RECEPCIÓN -->
+      <div class="flex flex-col items-center gap-3 p-6 border-b sm:border-b-0 sm:border-r border-[#382A40]/20">
+        <img src="../images/lara-15/mis-iconos/recepcion.svg" alt="Recepción" class="w-28 h-28 object-contain">
+        <h3 class="font-serif text-lg">Recepción</h3>
+        <p id="fecha-recepcion" class="text-sm font-semibold"></p>
+        <p id="hora-recepcion" class="text-sm -mt-2"></p>
+        <a id="agendar-btn" href="#" target="_blank" rel="noopener" class="btn-agenda"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4"/></svg>Agendar fecha</a>
+      </div>
+
+      <!-- 2. UBICACIÓN -->
+      <div class="flex flex-col items-center gap-3 p-6 border-b sm:border-b-0 sm:border-r border-[#382A40]/20">
+        <img src="../images/lara-15/mis-iconos/ubicacionmaps.svg" alt="Ubicación" class="w-28 h-28 object-contain">
+        <h3 class="font-serif text-lg">Ubicación</h3>
+        <p class="text-sm -mt-1"><span id="lugar-nombre" class="font-semibold"></span><br><span id="lugar-direccion" class="opacity-80"></span></p>
+        <a id="ubicacion-btn" href="#" target="_blank" rel="noopener" class="text-xs font-bold uppercase tracking-widest rounded-full px-6 py-3 mt-1 transition-transform hover:-translate-y-0.5" style="background-color:#E7C1C8; color:#382A40;">Ver ubicación</a>
+      </div>
+
+      <!-- 3. DRESS CODE -->
+      <div class="flex flex-col items-center gap-3 p-6">
+        <img src="../images/lara-15/mis-iconos/dresscode.svg" alt="Dress Code" class="w-28 h-28 object-contain">
+        <h3 id="dresscode-titulo" class="font-serif text-lg"></h3>
+        <p id="dresscode-desc" class="text-sm max-w-[160px]"></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MESA DE REGALOS + WISHLIST -->
+  <section class="bg-creamBg tex px-6 py-20" aria-labelledby="regalos-titulo">
+    <div class="fade-in max-w-md mx-auto text-center">
+      <h2 id="regalos-titulo" class="font-serif italic text-3xl mb-4"></h2>
+      <p id="regalos-mensaje" class="text-sm mb-8"></p>
+      
+      <!-- CONTENEDOR DE DOS OPCIONES DE REGALO -->
+      <div class="grid grid-cols-1 gap-4 items-stretch max-w-xs mx-auto">
+        
+        <!-- OPCIÓN 1: MESA DE REGALOS / TRANSFERENCIA BANCARIA -->
+        <div class="flex flex-col items-center justify-between p-6 bg-white/80 rounded-2xl border border-[#E7C1C8] shadow-sm">
+          <div class="flex flex-col items-center gap-2">
+            <div class="p-3 rounded-full bg-[#E7C1C8]/20">
+              <img 
+                src="../images/lara-15/mis-iconos/sobre.svg" 
+                alt="Icono de sobre de carta para transferencia" 
+                class="w-12 h-12 object-contain animate-bounce-slow"
+                width="48"
+                height="48"
+              >
+            </div>
+            <h4 class="font-serif text-lg font-semibold text-[#382A40]">Transferencia</h4>
+            <p class="text-[11px] text-[#382A40]/70 mb-2">Si preferís realizar una transferencia o regalo en efectivo.</p>
+          </div>
+          <button 
+            id="open-regalos-modal" 
+            type="button"
+            class="w-full mt-2 py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-widest transition-transform active:scale-95 cursor-pointer shadow-sm hover:bg-[#d8aeb6]" 
+            style="background-color:#E7C1C8; color:#382A40;"
+            aria-label="Ver datos bancarios"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+          >
+            Ver alias
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL / VENTANA EMERGENTE DE REGALOS -->
+  <div 
+    id="modal-regalos" 
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-regalos-titulo"
+    aria-hidden="true"
+  >
+    <div class="bg-[#F8F1E9] border border-[#E7C1C8] rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl transform scale-95 transition-transform duration-300 id-modal-content">
+      <h3 id="modal-regalos-titulo" class="font-serif text-2xl mb-2 text-[#382A40]">Mis datos</h3>
+      <p class="text-xs text-[#382A40]/80 mb-6">Muchas gracias por tu cariño y por acompañarme en este día tan especial.</p>
+      
+      <!-- DATOS (CBU / ALIAS) CON BOTONES PARA COPIAR -->
+      <div class="bg-white/60 p-4 rounded-2xl flex flex-col gap-3 text-left text-sm mb-6 border border-[#E7C1C8]/50">
+        <div>
+          <span class="text-[10px] uppercase font-bold text-[#382A40]/60 block">Titular</span>
+          <span id="regalo-titular" class="font-semibold text-[#382A40]"></span>
+        </div>
+        
+        <div class="flex items-center justify-between gap-2 border-t border-[#E7C1C8]/30 pt-2">
+          <div>
+            <span class="text-[10px] uppercase font-bold text-[#382A40]/60 block">Alias</span>
+            <span id="regalo-alias" class="font-bold text-[#382A40] text-base"></span>
+          </div>
+          <button type="button" id="copy-alias-btn" class="px-3 py-1 bg-[#E7C1C8] text-[#382A40] text-xs font-bold rounded-lg hover:bg-[#d8aeb6] transition-colors active:scale-95">
+            Copiar
+          </button>
+        </div>
+
+      </div>
+
+      <!-- BOTÓN CERRAR -->
+      <button 
+        id="close-regalos-modal" 
+        type="button"
+        class="w-full py-3 rounded-full font-bold text-xs uppercase tracking-widest transition-transform active:scale-95 cursor-pointer" 
+        style="background-color:#E7C1C8; color:#382A40;"
+        aria-label="Cerrar datos bancarios"
+      >
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- RSVP -->
+  <section class="bg-creamBg tex px-6 py-20">
+    <div class="fade-in max-w-md mx-auto text-center flex flex-col items-center">
+      
+      <!-- AVATAR RESPONSIVE -->
+      <div class="w-[220px] h-[275px] rounded-2xl overflow-hidden mb-6 bg-gradient-to-br from-[#C9A6AE] to-[#8C6D78] shadow-md">
+        <img id="rsvp-avatar" src="" alt="Foto de la quinceañera" loading="lazy" class="w-full h-full object-cover">
+      </div>
+
+      <p class="font-serif text-2xl mb-1">Por favor</p>
+      <p class="font-serif text-2xl mb-2">confirmá tu asistencia</p>
+      <p id="limite-txt" class="text-[11px] font-bold uppercase tracking-[.22em] opacity-70 mb-7"></p>
+
+      <form id="f-rsvp" class="rsvp w-full text-left" novalidate>
+        <label for="r-nom">Nombre y apellido</label>
+        <input id="r-nom" autocomplete="name" placeholder="Ej: Familia Pérez" required>
+        <label>¿Venís?</label>
+        <div class="chips" id="r-asis"><button type="button" class="on" data-v="si">¡Sí, voy!</button><button type="button" data-v="no">No puedo ir</button></div>
+        <div id="r-detalle">
+          <p class="grupo">Adultos</p>
+          <div class="fila"><span>Menú clásico</span><div class="cont" data-k="clasico"><button type="button" data-d="-1" aria-label="Restar">−</button><b>0</b><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
+          <div class="fila"><span>Menú vegetariano</span><div class="cont" data-k="veggie"><button type="button" data-d="-1" aria-label="Restar">−</button><b>0</b><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
+          <p class="grupo">Menores</p>
+          <div class="fila"><span>Comen de todo</span><div class="cont" data-k="mtodo"><button type="button" data-d="-1" aria-label="Restar">−</button><b>0</b><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
+          <div class="fila"><span>Menú pastas</span><div class="cont" data-k="mpastas"><button type="button" data-d="-1" aria-label="Restar">−</button><b>0</b><button type="button" data-d="1" aria-label="Sumar">+</button></div></div>
+          <label for="r-nota">Comentario</label>
+          <input id="r-nota" placeholder="Alergias u otra aclaración (opcional)">
+        </div>
+        <p id="r-error" class="error" hidden></p>
+        <button type="submit" class="enviar">Confirmar por WhatsApp</button>
+      </form>
+      <p id="rsvp-cerrado" class="font-serif italic text-lg mt-2" hidden>La confirmación ya está cerrada. ¡Gracias!</p>
+    </div>
+  </section>
+
+  <!-- FOOTER OFICIAL CELEBRA INVITACIONES -->
+  <footer class="bg-[#E7C1C8] tex text-[#382A40] py-12 px-6 border-t border-[#382A40]/10">
+    <div class="max-w-md mx-auto text-center flex flex-col items-center gap-4">
+      
+      <!-- Llamado a la acción principal -->
+      <div class="flex flex-col items-center">
+        <p class="font-serif italic text-lg mb-1">¿Te gustó esta invitación?</p>
+        <p class="text-xs opacity-80 mb-4">Diseñá la tuya con nosotros y compartila con todos tus invitados.</p>
+        
+        <a 
+          id="cta-celebra"
+          href="https://wa.me/5491136218114?text=%C2%A1Hola!%20Vi%20la%20invitaci%C3%B3n%20de%20Umma%20y%20quiero%20una%20as%C3%AD%20para%20mi%20evento%20%F0%9F%92%9C" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="inline-block bg-[#382A40] text-white text-xs font-bold uppercase tracking-widest px-8 py-3.5 rounded-full shadow-md hover:bg-[#2e2135] transition-all transform hover:-translate-y-0.5 active:scale-95"
+        >
+          Quiero una así 💜
+        </a>
+        <a class="ver-mas-celebra" href="https://celebrainvitaciones.com/catalogo" target="_blank" rel="noopener" style="display:block;margin:14px auto 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;color:inherit;opacity:.8;width:max-content">Ver más diseños</a>
+      </div>
+
+      <!-- Separador suave -->
+      <div class="w-12 h-[1px] bg-[#382A40]/20 my-2"></div>
+
+      <!-- Copyright y Marca -->
+      <div>
+        <p class="text-xs font-semibold">Celebra Invitaciones Web</p>
+        <p class="text-[11px] opacity-70 mt-0.5">Todos los derechos reservados.</p>
+      </div>
+
+      <!-- Email de contacto -->
+      <a 
+        href="mailto:celebrainvitaciones@gmail.com" 
+        class="text-xs opacity-80 hover:opacity-100 underline decoration-[#382A40]/40 transition-opacity"
+      >
+        celebrainvitaciones@gmail.com
+      </a>
+
+      <!-- Redes Sociales -->
+      <div class="flex items-center justify-center gap-4 mt-1">
+        <!-- WhatsApp -->
+        <a 
+          href="https://wa.me/5491136218114" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          aria-label="WhatsApp Celebra Invitaciones" 
+          class="w-9 h-9 rounded-full border border-[#382A40]/30 flex items-center justify-center hover:bg-[#382A40] hover:text-white transition-colors"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.11-1.34A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z"/>
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a 
+          href="https://www.facebook.com/celebrainvitacioness/" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          aria-label="Facebook Celebra Invitaciones" 
+          class="w-9 h-9 rounded-full border border-[#382A40]/30 flex items-center justify-center hover:bg-[#382A40] hover:text-white transition-colors"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M14 8H16V5H14C12 5 10.5 6.5 10.5 8.5V11H8.5V14H10.5V20H13.5V14H15.5L16 11H13.5V9C13.5 8.4 13.9 8 14 8Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+</main>
+
+<!-- BOTÓN FLOTANTE DE MÚSICA -->
+<button id="music-toggle" aria-label="Reproducir música" class="music-btn fixed top-5 right-5 z-50 rounded-full flex items-center justify-center text-white" style="width:52px;height:52px;background-color:#EA8EBB;">
+  <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5V19L19 12L8 5Z"/></svg>
+  <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M7 5H10V19H7V5ZM14 5H17V19H14V5Z"/></svg>
+</button>
+
+<!-- REPRODUCTOR DE AUDIO LOCAL -->
+<audio id="audio-player" loop preload="auto">
+  <source src="../images/umma15/cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ---------- Script Principal de la Invitación ----------
+(function () {
+  // ---------- Carga de datos desde CONFIG ----------
+  document.getElementById('nombre-titulo').textContent = CONFIG.nombre;
+  document.getElementById('subtitulo-titulo').textContent = CONFIG.subtitulo;
+  document.getElementById('frase-texto').textContent = CONFIG.frase;
+  document.getElementById('hora-recepcion').textContent = CONFIG.horaRecepcion;
+  document.getElementById('fecha-recepcion').textContent = CONFIG.fechaTexto;
+  document.getElementById('fecha-portada').textContent = CONFIG.fechaTexto + ' · 21:00 hs';
+  document.getElementById('lugar-nombre').textContent = CONFIG.lugarNombre;
+  document.getElementById('lugar-direccion').textContent = CONFIG.lugarDireccion;
+  document.getElementById('apertura-nombre').textContent = CONFIG.nombre;
+
+  // ---------- Agendar en Google Calendar ----------
+  (function(){
+    var m = CONFIG.fechaISO.match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    if (!m) return;
+    var ini = new Date(Date.UTC(+m[1], +m[2]-1, +m[3], +m[4], +m[5]));
+    var fin = new Date(ini.getTime() + (CONFIG.duracionHoras || 6) * 3600000);
+    function f(d){ return d.toISOString().replace(/[-:]/g,'').slice(0,15); }
+    var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent('Mis XV · ' + CONFIG.nombre + ' 🎉')
+      + '&dates=' + f(ini) + '/' + f(fin)
+      + '&ctz=America/Argentina/Buenos_Aires'
+      + '&details=' + encodeURIComponent('¡No te lo pierdas! Ver la invitación: ' + location.href.split('#')[0])
+      + '&location=' + encodeURIComponent(CONFIG.lugarNombre + ', ' + CONFIG.lugarDireccion);
+    document.getElementById('agendar-btn').href = url;
+  })();
+  document.getElementById('dresscode-titulo').textContent = CONFIG.dressCodeTitulo;
+  document.getElementById('dresscode-desc').textContent = CONFIG.dressCodeDescripcion;
+  document.getElementById('regalos-titulo').textContent = CONFIG.tituloRegalos;
+  document.getElementById('regalos-mensaje').textContent = CONFIG.mensajeRegalos;
+  document.getElementById('ubicacion-btn').href = CONFIG.mapsUrl;
+  document.getElementById('rsvp-avatar').src = CONFIG.fotoRSVP;
+
+
+  // Cargar datos bancarios en el modal
+  document.getElementById('regalo-titular').textContent = CONFIG.regaloTitular;
+  document.getElementById('regalo-alias').textContent = CONFIG.regaloAlias;
+
+  if (CONFIG.fotoPortada) document.getElementById('portada-img').src = CONFIG.fotoPortada;
+
+  // ---------- Cuenta regresiva ----------
+  var countdownEl = document.getElementById('countdown');
+  var targetDate = new Date(CONFIG.fechaISO).getTime();
+
+  function unidad(valor, etiqueta) {
+    var wrap = document.createElement('div');
+    wrap.className = 'text-center';
+    wrap.innerHTML =
+      '<div class="font-serif text-3xl">' + String(valor).padStart(2, '0') + '</div>' +
+      '<div class="text-[0.58rem] font-bold uppercase tracking-widest opacity-70 mt-1">' + etiqueta + '</div>';
+    return wrap;
+  }
+
+  function separador() {
+    var s = document.createElement('div');
+    s.className = 'font-serif text-3xl opacity-50';
+    s.textContent = ':';
+    return s;
+  }
+
+  function renderCountdown() {
+    var now = new Date().getTime();
+    var diff = Math.max(0, targetDate - now);
+
+    var dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    var horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    var segundos = Math.floor((diff % (1000 * 60)) / 1000);
+
+    countdownEl.innerHTML = '';
+    countdownEl.appendChild(unidad(dias, 'Días'));
+    countdownEl.appendChild(separador());
+    countdownEl.appendChild(unidad(horas, 'Horas'));
+    countdownEl.appendChild(separador());
+    countdownEl.appendChild(unidad(minutos, 'Min'));
+    countdownEl.appendChild(separador());
+    countdownEl.appendChild(unidad(segundos, 'Seg'));
+  }
+
+  renderCountdown();
+  setInterval(renderCountdown, 1000);
+
+  // ---------- RSVP con menú ----------
+  var $ = function(id){ return document.getElementById(id); };
+  $('limite-txt').textContent = CONFIG.limiteTexto;
+  var asiste = 'si', cant = {clasico:0, veggie:0, mtodo:0, mpastas:0};
+  $('r-asis').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; asiste = b.dataset.v;
+    [].forEach.call($('r-asis').children, function(x){ x.classList.toggle('on', x === b); }); $('r-detalle').hidden = asiste !== 'si'; $('r-error').hidden = true; });
+  document.querySelectorAll('.rsvp .cont').forEach(function(c){ c.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return;
+    var k = c.dataset.k; cant[k] = Math.max(0, Math.min(20, cant[k] + (+b.dataset.d))); c.querySelector('b').textContent = cant[k]; $('r-error').hidden = true; }); });
+  function error(t){ var el = $('r-error'); el.textContent = t; el.hidden = false; }
+  $('f-rsvp').addEventListener('submit', function(e){ e.preventDefault();
+    var n = $('r-nom').value.trim(); if(!n){ error('Escribí tu nombre y apellido.'); $('r-nom').focus(); return; }
+    var txt;
+    if (asiste === 'si') {
+      var ad = cant.clasico + cant.veggie, me = cant.mtodo + cant.mpastas;
+      if (ad + me === 0) { error('Indicá cuántas personas van y qué menú eligen.'); return; }
+      var l = ['✨ ¡Confirmo mi asistencia a los XV de ' + CONFIG.nombre + '!', '👤 ' + n];
+      if (ad) l.push('👥 Adultos: ' + ad + (cant.clasico ? ' · ' + cant.clasico + ' menú clásico' : '') + (cant.veggie ? ' · ' + cant.veggie + ' vegetariano' : ''));
+      if (me) l.push('🧒 Menores: ' + me + (cant.mtodo ? ' · ' + cant.mtodo + ' come de todo' : '') + (cant.mpastas ? ' · ' + cant.mpastas + ' pastas' : ''));
+      var nota = $('r-nota').value.trim(); if (nota) l.push('📝 ' + nota);
+      txt = l.join('\n');
+    } else txt = 'No voy a poder ir a los XV de ' + CONFIG.nombre + ' 💔\n👤 ' + n;
+    window.open('https://wa.me/' + CONFIG.whatsappNumero + '?text=' + encodeURIComponent(txt), '_blank');
+  });
+  // Cierra la confirmación después de la fecha límite
+  function estadoRsvp(){ var cerrado = Date.now() > new Date(CONFIG.limiteISO).getTime();
+    $('f-rsvp').hidden = cerrado; $('limite-txt').hidden = cerrado; $('rsvp-cerrado').hidden = !cerrado; }
+  estadoRsvp(); setInterval(estadoRsvp, 60000);
+
+  // ---------- Animación de aparición ----------
+  var faders = document.querySelectorAll('.fade-in');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    faders.forEach(function (el) { io.observe(el); });
+  } else {
+    faders.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // ---------- Modal Mesa de Regalos Interactivo ----------
+  var openModalBtn = document.getElementById('open-regalos-modal');
+  var closeModalBtn = document.getElementById('close-regalos-modal');
+  var modalRegalos = document.getElementById('modal-regalos');
+
+  if (openModalBtn && modalRegalos) {
+    function abrirModal() {
+      modalRegalos.classList.remove('opacity-0', 'pointer-events-none');
+      modalRegalos.setAttribute('aria-hidden', 'false');
+      openModalBtn.setAttribute('aria-expanded', 'true');
+      modalRegalos.querySelector('.id-modal-content').classList.remove('scale-95');
+      modalRegalos.querySelector('.id-modal-content').classList.add('scale-100');
+    }
+
+    function cerrarModal() {
+      modalRegalos.classList.add('opacity-0', 'pointer-events-none');
+      modalRegalos.setAttribute('aria-hidden', 'true');
+      openModalBtn.setAttribute('aria-expanded', 'false');
+      modalRegalos.querySelector('.id-modal-content').classList.remove('scale-100');
+      modalRegalos.querySelector('.id-modal-content').classList.add('scale-95');
+    }
+
+    openModalBtn.addEventListener('click', abrirModal);
+    if (closeModalBtn) closeModalBtn.addEventListener('click', cerrarModal);
+
+    modalRegalos.addEventListener('click', function (e) {
+      if (e.target === modalRegalos) cerrarModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalRegalos.getAttribute('aria-hidden') === 'false') {
+        cerrarModal();
+      }
+    });
+  }
+
+  // Lógica de botones para copiar CBU y Alias con feedback visual
+  function copiarTexto(texto, btn) {
+    navigator.clipboard.writeText(texto).then(function() {
+      var textoOriginal = btn.innerText;
+      btn.innerText = "¡Copiado! ✓";
+      btn.classList.add('bg-emerald-200', 'text-emerald-900');
+      setTimeout(function() {
+        btn.innerText = textoOriginal;
+        btn.classList.remove('bg-emerald-200', 'text-emerald-900');
+      }, 2000);
+    });
+  }
+
+  var copyAliasBtn = document.getElementById('copy-alias-btn');
+
+  if (copyAliasBtn) {
+    copyAliasBtn.addEventListener('click', function() {
+      copiarTexto(CONFIG.regaloAlias, this);
+    });
+  }
+
+
+  // ---------- Control de Audio MP3 ----------
+  var audio = document.getElementById('audio-player');
+  var musicBtn = document.getElementById('music-toggle');
+  var iconPlay = document.getElementById('icon-play');
+  var iconPause = document.getElementById('icon-pause');
+
+  if (audio && musicBtn) {
+    if (CONFIG.audioUrl) {
+      audio.querySelector('source').src = CONFIG.audioUrl;
+      audio.load();
+    }
+
+    // Apertura: al tocar el sello arranca la música (los celulares exigen un toque)
+    var apertura = document.getElementById('apertura');
+    document.getElementById('abrir-btn').addEventListener('click', function(){
+      apertura.classList.add('oculta');
+      document.body.classList.remove('bloqueado');
+      audio.play().then(function(){ iconPlay.classList.add('hidden'); iconPause.classList.remove('hidden'); }).catch(function(){});
+    });
+
+    musicBtn.addEventListener('click', function () {
+      if (audio.paused) {
+        audio.play().then(function() {
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+        }).catch(function(e) {
+          console.log("Error al reproducir audio:", e);
+        });
+      } else {
+        audio.pause();
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+      }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
