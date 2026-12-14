@@ -135,8 +135,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <!-- Filtros -->
     <div class="mt-7 flex flex-wrap justify-center gap-2 px-5" role="group" aria-label="Filtrar diseños">
       <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="15" aria-pressed="true">15 años</button>
-      <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="18-25" aria-pressed="false">18 a 25 años</button>
       <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="cumple" aria-pressed="false">Cumpleaños</button>
+      <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="tema" aria-pressed="false">✨ Temáticos</button>
       <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="boda" aria-pressed="false">Casamientos</button>
       <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="comunion" aria-pressed="false">Comunión</button>
       <button type="button" class="filter text-sm font-bold rounded-full border border-line bg-white px-4 py-2" data-filter="std" aria-pressed="false">Save the Date</button>
@@ -150,7 +150,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         <!--
           PARA SUMAR UN DISEÑO: copiá un <article> completo y cambiá:
-          data-cat ("15" o "18-25"), el color de fondo del .stage, la imagen,
+          data-cat ("15", "cumple", "boda"…), el color de fondo del .stage, la imagen,
           el link de la demo, el nombre, las etiquetas y el texto de WhatsApp.
         -->
 
@@ -163,7 +163,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <div class="px-1 flex flex-col gap-3 flex-1 text-center">
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Valentina</h2>
-              <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Minimalista con fotos · Plan Clásica</p>
+              <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Minimalista con fotos</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_simple.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -173,7 +174,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- NUEVO. MÍA -->
-        <article class="design-card reveal flex flex-col" data-cat="15" data-name="Mía">
+        <article class="design-card reveal flex flex-col" data-cat="15 tema" data-name="Mía">
           <a href="plantilla_15_hadas.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">♥ NUEVO</span>
             <img src="images/mockup-hadas15.webp" alt="Invitación digital de 15 años con hadas y mariposas, rosa y plateado" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -182,6 +183,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Mía</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Hadas y mariposas · Rosa</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_hadas.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -209,7 +211,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- CASAMIENTOS -->
-        <article class="design-card reveal flex flex-col" data-cat="boda" data-name="Valentina &amp; Joaquín">
+        <article class="design-card reveal flex flex-col" data-cat="boda tema" data-name="Valentina &amp; Joaquín">
           <a href="plantilla_boda_pradera.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">🌼 NUEVO</span>
             <img src="images/mockup-boda-pradera.webp" alt="Invitación digital de casamiento Pradera de Valentina y Joaquín, con foto de los novios en el campo, margaritas en acuarela, reproductor de su canción y cuenta regresiva" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -218,6 +220,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Valentina &amp; Joaquín</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Casamiento · Pradera de margaritas, tu canción e itinerario</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_boda_pradera.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -235,6 +238,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Valentina &amp; Lucas</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Casamiento · Minimal en blanco y negro, foto que se abre en dos</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_boda_minimal.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -243,7 +247,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </article>
 
-        <article class="design-card reveal flex flex-col" data-cat="boda" data-name="Delfina &amp; Ignacio">
+        <article class="design-card reveal flex flex-col" data-cat="boda tema" data-name="Delfina &amp; Ignacio">
           <a href="plantilla_boda_acuarela.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">💍 NUEVO</span>
             <img src="images/mockup-boda-acuarela.webp" alt="Invitación digital de casamiento acuarelada Delfina e Ignacio, con fondo pintado en acuarela, fotos con borde de pincel y wishlist" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -252,6 +256,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Delfina &amp; Ignacio</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Casamiento · Acuarela, wishlist y confirmación</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_boda_acuarela.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -260,7 +265,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </article>
 
-        <article class="design-card reveal flex flex-col" data-cat="boda" data-name="Julián &amp; María">
+        <article class="design-card reveal flex flex-col" data-cat="boda tema" data-name="Julián &amp; María">
           <a href="plantilla_boda_julianmaria.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">💍 NUEVO</span>
             <img src="images/mockup-boda-julianmaria.webp" alt="Invitación digital de casamiento Julián y María, con entrada para cortar, foto de portada y álbum de fotos" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -269,6 +274,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Julián &amp; María</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Casamiento · Entrada para cortar y álbum de fotos</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_boda_julianmaria.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -286,6 +292,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Olivia &amp; Pedro</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Casamiento · Postal, cuenta regresiva y nuestra historia</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_boda_olivia.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -303,6 +310,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Lucía &amp; Tomás</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Casamiento · Estilo revista, bordó y negro</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_boda_editorial.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -310,7 +318,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
           </div>
         </article>
-        <article class="design-card reveal flex flex-col" data-cat="boda" data-name="Juana &amp; Matías">
+        <article class="design-card reveal flex flex-col" data-cat="boda tema" data-name="Juana &amp; Matías">
           <a href="plantilla_boda_rio.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">💍 NUEVO</span>
             <img src="images/mockup-boda-rio.webp" alt="Invitación digital de casamiento con sobre, cortinas y muelle sobre el río" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -319,6 +327,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Juana &amp; Matías</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Casamiento · Junto al río con sobre animado</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_boda_rio.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -330,7 +339,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
         <!-- NUEVO. VALENTINA · PRIMERA COMUNIÓN -->
-        <article class="design-card reveal flex flex-col" data-cat="comunion" data-name="Valentina">
+        <article class="design-card reveal flex flex-col" data-cat="comunion tema" data-name="Valentina">
           <a href="plantilla_comunion.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">🕊️ NUEVO</span>
             <img src="images/mockup-comunion.webp" alt="Invitación digital de Primera Comunión modelo Valentina, con sobre que se abre y arco de flores celestial" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -339,6 +348,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Valentina</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Primera Comunión · Celestial con sobre</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_comunion.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -356,6 +366,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Catalina</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Violeta minimalista con glitter</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_lila.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -365,7 +376,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- NUEVO. CARO · MIS 50 GLOBOS -->
-        <article class="design-card reveal flex flex-col" data-cat="cumple" data-name="Caro">
+        <article class="design-card reveal flex flex-col" data-cat="cumple tema" data-name="Caro">
           <a href="plantilla_50_caro.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">🎈 NUEVO</span>
             <img src="images/mockup-caro50.webp" alt="Invitación digital de cumpleaños de 50 modelo Caro, globos de corazón rosa y dorado, nombre en dorado rosa" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -374,6 +385,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Caro</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 50 · Globos rosa y dorado</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_50_caro.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -383,7 +395,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- NUEVO. TOMÁS · SAVE THE DATE 18 -->
-        <article class="design-card reveal flex flex-col" data-cat="18-25 std" data-name="Tomás">
+        <article class="design-card reveal flex flex-col" data-cat="cumple std" data-name="Tomás">
           <a href="plantilla_std_18.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">♥ NUEVO</span>
             <img src="images/mockup-std18.webp" alt="Save the date digital de 18 años, negro y plateado con globo 18 metalizado" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -401,7 +413,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- NUEVO. PAULA · MIS 30 ROCKSTAR -->
-        <article class="design-card reveal flex flex-col" data-cat="cumple" data-name="Paula">
+        <article class="design-card reveal flex flex-col" data-cat="cumple tema" data-name="Paula">
           <a href="plantilla_30_paula.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">♥ NUEVO</span>
             <img src="images/mockup-paula30.webp" alt="Invitación digital de cumpleaños de 30 estilo rockstar, fondo negro, labios rojos y cartas de tarot" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -410,6 +422,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Paula</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 30 · Rockstar con cartas de tarot</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_30_paula.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -419,7 +432,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- NUEVO. ZOE · BOSQUE ENCANTADO -->
-        <article class="design-card reveal flex flex-col" data-cat="15" data-name="Zoe">
+        <article class="design-card reveal flex flex-col" data-cat="15 tema" data-name="Zoe">
           <a href="plantilla_15_zoe.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">♥ NUEVO</span>
             <img src="images/mockup-zoe.webp" alt="Invitación digital de 15 años con temática bosque encantado, mariposas doradas, corona y luciérnagas" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -428,6 +441,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Zoe</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Temática bosque encantado con mariposas</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_zoe.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -437,7 +451,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- NUEVO. ALICIA · PAÍS DE LAS MARAVILLAS -->
-        <article class="design-card reveal flex flex-col" data-cat="15" data-name="Alicia">
+        <article class="design-card reveal flex flex-col" data-cat="15 tema" data-name="Alicia">
           <a href="plantilla_15_alicia.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">♥ NUEVO</span>
             <img src="images/mockup-alicia.webp" alt="Invitación digital de 15 años con temática Alicia en el País de las Maravillas, bosque de hongos, naipes que caen y letras doradas" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -446,6 +460,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Alicia</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Temática Alicia en el País de las Maravillas</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_alicia.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -464,6 +479,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Luna</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Azul y plateado</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_luna.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -473,7 +489,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- NUEVO. MORA · PELUCHE LILA -->
-        <article class="design-card reveal flex flex-col" data-cat="15" data-name="Mora">
+        <article class="design-card reveal flex flex-col" data-cat="15 tema" data-name="Mora">
           <a href="plantilla_15_peluche.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">💜 NUEVO</span>
             <img src="images/mockup-mora.webp" alt="Invitación digital de 15 años modelo Mora, número 15 de peluche lila con glitter, ticket con la fecha y cuenta regresiva" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -482,6 +498,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Mora</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Peluche lila y rosa</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_peluche.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -491,7 +508,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- NUEVO. EMMA · SOFT / CLEAN -->
-        <article class="design-card reveal flex flex-col" data-cat="15" data-name="Julita">
+        <article class="design-card reveal flex flex-col" data-cat="15 tema" data-name="Julita">
           <a href="plantilla_15_julita.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <span class="absolute top-3 left-3 z-10 rounded-full bg-primary text-white text-[10px] sm:text-xs font-bold tracking-wide px-2.5 py-1 shadow-md">💗 NUEVO</span>
             <img src="images/mockup-julita.webp" alt="Invitación digital de 15 años modelo Julita, fondo de peluche rosa, calendario y agendar" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
@@ -500,6 +517,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Julita</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Peluche rosa y calendario</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_julita.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -517,6 +535,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Renata</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis XV · Minimalista blanco y negro</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_renata.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -534,6 +553,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Emma</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Soft y minimalista</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_soft.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -552,6 +572,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Mía</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Estilo historias de Instagram</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_stories.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -569,6 +590,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Sofía</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Romántica</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="sofiplantillaquince.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -578,7 +600,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- 2. LARA -->
-        <article class="design-card reveal flex flex-col" data-cat="15" data-name="Lara">
+        <article class="design-card reveal flex flex-col" data-cat="15 tema" data-name="Lara">
           <a href="plantilla_15_lara.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <img src="images/mockup1.png" alt="Invitación digital modelo Lara, Mis XV con cuenta regresiva" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
           </a>
@@ -586,6 +608,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Lara</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Ejemplo Premium</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="plantilla_15_lara.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -603,6 +626,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Martina</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Ejemplo Clásica</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="martiquince.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -620,6 +644,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Francesca</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 15 · Romántica</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="francesca.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -629,7 +654,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- 4. AGUSTINA -->
-        <article class="design-card reveal flex flex-col" data-cat="18-25" data-name="Agustina">
+        <article class="design-card reveal flex flex-col" data-cat="cumple tema" data-name="Agustina">
           <a href="agustinaveiniticinco.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <img src="images/mockupsagustinanuevo.png" alt="Invitación digital modelo Agustina, Mis 25 años con animal print" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
           </a>
@@ -637,6 +662,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Agustina</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 25 · Animal print</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primaryDark text-[10px] sm:text-xs font-bold px-2.5 py-1" style="background:#B4A5D64D">✨ Plan Premium · $41.900</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="agustinaveiniticinco.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -646,7 +672,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- 5. DELFINA -->
-        <article class="design-card reveal flex flex-col" data-cat="18-25" data-name="Delfina">
+        <article class="design-card reveal flex flex-col" data-cat="cumple" data-name="Delfina">
           <a href="delfina.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <img src="images/delfimockup.png" alt="Invitación digital modelo Delfina, Mis 18 años en blanco y negro" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
           </a>
@@ -654,6 +680,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Delfina</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 18 · Editorial</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="delfina.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -663,7 +690,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </article>
 
         <!-- 6. MILAGROS -->
-        <article class="design-card reveal flex flex-col" data-cat="18-25" data-name="Milagros">
+        <article class="design-card reveal flex flex-col" data-cat="cumple" data-name="Milagros">
           <a href="milagros.html" target="_blank" rel="noopener" class="stage block relative pt-2 pb-3" data-view>
             <img src="images/mockupsmilagros.webp" alt="Invitación digital modelo Milagros, Mis 21 años en la playa" loading="lazy" class="mx-auto h-[270px] sm:h-[340px] lg:h-[380px] w-auto object-contain drop-shadow-xl">
           </a>
@@ -671,6 +698,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div>
               <h2 class="font-serif text-lg sm:text-2xl leading-tight">Milagros</h2>
               <p class="text-[11px] sm:text-xs text-inkSoft mt-0.5">Mis 21 · Verano</p>
+              <p class="plan-tag mt-2 inline-block rounded-full text-primary text-[10px] sm:text-xs font-bold px-2.5 py-1" style="border:1px solid #58698C66">Plan Clásica · $28.000</p>
             </div>
             <div class="mt-auto grid sm:grid-cols-2 gap-2">
               <a href="milagros.html" target="_blank" rel="noopener" data-view class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line text-ink text-xs sm:text-sm font-bold py-2.5 hover:border-primary hover:text-primary transition-colors"><svg class="w-4 h-4"><use href="#i-eye"/></svg>Ver en vivo</a>
@@ -870,7 +898,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   function mostrar(cat){
     var hay = false;
     filters.forEach(function(x){ var on = x.getAttribute('data-filter') === cat; x.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) hay = true; });
-    if (!hay) return mostrar('15');
+    if (!hay) return mostrar(cat === '18-25' ? 'cumple' : '15');
     cards.forEach(function(c){
       var show = (' ' + c.getAttribute('data-cat') + ' ').indexOf(' ' + cat + ' ') > -1;
       c.hidden = !show;
