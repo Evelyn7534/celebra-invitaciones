@@ -76,6 +76,10 @@ h2 em{font-family:var(--script);font-style:normal;font-size:1.45em;color:var(--o
 .p-nom.oro,.e-nom.oro{animation:pulso 3.5s ease-in-out infinite alternate}
 @keyframes pulso{from{text-shadow:0 0 12px rgba(255,214,140,.55),0 0 30px rgba(255,200,120,.3),0 2px 6px rgba(0,0,0,.55)}to{text-shadow:0 0 18px rgba(255,236,190,.95),0 0 50px rgba(255,200,120,.6),0 2px 6px rgba(0,0,0,.55)}}
 .txt{font-size:1.02rem;color:var(--suave)}
+.aviso-conf{display:block;margin:18px auto 4px;max-width:300px;padding:14px 18px;border:1.5px solid var(--oro);border-radius:18px;background:rgba(244,213,141,.12);text-align:center;text-decoration:none;box-shadow:0 0 22px rgba(244,213,141,.25)}
+.aviso-conf small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#DDE3EA}
+.aviso-conf b{display:block;font-family:var(--serif);font-weight:600;font-size:1.55rem;color:var(--oro);text-shadow:0 0 12px rgba(255,214,140,.6);margin-top:4px}
+.aviso-conf.chico{margin-top:18px;padding:10px 16px}.aviso-conf.chico b{font-size:1.25rem}
 .vidrio{position:relative;background:var(--vidrio);border:1px solid var(--borde);border-radius:30px;padding:34px 24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 40px rgba(232,149,107,.18),0 30px 60px -30px rgba(0,0,0,.85)}
 @property --g{syntax:"<angle>";inherits:false;initial-value:0deg}
 .vidrio::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--g),transparent 0 55%,#F4D58D 68%,#FFF6D8 72%,#E8B4A6 78%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira 6s linear infinite;pointer-events:none}
@@ -302,6 +306,7 @@ footer.cmini{position:relative;z-index:2;display:flex;flex-direction:column;alig
         <div class="orbe" style="--d:2.8s"><b id="cd-s">00</b><small>Seg</small></div>
       </div>
       <a class="btn lila" id="agendar" target="_blank" rel="noopener" style="margin-top:24px">Agendar la fecha</a>
+      <a class="aviso-conf chico" href="#f-rsvp"><small>Confirmá tu asistencia hasta el</small><b>Jueves 17/12 ↓</b></a>
     </div>
   </section>
 
@@ -394,7 +399,7 @@ footer.cmini{position:relative;z-index:2;display:flex;flex-direction:column;alig
       <img class="esq a titila" src="../images/zoe15/destellos-oro.webp" alt="" style="--d:2.3s">
       <p class="kick">Confirmá tu asistencia</p>
       <h2>¿Venís a mi <em>noche encantada?</em></h2>
-      <p class="txt" id="rsvp-lim"></p>
+      <div class="aviso-conf"><small>Tenés tiempo hasta el</small><b>Jueves 17 de diciembre</b></div>
       <form id="f-rsvp">
         <div class="campo"><label for="r-nom">Nombre y apellido</label><input id="r-nom" required autocomplete="name"></div>
         <div class="campo"><label>¿Venís?</label><div class="chips" id="r-asis"><button type="button" class="on" data-v="si">¡Sí, voy! 🦋</button><button type="button" data-v="no">No puedo</button></div></div>
@@ -468,7 +473,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('frase1').innerHTML = C.frase1; $('frase2').innerHTML = C.frase2;
 $('l-fecha').textContent = C.fechaLarga;
 $('lugares').innerHTML = C.lugares.map((l, i) => (i ? '<div class="sep">✦</div>' : '') + `<div class="lugar"><span class="hora">${l.tipo.toUpperCase()}</span><p class="hh oro">${l.hora}</p><p class="dato">${l.nombre}${l.dir ? `<small>${l.dir}</small>` : ''}</p></div>`).join('');
-$('rsvp-lim').textContent = C.confirmarAntes;
 $('playlist').href = C.playlist; $('album').href = C.album;
 $('ver-qr').onclick = () => { const on = $('qr-caja').classList.toggle('on'); $('ver-qr').textContent = on ? 'Ocultar QR' : 'Ver QR'; };
 if (C.aliasRegalo) { $('regalo-alias').hidden = false; $('g-alias').textContent = C.aliasRegalo; $('g-tit').textContent = C.titularRegalo ? 'Titular: ' + C.titularRegalo : ''; }
