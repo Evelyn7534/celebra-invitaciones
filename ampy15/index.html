@@ -269,6 +269,8 @@
     <form onsubmit="return false">
       <div class="q">¿Venís?</div>
       <div class="chips" data-g="asis"><button type="button" class="on">¡Sí, voy! 💃</button><button type="button">No puedo 😢</button></div>
+      <div class="q">Menú</div>
+      <div class="chips" data-g="menu"><button type="button" class="on">Clásico</button><button type="button">Vegetariano</button><button type="button">Sin TACC</button></div>
       <div class="q">Tu nombre</div>
       <input class="txt" id="f-nombre" autocomplete="name" placeholder="Nombre y apellido">
       <div class="q">Un mensajito para mí</div>
@@ -411,6 +413,7 @@ const CONFIG = {
     if (!n){ toast('Escribí tu nombre 💗'); $('f-nombre').focus(); return; }
     const va = sel('asis').includes('Sí');
     let t = '💗 Mis 15 de ' + C.nombre + '\n' + (va ? '✅ ¡Voy!' : '❌ No voy a poder ir') + '\nNombre: ' + n;
+    if (va) t += '\nMenú: ' + sel('menu');
     const m = $('f-msg').value.trim(); if (m) t += '\nMensaje: ' + m;
     window.open(wa(C.whatsappNumero, t), '_blank');
   });
