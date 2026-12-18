@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mis XV · Zoe</title>
+<title>Mis XV · Zoé</title>
 <meta name="description" content="Te invito a celebrar mis 15 en un bosque encantado.">
-<meta property="og:title" content="Mis XV · Zoe 🦋">
+<meta property="og:title" content="Mis XV · Zoé 🦋">
 <meta property="og:description" content="Sábado 10 de abril · Tocá para ver la invitación y confirmar tu asistencia.">
 <meta property="og:image" content="https://celebrainvitaciones.com/images/zoemisxv/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -274,7 +274,7 @@ footer.cmini{position:relative;z-index:2;display:flex;flex-direction:column;alig
 <!-- Entrada -->
 <div id="entrada">
   <p class="e-kick" id="e-kick">Tenés una invitación encantada de</p>
-  <p class="e-nom oro" style="font-size:min(7.5rem,30vw)">Zoe</p>
+  <p class="e-nom oro" style="font-size:min(7.5rem,30vw)">Zoé</p>
   <div style="position:relative;margin:8px auto 22px;width:150px">
     <img class="corona" src="../images/zoe15/corona.webp" alt="" style="width:120px">
     <img src="../images/zoe15/mar1.webp" alt="" style="position:absolute;width:44px;left:-28px;top:-10px;animation:flota 2.6s ease-in-out infinite">
@@ -290,7 +290,7 @@ footer.cmini{position:relative;z-index:2;display:flex;flex-direction:column;alig
     <div class="wrap">
       <img class="corona rv" src="../images/zoe15/corona.webp" alt="" style="width:84px;margin-bottom:6px">
       <p class="p-mis rv plata">Mis XV</p>
-      <h1 class="p-nom oro rv" style="font-size:min(8.5rem,34vw)">Zoe</h1>
+      <h1 class="p-nom oro rv" style="font-size:min(8.5rem,34vw)">Zoé</h1>
       <p class="p-fecha rv">10 · 04 · 2027</p>
       <button class="bajar" id="bajar">Seguí a las mariposas<span>↓</span></button>
     </div>
@@ -394,7 +394,7 @@ footer.cmini{position:relative;z-index:2;display:flex;flex-direction:column;alig
     <div class="wrap rv">
       <img class="corona" src="../images/zoe15/corona.webp" alt="" style="width:90px">
       <p class="frase" id="frase2" style="margin-top:14px"></p>
-      <p class="p-nom oro" style="font-size:min(6.5rem,26vw);margin-top:10px">Zoe</p>
+      <p class="p-nom oro" style="font-size:min(6.5rem,26vw);margin-top:10px">Zoé</p>
     </div>
   </section>
 </main>
@@ -424,7 +424,7 @@ footer.cmini{position:relative;z-index:2;display:flex;flex-direction:column;alig
 <script>
 /* ============ Datos de la invitación ============ */
 const C = {
-  nombre: "Zoe", corto: "Zoe",
+  nombre: "Zoé", corto: "Zoé",
   fechaISO: "2027-04-10T21:00:00-03:00", fechaLarga: "Sábado 10 de abril de 2027",
   lugares: [
     { tipo: "Fiesta", hora: "21:00 hs", nombre: "Patio 18", dir: "Camino a Capilla de los Remedios, Córdoba", mapa: "https://maps.app.goo.gl/Nh9QhCQU7jqPz87R8" }
@@ -441,7 +441,7 @@ const C = {
   menus: ["Clásico", "Vegetariano", "Sin TACC"],
   aliasRegalo: "zoe-misxv", titularRegalo: "",
   whatsappNumero: "5493516457234",
-  cancion: "../images/lara-15/mis-iconos/musicachopin.mp3"
+  cancion: "../images/zoemisxv/cancion.mp3"
 };
 {
 const $ = id => document.getElementById(id);
@@ -531,6 +531,13 @@ $('abrir').onclick = e => {
   if (C.cancion) $('audio').play().catch(() => {});
 };
 $('musica').onclick = () => { const a = $('audio'); a.paused ? a.play() : a.pause(); $('musica').classList.toggle('pausa', a.paused); };
+/* pausar la música al salir de la invitación y retomarla al volver */
+let sonabaAlSalir = false;
+function salir() { const a = $('audio'); if (!a.paused) { sonabaAlSalir = true; a.pause(); } }
+function volver() { const a = $('audio'); if (sonabaAlSalir && !$('musica').classList.contains('pausa')) a.play().catch(() => {}); sonabaAlSalir = false; }
+document.addEventListener('visibilitychange', () => document.hidden ? salir() : volver());
+addEventListener('pagehide', salir); addEventListener('blur', () => { if (document.hidden) salir(); });
+addEventListener('pageshow', e => { if (e.persisted) volver(); });
 
 /* cuenta regresiva */
 const meta = new Date(C.fechaISO).getTime(), p2 = n => String(n).padStart(2, '0');
