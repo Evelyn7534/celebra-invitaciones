@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi primer añito · Sophie</title>
+<meta name="description" content="Invitación digital para el primer cumpleaños · Plan Clásica.">
+<meta property="og:title" content="Mi primer añito · Sophie 🎀">
+<meta property="og:description" content="Tocá para ver la invitación">
+<meta name="theme-color" content="#FBE3E7">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cookie&family=Caveat:wght@500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plantilla "Sophie · Mi primer añito" · Plan Clásica
+   Acuarela rosa: rayas, nubes, estrellas amarillas, osito con globos y regalo.
+   Secciones alternadas entre rayas rosas y blanco. Paleta en :root. */
+:root{
+  --azul:#F6CCD4;   /* rosa principal */
+  --azul2:#DE8C9C;  /* rosa intenso (botones) */
+  --cielo:#FFF1F3;  /* fondo claro */
+  --tinta:#6B4E43;  /* marrón osito: textos y trazos */
+  --oro:#E9B949;    /* amarillo estrella */
+  --marca:"Cookie",cursive; --mano:"Caveat",cursive; --sans:"Quicksand",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cielo);color:var(--tinta);font-family:var(--sans);font-weight:500;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.cerrada{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.app{max-width:480px;margin:0 auto;background:#fff;min-height:100svh;box-shadow:0 0 40px rgba(107,78,67,.08);overflow:hidden}
+.rayas{background:#fff url(images/sophie/rayas.webp) center top/620px auto repeat}
+
+/* adornos */
+.nube{position:absolute;width:var(--w,160px);aspect-ratio:2/1;background:url(images/sophie/nube.webp) center/contain no-repeat;pointer-events:none;animation:flota 7s ease-in-out infinite alternate;z-index:1}
+@keyframes flota{to{transform:translateX(14px)}}
+.est{position:absolute;width:var(--s,22px);pointer-events:none;animation:titila var(--d,2.6s) ease-in-out infinite alternate;z-index:1}
+@keyframes titila{from{transform:scale(.82) rotate(-8deg);opacity:.65}to{transform:scale(1.08) rotate(8deg);opacity:1}}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;background:var(--azul2);color:#fff;font-family:var(--sans);font-weight:700;font-size:.92rem;letter-spacing:.04em;text-decoration:none;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(190,100,120,.8)}
+.btn:active{scale:.97}
+.btn.borde{background:#fff;color:var(--tinta);border:2px solid var(--tinta);box-shadow:none}
+
+/* entrada */
+#entrada{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .8s ease,visibility 0s .8s;overflow:hidden}
+#entrada.fin{opacity:0;visibility:hidden}
+.e-card{position:relative;z-index:2;width:min(340px,100%);padding:30px 26px 34px;margin-top:60px;background:#fff;border-radius:28px;text-align:center;box-shadow:0 24px 50px -24px rgba(107,78,67,.45)}
+.e-uno{width:150px;margin:-96px auto 2px;display:block}
+.e-mano{font-family:var(--mano);font-size:1.6rem;line-height:1}
+.e-nom{font-family:var(--marca);font-size:4.4rem;line-height:1;margin:2px 0 6px;color:var(--azul2)}
+.e-sub{font-size:.92rem;margin:0 auto 22px;max-width:250px}
+
+/* portada */
+.portada{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 16px 40px;overflow:hidden;text-align:center}
+.arco{position:relative;z-index:2;width:min(360px,92vw);padding:30px 18px 26px;background:#fff;border-radius:190px 190px 36px 36px;box-shadow:0 24px 50px -30px rgba(107,78,67,.55)}
+.p-uno{width:86%;display:block;margin:0 auto;animation:sube 4s ease-in-out infinite}
+@keyframes sube{50%{transform:translateY(-8px)}}
+.p-mano{font-family:var(--mano);font-weight:600;font-size:1.7rem;line-height:1;margin-top:4px}
+.p-nom{font-family:var(--marca);font-weight:400;font-size:min(6.4rem,27vw);line-height:.9;color:var(--azul2);margin:2px 0 4px}
+.arco .p-fecha{margin-top:10px;background:var(--cielo);box-shadow:none}
+.arco .reloj div{background:var(--cielo)}
+.p-fecha{position:relative;z-index:3;margin-top:22px;padding:10px 22px;background:#fff;border-radius:999px;font-weight:700;letter-spacing:.06em;box-shadow:0 8px 18px -12px rgba(107,78,67,.5)}
+.reloj{position:relative;z-index:3;display:flex;gap:8px;justify-content:center;margin-top:14px}
+.reloj div{width:64px;padding:9px 0 7px;background:rgba(255,255,255,.92);border-radius:18px}
+.reloj b{display:block;font-size:1.55rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.reloj small{display:block;margin-top:3px;font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.baja{position:relative;z-index:3;margin-top:16px;font-family:var(--mano);font-size:1.35rem}
+.baja span{display:block;animation:baja 1.8s ease-in-out infinite}
+@keyframes baja{50%{transform:translateY(6px)}}
+
+/* secciones */
+.sec{position:relative;padding:68px 24px;text-align:center;overflow:hidden}
+.tarjeta{position:relative;z-index:2;max-width:360px;margin:0 auto;padding:34px 22px 30px;background:#fff;border-radius:30px;box-shadow:0 18px 40px -26px rgba(107,78,67,.55)}
+.ico{width:54px;height:54px;margin:0 auto 6px;display:block;fill:none;stroke:var(--tinta);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kick{font-family:var(--mano);font-size:1.5rem;line-height:1;color:var(--azul2)}
+.tit{font-family:var(--marca);font-size:2.3rem;line-height:1.15;margin:2px 0 8px;font-weight:400}
+.dato{font-size:1.08rem;font-weight:700}
+.txt{font-size:1rem;max-width:300px;margin:6px auto 0}
+.frase{position:relative;z-index:2;font-family:var(--mano);font-weight:500;font-size:1.75rem;line-height:1.2;max-width:330px;margin:0 auto}
+.frase b{font-weight:600;color:var(--azul2)}
+
+/* fotos */
+.polas{position:relative;z-index:2;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 12% 26px;scrollbar-width:none}
+.polas::-webkit-scrollbar{display:none}
+.pola{flex:0 0 76%;min-width:0;scroll-snap-align:center;background:#fff;padding:12px 12px 8px;border-radius:6px;box-shadow:0 14px 30px -16px rgba(107,78,67,.55)}
+.pola:nth-child(odd){transform:rotate(-2.5deg)}.pola:nth-child(even){transform:rotate(2deg)}
+.pola{position:relative}
+.pola .img{aspect-ratio:4/5;background:var(--cielo) center/88% auto no-repeat;border-radius:3px}
+.pola p{font-family:var(--mano);font-size:1.45rem;padding-top:6px}
+.puntos{display:flex;justify-content:center;gap:7px}
+.puntos button{width:8px;height:8px;border-radius:50%;background:var(--tinta);opacity:.25;transition:.3s}
+.puntos button.on{opacity:.8;width:20px;border-radius:4px}
+
+/* osito */
+.osito{width:130px;margin:-8px auto 6px;display:block;animation:hamaca 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes hamaca{50%{transform:rotate(-5deg)}}
+
+/* regalo */
+.regalo-img{width:96px;display:block;margin:-6px auto 4px;transform:rotate(-6deg)}
+.caja{display:none;margin:16px auto 0;padding:16px;border:2px dashed var(--azul);border-radius:18px}
+.caja.on{display:block}
+.caja small{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.alias{font-size:1.3rem;font-weight:700;margin:2px 0 10px;word-break:break-all}
+
+/* confirmación */
+.form{margin-top:18px;text-align:left}
+.form label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 6px;opacity:.85}
+.form input{width:100%;padding:12px 14px;border:2px solid #F6DDE2;border-radius:14px;font:inherit;font-size:1rem;color:var(--tinta);background:#fff;outline:none}
+.form input:focus{border-color:var(--azul2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{flex:1 1 30%;padding:11px 6px;border:2px solid #F6DDE2;border-radius:14px;font-weight:600;font-size:.9rem;background:#fff}
+.chips button.on{background:var(--azul);border-color:var(--azul);color:var(--tinta)}
+.form .btn{width:100%;margin-top:20px}
+
+/* cierre */
+.cierre{position:relative;padding:80px 24px 96px;text-align:center;overflow:hidden}
+.cierre .tarjeta{border-radius:50%;aspect-ratio:1;max-width:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px}
+.cierre .e-nom{font-size:3.8rem}
+footer{padding:22px 20px 96px;text-align:center;font-size:.78rem;background:#fff}
+footer a{text-decoration:none;opacity:.75}
+
+/* música */
+#musica{position:fixed;right:14px;bottom:14px;z-index:30;width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--tinta);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -10px rgba(107,78,67,.7)}
+#musica svg{width:26px;height:26px;fill:none;stroke:var(--tinta);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#musica.sonando svg{animation:baile 1.2s ease-in-out infinite}
+@keyframes baile{50%{transform:rotate(-10deg) scale(1.06)}}
+#musica.pausa{opacity:.6}
+body.cerrada #musica{display:none}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,16px);padding:10px 18px;border-radius:99px;background:var(--tinta);color:#fff;font-size:.88rem;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="cerrada">
+
+
+<div id="entrada" class="rayas">
+  <div class="nube" style="--w:260px;left:-90px;top:6%"></div>
+  <div class="nube" style="--w:240px;right:-90px;bottom:8%"></div>
+  <img class="est" src="images/sophie/estrella1.webp" alt="" style="--s:37px;left:14%;top:16%">
+  <img class="est" src="images/sophie/estrella2.webp" alt="" style="--s:25px;right:16%;top:22%;--d:2s">
+  <img class="est" src="images/sophie/estrella3.webp" alt="" style="--s:32px;left:18%;bottom:18%;--d:3s">
+  <div class="e-card">
+    <img class="e-uno" src="images/sophie/uno.webp" alt="">
+    <p class="e-mano">Te invito a mi primer añito</p>
+    <p class="e-nom" id="e-nom">Sophie</p>
+    <p class="e-sub">¡Vení a festejar conmigo!</p>
+    <button class="btn" id="ingresar">Abrir invitación 🎀</button>
+  </div>
+</div>
+
+<div class="app">
+  <!-- Portada -->
+  <header class="portada rayas">
+    <div class="nube" style="--w:150px;left:-30px;top:7%"></div>
+    <div class="nube" style="--w:120px;right:-24px;top:30%;animation-delay:-3s"></div>
+    <div class="nube" style="--w:140px;left:-40px;bottom:12%;animation-delay:-5s"></div>
+    <img class="est" src="images/sophie/estrella1.webp" alt="" style="--s:42px;right:14%;top:5%">
+    <img class="est" src="images/sophie/estrella2.webp" alt="" style="--s:32px;left:8%;top:40%;--d:2s">
+    <img class="est" src="images/sophie/estrella3.webp" alt="" style="--s:37px;right:6%;bottom:22%;--d:3.2s">
+    <div class="arco">
+      <img class="p-uno" src="images/sophie/uno.webp" alt="Osito con globos y el número 1">
+      <p class="p-mano">Mi primer añito</p>
+      <h1 class="p-nom" id="nombre">Sophie</h1>
+    <p class="p-fecha" id="p-fecha">Sábado 12 de junio · 16 hs</p>
+    <div class="reloj" aria-live="polite">
+      <div><b id="cd-d">00</b><small>Días</small></div>
+      <div><b id="cd-h">00</b><small>Horas</small></div>
+      <div><b id="cd-m">00</b><small>Min</small></div>
+      <div><b id="cd-s">00</b><small>Seg</small></div>
+    </div>
+    </div>
+    <p class="baja">Deslizá<span>↓</span></p>
+  </header>
+
+  <!-- Frase -->
+  <section class="sec rv">
+    <img class="est" src="images/sophie/estrella1.webp" alt="" style="--s:32px;left:10%;top:22%">
+    <img class="est" src="images/sophie/estrella2.webp" alt="" style="--s:22px;right:12%;top:30%;--d:2s">
+    <img class="est" src="images/sophie/estrella3.webp" alt="" style="--s:27px;right:20%;bottom:16%;--d:3s">
+    <p class="frase" id="frase">Hace un año llegué para llenar sus días de <b>ternura</b>. ¡Vení a festejar conmigo mi primer cumpleaños!</p>
+  </section>
+
+  <!-- Fotos (hasta 5) -->
+  <section class="sec rayas" id="s-fotos" style="padding:56px 0 46px">
+    <div class="nube" style="--w:240px;right:-100px;top:-50px"></div>
+    <p class="kick" style="position:relative;z-index:2">mis momentos</p>
+    <h2 class="tit" style="position:relative;z-index:2">Mi primer añito</h2>
+    <div class="polas" id="polas"></div>
+    <div class="puntos" id="puntos"></div>
+  </section>
+
+  <!-- Cuándo -->
+  <section class="sec rv">
+    <img class="est" src="images/sophie/estrella3.webp" alt="" style="--s:30px;left:8%;top:12%">
+    <img class="est" src="images/sophie/estrella2.webp" alt="" style="--s:22px;right:9%;bottom:14%;--d:2.4s">
+    <svg class="ico" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="6"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M24 25l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z"/></svg>
+    <p class="kick">¿cuándo?</p>
+    <p class="dato" id="c-fecha">Sábado 12 de junio de 2027</p>
+    <p class="txt" id="c-hora">De 16 a 20 hs</p>
+    <a class="btn" id="agendar" target="_blank" rel="noopener" style="margin-top:18px">Agendar fecha</a>
+  </section>
+
+  <!-- Dónde -->
+  <section class="sec rayas rv">
+    <div class="nube" style="--w:140px;left:-30px;bottom:18px"></div>
+    <div class="tarjeta">
+      <svg class="ico" viewBox="0 0 48 48"><path d="M24 43s-13-12.5-13-23a13 13 0 0 1 26 0c0 10.5-13 23-13 23z"/><circle cx="24" cy="20" r="5"/></svg>
+      <p class="kick">¿dónde?</p>
+      <p class="dato" id="d-lugar">Salón de fiestas</p>
+      <p class="txt" id="d-dir">Dirección del salón</p>
+      <a class="btn borde" id="d-mapa" target="_blank" rel="noopener" style="margin-top:18px">Cómo llegar</a>
+    </div>
+  </section>
+
+  <!-- Dress code -->
+  <section class="sec rv">
+    <img class="est" src="images/sophie/estrella1.webp" alt="" style="--s:30px;left:12%;top:18%">
+    <img class="est" src="images/sophie/estrella2.webp" alt="" style="--s:22px;right:14%;top:26%;--d:2s">
+    <img class="osito" src="images/sophie/oso.webp" alt="Osito">    <p class="kick">dress code</p>
+    <p class="dato" id="dress">Cómodos y listos para jugar</p>
+    <p class="txt" id="dress-txt">¡Va a haber mucha diversión!</p>
+  </section>
+
+  <!-- Regalos -->
+  <section class="sec rayas rv" id="s-regalo">
+    <div class="nube" style="--w:140px;right:-30px;top:18px"></div>
+    <div class="tarjeta">
+      <img class="regalo-img" src="images/sophie/regalo.webp" alt="">
+      <p class="kick">regalitos</p>
+      <p class="txt">Tu presencia es mi mejor regalo. Si querés hacerme un obsequio, te dejo mi alias.</p>
+      <button class="btn" id="ver-alias" style="margin-top:16px">Ver alias</button>
+      <div class="caja" id="caja"><small>Alias</small><p class="alias" id="alias"></p><button class="btn borde" id="copiar">Copiar alias</button></div>
+    </div>
+  </section>
+
+  <!-- Confirmación -->
+  <section class="sec rv">
+    <img class="est" src="images/sophie/estrella3.webp" alt="" style="--s:30px;right:9%;top:6%">
+    <img class="est" src="images/sophie/estrella2.webp" alt="" style="--s:22px;left:8%;top:12%;--d:2.4s">
+    <svg class="ico" viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="25" rx="4"/><path d="M6 15l18 13 18-13"/></svg>
+    <p class="kick">confirmá tu asistencia</p>
+    <p class="dato" id="limite">Antes del 1 de junio</p>
+    <form class="form" id="f-rsvp" style="max-width:340px;margin:18px auto 0">
+      <label for="r-nom">Nombre y apellido</label>
+      <input id="r-nom" required autocomplete="name">
+      <label>¿Venís?</label>
+      <div class="chips" id="r-asis"><button type="button" class="on" data-v="si">¡Sí, voy!</button><button type="button" data-v="no">No puedo</button></div>
+      <div id="r-si">
+        <label>Menú</label>
+        <div class="chips" id="r-menu"><button type="button" class="on">Clásico</button><button type="button">Vegetariano</button><button type="button">Sin TACC</button></div>
+      </div>
+      <label for="r-msg">Mensajito para mí</label>
+      <input id="r-msg" placeholder="Opcional">
+      <button class="btn" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- Cierre -->
+  <section class="cierre rayas rv">
+    <div class="nube" style="--w:140px;left:-30px;top:18px"></div>
+    <div class="nube" style="--w:140px;right:-30px;bottom:18px"></div>
+    <img class="est" src="images/sophie/estrella1.webp" alt="" style="--s:35px;left:16%;top:14%">
+    <img class="est" src="images/sophie/estrella3.webp" alt="" style="--s:30px;right:14%;bottom:16%;--d:2.2s">
+    <div class="tarjeta">
+      <p class="e-mano">¡Te espero!</p>
+      <p class="e-nom" id="firma">Sophie</p>
+      <p class="txt" style="margin-top:0">Gracias por ser parte de mi primer añito</p>
+    </div>
+  </section>
+
+  <footer><a href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Invitación creada por Celebra Invitaciones</a></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<button id="musica" aria-label="Pausar o reanudar la música"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+/* ============ Datos de la invitación ============ */
+const C = {
+  nombre: "Sophie",
+  fechaISO: "2027-06-12T16:00:00-03:00", duracionHoras: 4,
+  fechaCorta: "Sábado 12 de junio · 16 hs",
+  fechaTexto: "Sábado 12 de junio de 2027", hora: "De 16 a 20 hs",
+  lugar: "Salón de fiestas", direccion: "Dirección del salón",
+  mapaLink: "https://maps.google.com",
+  dressCode: "Cómodos y listos para jugar", dressTexto: "¡Va a haber mucha diversión!",
+  confirmarAntes: "Antes del 1 de junio",
+  alias: "alias.de.ejemplo",
+  whatsappNumero: "5491136218114",
+  fotos: [                                  // hasta 5 fotos: { src, texto, pos }
+  ],
+  cancion: "images/lara-15/mis-iconos/musicachopin.mp3"
+};
+{
+const $ = id => document.getElementById(id);
+document.title = 'Mi primer añito · ' + C.nombre;
+['e-nom','nombre','firma'].forEach(i => $(i).textContent = C.nombre);
+$('p-fecha').textContent = C.fechaCorta; $('c-fecha').textContent = C.fechaTexto; $('c-hora').textContent = C.hora;
+$('d-lugar').textContent = C.lugar; $('d-dir').textContent = C.direccion; $('d-mapa').href = C.mapaLink;
+$('dress').textContent = C.dressCode; $('dress-txt').textContent = C.dressTexto; $('limite').textContent = C.confirmarAntes;
+if (C.alias) $('alias').textContent = C.alias; else $('s-regalo').hidden = true;
+if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
+
+// fotos
+const polas = $('polas'), pts = $('puntos');
+if (!C.fotos.length) $('s-fotos').hidden = true;
+C.fotos.forEach((f, i) => {
+  const d = document.createElement('figure'); d.className = 'pola';
+  const im = document.createElement('div'); im.className = 'img'; im.style.backgroundImage = `url('${f.src}')`; if (f.pos) im.style.backgroundPosition = f.pos;
+  const p = document.createElement('p'); p.textContent = f.texto || '';
+  d.append(im, p); polas.appendChild(d);
+  if (C.fotos.length > 1) { const b = document.createElement('button'); b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.onclick = () => d.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); pts.appendChild(b); }
+});
+if (C.fotos.length === 1) { polas.style.justifyContent = 'center'; polas.firstChild.style.flexBasis = '72%'; }
+function marcar() { const c = polas.scrollLeft + polas.clientWidth / 2; let m = 0, dm = 1e9;
+  [...polas.children].forEach((f, i) => { const x = Math.abs(f.offsetLeft + f.clientWidth / 2 - c); if (x < dm) { dm = x; m = i; } });
+  [...pts.children].forEach((b, i) => b.classList.toggle('on', i === m)); }
+polas.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true }); marcar();
+
+// entrada y música
+const mus = $('musica'), au = $('audio');
+$('ingresar').onclick = () => { $('entrada').classList.add('fin'); document.body.classList.remove('cerrada'); if (C.cancion) au.play().then(() => mus.classList.add('sonando')).catch(() => mus.classList.add('pausa')); };
+mus.onclick = () => { if (au.paused) { au.play(); mus.classList.add('sonando'); mus.classList.remove('pausa'); } else { au.pause(); mus.classList.remove('sonando'); mus.classList.add('pausa'); } };
+// pausar al salir de la invitación y retomar al volver
+let sonaba = false;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { sonaba = !au.paused; au.pause(); } else if (sonaba) { au.play().catch(() => {}); sonaba = false; } });
+addEventListener('pagehide', () => au.pause());
+
+// cuenta regresiva y agenda
+const meta = new Date(C.fechaISO).getTime(), p2 = n => String(n).padStart(2, '0');
+function tic() { const d = Math.max(0, meta - Date.now()) / 1000;
+  [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), Math.floor(d % 60)].forEach((v, i) => $(['cd-d','cd-h','cd-m','cd-s'][i]).textContent = p2(v)); }
+tic(); setInterval(tic, 1000);
+const ini = new Date(C.fechaISO), g = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+$('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Primer cumpleaños de ' + C.nombre) + '&dates=' + g(ini) + '/' + g(new Date(ini.getTime() + C.duracionHoras * 3600e3)) + '&location=' + encodeURIComponent(C.lugar + ', ' + C.direccion);
+
+// alias
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2000); }
+$('ver-alias').onclick = () => $('caja').classList.toggle('on');
+$('copiar').onclick = async () => { try { await navigator.clipboard.writeText(C.alias); } catch {} toast('¡Alias copiado!'); };
+
+// confirmación
+let asiste = 'si', menu = 'Clásico';
+const chips = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(id).children].forEach(x => x.classList.toggle('on', x === b)); fn(b); });
+chips('r-asis', b => { asiste = b.dataset.v; $('r-si').hidden = asiste !== 'si'; });
+chips('r-menu', b => menu = b.textContent);
+$('f-rsvp').addEventListener('submit', e => { e.preventDefault(); const n = $('r-nom').value.trim(), m = $('r-msg').value.trim(); if (!n) return;
+  const t = asiste === 'si' ? `¡Confirmo mi asistencia al primer cumple de ${C.nombre}! 🎀\n👤 ${n}\n🍽️ Menú: ${menu}` : `No voy a poder ir al primer cumple de ${C.nombre}.\n👤 ${n}`;
+  location.href = 'https://wa.me/' + C.whatsappNumero + '?text=' + encodeURIComponent(t + (m ? '\n💬 ' + m : '')); });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
