@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Los 30 de Sophie</title>
+<title>Los 30 de Sofía</title>
 <meta name="description" content="Invitación digital de cumpleaños estilo carta con sobre rojo, lacre y besos · Plan Clásica.">
-<meta property="og:title" content="Los 30 de Sophie 💋">
+<meta property="og:title" content="Los 30 de Sofía 💋">
 <meta property="og:description" content="Tocá para ver la invitación">
 <meta property="og:image" content="https://celebrainvitaciones.com/images/mockup-los30.webp">
 <meta name="theme-color" content="#f8cbcb">
@@ -28,24 +28,37 @@ body.cerrada{overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 a{color:inherit}
 [hidden]{display:none!important}
-.app{max-width:480px;margin:0 auto;background:var(--fondo);min-height:100svh;overflow:hidden;
-  background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.4px);background-size:5px 5px}
+.app{max-width:480px;margin:0 auto;background:var(--papel);min-height:100svh;overflow:hidden}
+body{background:var(--papel)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;background:var(--rojo);color:#fff;font-family:var(--texto);font-weight:500;font-size:.95rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap;box-shadow:0 10px 20px -12px rgba(120,0,0,.9)}
 .btn:active{scale:.97}
 .btn.borde{background:transparent;color:var(--rojo);border:1.5px solid var(--rojo);box-shadow:none}
 
-/* ===== Entrada: sobre cerrado con lacre ===== */
-#entrada{position:fixed;inset:0;z-index:50;background:var(--fondo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;transition:opacity .9s ease,visibility 0s .9s}
+/* ===== Entrada: sobre cerrado; al tocar el corazón se abre ===== */
+#entrada{position:fixed;inset:0;z-index:50;background:var(--fondo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:24px;transition:opacity 1s ease,visibility 0s 1s}
 #entrada.fin{opacity:0;visibility:hidden}
-.e-sobre{position:relative;width:min(340px,84vw);aspect-ratio:1000/757}
-.e-sobre .f{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.e-sobre .l{position:absolute;left:50%;top:24%;width:30%;translate:-50% 0;filter:drop-shadow(0 6px 8px rgba(60,0,0,.35));animation:late 1.6s ease-in-out infinite}
-@keyframes late{50%{scale:1.06}}
-.e-sobre .b{position:absolute;width:34%;pointer-events:none}
-.e-txt{text-align:center}
+.e-txt{text-align:center;position:relative;z-index:3}
 .e-txt p{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase}
-.e-txt h1{font-family:var(--firma);font-weight:400;font-size:3.4rem;line-height:1.1;color:var(--vino)}
+.e-txt h1{font-family:var(--firma);font-weight:400;font-size:min(3.3rem,14vw);line-height:1.05;color:var(--vino)}
+.e-sobre{position:relative;width:min(340px,82vw);aspect-ratio:1000/757;perspective:900px;margin-top:96px}
+.e-sobre>*{position:absolute}
+.e-fondo{left:1%;top:-42.7%;width:94.8%;opacity:0;transition:opacity .3s ease .45s}
+.e-frente{inset:0;width:100%;z-index:2}
+.e-tapa{left:0;top:0;width:100%;height:100%;z-index:3;transform-origin:50% 5.5%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .2s ease .6s}
+.e-tapa i{position:absolute;inset:0;clip-path:polygon(0 10.5%,100% 0,48.5% 47%);backface-visibility:hidden}
+.e-tapa .ext{background:linear-gradient(175deg,#b01212 0%,#9a0808 45%,#7d0404 100%)}
+.e-tapa::after{content:"";position:absolute;inset:0;clip-path:polygon(0 10.5%,100% 0,48.5% 47%,48.5% 48.6%,0 12%);background:rgba(60,0,0,.35);backface-visibility:hidden}
+.e-tapa .int{background:#F4F1EA;transform:rotateX(180deg)}
+.e-lacre{left:35%;top:24%;width:28%;z-index:4;filter:drop-shadow(0 6px 8px rgba(60,0,0,.4));animation:late 1.5s ease-in-out infinite;transition:opacity .3s,scale .3s}
+@keyframes late{50%{scale:1.08}}
+.e-beso{width:30%;pointer-events:none;z-index:5}
+.e-pista{font-size:.82rem;letter-spacing:.28em;text-transform:uppercase;animation:pista 1.6s ease-in-out infinite}
+@keyframes pista{50%{opacity:.45}}
+#entrada.abre .e-lacre{opacity:0;scale:1.4;animation:none}
+#entrada.abre .e-tapa{transform:rotateX(180deg);opacity:0}
+#entrada.abre .e-fondo{opacity:1}
+#entrada.abre .e-pista{opacity:0;animation:none}
 
 /* ===== Portada: la carta ===== */
 .portada{position:relative;container-type:inline-size;width:100%;aspect-ratio:845/1192;overflow:hidden}
@@ -53,7 +66,7 @@ a{color:inherit}
 .portada img{display:block}
 .fondo-sobre{left:8.6%;top:28.5%;width:81.5%}
 .carta{left:11.8%;top:11.9%;width:68%;aspect-ratio:900/1247;transform:rotate(-1.2deg);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.carta>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(80,0,0,.18))}
+.carta>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 2px rgba(80,0,0,.18)) drop-shadow(0 8px 14px rgba(80,0,0,.2))}
 .frente{left:7.7%;top:48.2%;width:86%}
 .lacre{left:42%;top:62.6%;width:16.6%;filter:drop-shadow(0 6px 10px rgba(60,0,0,.35))}
 .beso{width:var(--w);transform:rotate(var(--r));filter:drop-shadow(0 2px 3px rgba(60,0,0,.15))}
@@ -84,7 +97,7 @@ body.cerrada .carta{transform:translateY(42%) rotate(-1.2deg)}
 .tit>span{display:inline-block;transform:scaleX(.66);white-space:nowrap}
 .tit em{display:block;font-family:var(--firma);font-style:normal;text-transform:none;font-size:2.7rem;line-height:1.2;color:var(--vino);letter-spacing:0}
 .txt{max-width:320px;margin:10px auto 0;letter-spacing:.03em;color:#3a0a0c}
-.papel{position:relative;max-width:360px;margin:0 auto;padding:44px 26px 38px;background:url(images/los30/papel.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 14px rgba(80,0,0,.16))}
+.papel{position:relative;max-width:360px;margin:0 auto;padding:44px 26px 38px;background:url(images/los30/papel.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(80,0,0,.12)) drop-shadow(0 12px 16px rgba(80,0,0,.16))}
 .papel.inclina{transform:rotate(-1.5deg)}
 .papel.inclina2{transform:rotate(1.2deg)}
 .beso-sec{position:absolute;width:var(--w);transform:rotate(var(--r));pointer-events:none;z-index:2}
@@ -126,7 +139,10 @@ body.cerrada .carta{transform:translateY(42%) rotate(-1.2deg)}
 
 /* cierre */
 .cierre{position:relative;padding:40px 20px 70px;text-align:center}
-.c-sobre{position:relative;width:min(330px,82vw);margin:0 auto;aspect-ratio:1000/757}
+.c-sobre{position:relative;width:min(330px,82vw);margin:200px auto 0;aspect-ratio:1000/757}
+.c-papel{position:absolute;left:4.8%;top:-78.7%;width:79%;transform:rotate(-1.2deg);aspect-ratio:900/1247;background:url(images/los30/papel.webp) center/100% 100%;filter:drop-shadow(0 6px 10px rgba(80,0,0,.2));padding-top:16%;text-align:center}
+.c-firma{font-family:var(--firma);font-size:3.4rem;line-height:1;color:var(--vino)}
+.c-grac{font-size:.95rem;letter-spacing:.08em;color:#3a0a0c;margin-top:4px}
 .c-sobre img{position:absolute}
 footer{padding:16px 20px 96px;text-align:center;font-size:.8rem;letter-spacing:.08em}
 footer a{text-decoration:none;opacity:.8}
@@ -150,14 +166,15 @@ body.cerrada #musica{display:none}
 
 <!-- Entrada -->
 <div id="entrada">
-  <div class="e-txt"><p>Estás invitado a</p><h1 id="e-nom">Los 30 de Sophie</h1></div>
+  <div class="e-txt"><p>Estás invitado a</p><h1 id="e-nom">Los 30 de Sofía</h1></div>
   <div class="e-sobre">
-    <img class="f" src="images/los30/sobre-frente.webp" alt="">
-    <img class="b" src="images/los30/beso.webp" alt="" style="left:-10%;top:-26%;transform:rotate(-16deg)">
-    <img class="b" src="images/los30/beso.webp" alt="" style="right:-8%;bottom:-6%;transform:rotate(12deg);width:30%">
-    <img class="l" src="images/los30/lacre.webp" alt="">
+    <img class="e-fondo" src="images/los30/sobre-fondo.webp" alt="">
+    <img class="e-frente" src="images/los30/sobre-frente.webp" alt="">
+    <div class="e-tapa"><i class="ext"></i><i class="int"></i></div>
+    <button class="e-lacre" id="ingresar" aria-label="Abrir la invitación"><img src="images/los30/lacre.webp" alt="" style="width:100%;display:block"></button>
+    <img class="e-beso" src="images/los30/beso.webp" alt="" style="right:-12%;bottom:-14%;transform:rotate(12deg)">
   </div>
-  <button class="btn" id="ingresar">Abrir la carta 💌</button>
+  <p class="e-pista">Tocá el corazón 💌</p>
 </div>
 
 <div class="app">
@@ -170,8 +187,8 @@ body.cerrada #musica{display:none}
       <img src="images/los30/papel.webp" alt="">
       <div class="txt">
         <p class="c-los tc" id="c-los">LOS 30 DE</p>
-        <h1 class="c-nom" id="c-nom">Sophie</h1>
-        <p class="c-frase" id="c-frase">“Vení y celebrá con nosotros el cumple de nuestra amiga Sophie”</p>
+        <h1 class="c-nom" id="c-nom">Sofía</h1>
+        <p class="c-frase" id="c-frase">“Vení y celebrá con nosotros el cumple de nuestra amiga Sofía”</p>
         <div class="c-fecha">
           <div class="c-dia tc" id="c-dia">SÁBADO</div>
           <div class="tc"><span class="c-num" id="c-num">15</span><span class="c-mes" id="c-mes">ABRIL</span></div>
@@ -247,7 +264,7 @@ body.cerrada #musica{display:none}
         <label>Menú</label>
         <div class="chips" id="r-menu"><button type="button" class="on">Clásico</button><button type="button">Vegetariano</button><button type="button">Sin TACC</button></div>
       </div>
-      <label for="r-msg">Mensaje para Sophie</label>
+      <label for="r-msg">Mensaje para Sofía</label>
       <input id="r-msg" placeholder="Opcional">
       <button class="btn" type="submit">Confirmar por WhatsApp</button>
     </form>
@@ -257,9 +274,11 @@ body.cerrada #musica{display:none}
   <section class="cierre rv">
     <p class="tit" style="margin-bottom:24px;font-size:2.5rem"><span>¡Te esperamos!</span></p>
     <div class="c-sobre">
+      <img src="images/los30/sobre-fondo.webp" alt="" style="left:1%;top:-42.7%;width:94.8%">
+      <div class="c-papel"><p class="c-firma" id="c-firma">Sofía</p><p class="c-grac">¡Gracias por ser parte!</p></div>
       <img src="images/los30/sobre-frente.webp" alt="" style="inset:0;width:100%">
-      <img src="images/los30/lacre.webp" alt="" style="left:35%;top:24%;width:30%;filter:drop-shadow(0 6px 8px rgba(60,0,0,.35))">
-      <img src="images/los30/beso.webp" alt="" style="right:-8%;bottom:-14%;width:30%;transform:rotate(12deg)">
+      <img src="images/los30/lacre.webp" alt="" style="left:36%;top:23%;width:28%;filter:drop-shadow(0 6px 8px rgba(60,0,0,.35))">
+      <img src="images/los30/beso.webp" alt="" style="right:-10%;bottom:-14%;width:30%;transform:rotate(12deg)">
     </div>
   </section>
 
@@ -273,8 +292,8 @@ body.cerrada #musica{display:none}
 <script>
 /* ============ Datos de la invitación ============ */
 const C = {
-  edad: "30", nombre: "Sophie",
-  frase: "“Vení y celebrá con nosotros el cumple de nuestra amiga Sophie”",
+  edad: "30", nombre: "Sofía",
+  frase: "“Vení y celebrá con nosotros el cumple de nuestra amiga Sofía”",
   fechaISO: "2027-04-15T21:00:00-03:00", duracionHoras: 6,
   dia: "SÁBADO", numero: "15", mes: "ABRIL", hora: "21:00<br>HS",
   lugar: "Salón de eventos", direccion: "Dirección del salón, Ciudad",
@@ -295,7 +314,7 @@ const C = {
 const $ = id => document.getElementById(id);
 document.title = 'Los ' + C.edad + ' de ' + C.nombre;
 $('e-nom').textContent = 'Los ' + C.edad + ' de ' + C.nombre;
-$('c-los').textContent = 'LOS ' + C.edad + ' DE'; $('c-nom').textContent = C.nombre; $('c-frase').textContent = C.frase;
+$('c-firma').textContent = C.nombre; $('c-los').textContent = 'LOS ' + C.edad + ' DE'; $('c-nom').textContent = C.nombre; $('c-frase').textContent = C.frase;
 $('c-dia').textContent = C.dia; $('c-num').textContent = C.numero; $('c-mes').textContent = C.mes; $('c-hora').innerHTML = C.hora;
 $('c-dir').textContent = C.direccionCarta;
 $('d-lugar').textContent = C.lugar; $('d-dir').textContent = C.direccion; $('d-mapa').href = C.mapaLink;
@@ -316,7 +335,7 @@ C.fotos.slice(0, 3).forEach(f => {
 
 // entrada y música
 const mus = $('musica'), au = $('audio');
-$('ingresar').onclick = () => { $('entrada').classList.add('fin'); document.body.classList.remove('cerrada'); if (C.cancion) au.play().then(() => mus.classList.add('sonando')).catch(() => mus.classList.add('pausa')); };
+$('ingresar').onclick = () => { $('entrada').classList.add('abre'); setTimeout(() => { $('entrada').classList.add('fin'); document.body.classList.remove('cerrada'); }, 1500); if (C.cancion) au.play().then(() => mus.classList.add('sonando')).catch(() => mus.classList.add('pausa')); };
 mus.onclick = () => { if (au.paused) { au.play(); mus.classList.add('sonando'); mus.classList.remove('pausa'); } else { au.pause(); mus.classList.remove('sonando'); mus.classList.add('pausa'); } };
 let sonaba = false;
 document.addEventListener('visibilitychange', () => { if (document.hidden) { sonaba = !au.paused; au.pause(); } else if (sonaba) { au.play().catch(() => {}); sonaba = false; } });
