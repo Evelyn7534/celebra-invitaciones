@@ -68,9 +68,10 @@ h2 em{font-style:italic;color:var(--violeta)}
 .portada h1 em{display:block;font-style:italic;font-size:.42em;color:var(--violeta);margin:10px 0 0 4px;letter-spacing:0}
 .portada h1 .n2{display:block;text-align:right}
 .portada .foto{position:relative;margin-top:34px;flex:1;min-height:300px;max-height:62svh}
-.portada .foto img{position:absolute;inset:0;object-position:55% 60%}
+.portada .foto img{position:absolute;inset:0;object-position:var(--pp,50% 25%);transform-origin:50% 30%}
 .portada .foto img{transform:scale(1.12);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
-body.abierta .portada .foto img{transform:scale(1)}
+body.abierta .portada .foto img{transform:scale(1);animation:lento 18s ease-in-out 2.6s infinite alternate}
+@keyframes lento{from{transform:scale(1)}to{transform:scale(1.1) translateY(1.5%)}}
 .bajo{display:flex;justify-content:space-between;align-items:center;padding:18px 6px 22px;font:500 10.5px var(--sans);letter-spacing:.3em}
 
 /* cuenta */
@@ -123,7 +124,8 @@ body.abierta .portada .foto img{transform:scale(1)}
 .car{position:relative;margin:36px -28px 0}
 .car-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .car-pista::-webkit-scrollbar{display:none}
-.car-pista figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:4/5;background:#ccd center/cover no-repeat}
+.car-pista figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:4/5;background:#ccd;overflow:hidden;position:relative}
+.car-pista figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:lento 14s ease-in-out infinite alternate}
 .car-fl{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:none;background:rgba(243,245,250,.9);color:var(--tinta);font-size:22px;line-height:1;cursor:pointer}
 .car-fl.izq{left:12px}.car-fl.der{right:12px}
 .puntos{display:flex;justify-content:center;gap:7px;margin-top:16px}
@@ -138,6 +140,8 @@ body.abierta .portada .foto img{transform:scale(1)}
 .tq button.ok{background:var(--violeta);border-color:var(--violeta);color:#fff}
 .tq button.mal{border-color:#B04A5A;color:#B04A5A;text-decoration:line-through}
 .tq.hecha button{cursor:default}
+#tv-fin{display:none;margin-top:30px;text-align:center}#tv-fin.on{display:block}
+#tv-res{font:italic 400 26px var(--serif);margin-bottom:16px}
 /* regalos */
 .datos{max-height:0;overflow:hidden;transition:max-height .7s ease}
 .datos.open{max-height:400px}
@@ -274,6 +278,7 @@ h2 em{font-size:1.35em;display:inline-block;transform:translateY(.12em) rotate(-
     <p class="k rv"><span>06 — Trivia</span><b id="tv-score"></b></p>
     <h2 class="rv">¿Cuánto <em>me conocés?</em></h2>
     <div id="trivia"></div>
+    <div id="tv-fin"><p id="tv-res"></p><button class="btn" id="tv-share">Compartir mi resultado</button></div>
   </section>
 
   <section class="regalos">
@@ -291,7 +296,7 @@ h2 em{font-size:1.35em;display:inline-block;transform:translateY(.12em) rotate(-
     <p class="k rv"><span>08 — Playlist colaborativa</span></p>
     <h2 class="rv">¿Qué canción <em>no puede faltar?</em></h2>
     <p class="txt rv">Armemos juntos la música de la fiesta: entrá a mi playlist en Spotify y sumá tus temas.</p>
-    <a class="btn rv" id="playlist-btn" target="_blank" rel="noopener" style="margin-top:30px;text-align:center;text-decoration:none">Sumar canciones en Spotify</a>
+    <a class="btn rv" id="playlist-btn" target="_blank" rel="noopener" style="margin-top:30px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.6 14.4a.6.6 0 01-.86.2c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 01-.28-1.21c3.81-.87 7.08-.5 9.72 1.11.3.18.39.56.21.86zm1.22-2.72a.78.78 0 01-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 11-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.37.22.48.7.25 1.07zm.1-2.84C14.7 8.93 9.38 8.75 6.3 9.69a.94.94 0 11-.54-1.8c3.53-1.07 9.41-.86 13.12 1.34a.94.94 0 01-.96 1.61z"/></svg>Sumar canciones en Spotify</a>
   </section>
 
   <section id="confirmar">
@@ -356,11 +361,11 @@ const CONFIG = {
   dressTexto: "Vení como te sientas más lindo o linda. El azul y el plateado están reservados para la quinceañera 💙",
   tonos: [ { c: "#1F3A8A", n: "Azul" }, { c: "linear-gradient(135deg,#F4F6F9,#B9BFC9 45%,#EEF1F5 60%,#A9B0BB)", n: "Plateado" } ],
   fotos: [
-    { src: "../images/marypaz15/foto1.webp", pos: "50% 30%" },
-    { src: "../images/marypaz15/foto2.webp", pos: "45% 40%" },
+    { src: "../images/marypaz15/foto1.webp", pos: "50% 25%" },
+    { src: "../images/marypaz15/foto2.webp", pos: "63% 45%" },
     { src: "../images/marypaz15/foto3.webp", pos: "50% 25%" },
     { src: "../images/marypaz15/foto4.webp", pos: "50% 30%" },
-    { src: "../images/marypaz15/foto5.webp", pos: "45% 45%" }
+    { src: "../images/marypaz15/foto5.webp", pos: "46% 40%" }
   ],
   trivia: [
     { p: "¿Cuál es mi segundo nombre?", o: ["Ariana", "Ariadna", "Ariel"], c: 1 },
@@ -408,7 +413,7 @@ const CONFIG = {
 
   /* --- carrusel --- */
   const car = $('car'), pts = $('puntos');
-  C.fotos.forEach((f, i) => { const fg = document.createElement('figure'); fg.style.backgroundImage = "url('" + f.src + "')"; if (f.pos) fg.style.backgroundPosition = f.pos; car.appendChild(fg);
+  C.fotos.forEach((f, i) => { const fg = document.createElement('figure'), im = document.createElement('img'); im.src = f.src; im.alt = ''; im.loading = 'lazy'; if (f.pos) { im.style.objectPosition = f.pos; im.style.transformOrigin = f.pos; } fg.appendChild(im); car.appendChild(fg);
     const b = document.createElement('button'); b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.onclick = () => ir(i); pts.appendChild(b); });
   let act = 0; const ir = i => { act = (i + C.fotos.length) % C.fotos.length; car.scrollTo({ left: act * car.clientWidth, behavior: 'smooth' }); };
   $('car-izq').onclick = () => ir(act - 1); $('car-der').onclick = () => ir(act + 1);
@@ -425,10 +430,16 @@ const CONFIG = {
       if (d.classList.contains('hecha')) return; d.classList.add('hecha'); hechas++;
       if (k === q.c) ok++; else b.classList.add('mal');
       ops.children[q.c].classList.add('ok');
-      if (hechas === C.trivia.length) $('tv-score').textContent = ok + ' / ' + C.trivia.length;
+      if (hechas === C.trivia.length) { $('tv-score').textContent = ok + ' / ' + C.trivia.length; $('tv-res').textContent = ok === C.trivia.length ? '¡Perfecto! Me conocés un montón 💙' : 'Acertaste ' + ok + ' de ' + C.trivia.length + ' 💙'; $('tv-fin').classList.add('on'); }
     }; ops.appendChild(b); });
     d.append(p, ops); $('trivia').appendChild(d);
   });
+
+  $('tv-share').onclick = () => {
+    const url = location.origin + location.pathname;
+    const t = 'Hice la trivia de los 15 de ' + C.nombre + ' y acerté ' + ok + ' de ' + C.trivia.length + ' 💙 ¿Cuánto la conocés vos? ' + url;
+    if (navigator.share) navigator.share({ text: t }).catch(() => {}); else window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
+  };
 
   /* --- agendar --- */
   const ini = new Date(C.fechaISO), fin = new Date(ini.getTime() + 9 * 3600e3);
