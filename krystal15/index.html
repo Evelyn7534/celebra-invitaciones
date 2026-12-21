@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis 15 · Krystal</title>
+<meta name="description" content="Te invito a celebrar mis 15 años.">
+<meta property="og:title" content="Tenés una invitación de Krystal ✨">
+<meta property="og:description" content="Domingo 7 de febrero · Tocá para abrirla y confirmar tu asistencia">
+<meta property="og:image" content="https://celebrainvitaciones.com/images/krystal15/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://celebrainvitaciones.com/krystal15/">
+<meta name="theme-color" content="#0B1640">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root{
+  --noche:#0B1640; --noche2:#0A1230; --azul:#1F3A8A;
+  --blanco:#F8FAFC; --plata:#DCE3EE; --suave:rgba(226,232,240,.82);
+  --vidrio:rgba(9,18,52,.55); --borde:rgba(226,232,240,.28);
+  --foil:linear-gradient(110deg,#9AA6B8 0%,#F8FAFC 22%,#B8C2D2 38%,#FFFFFF 50%,#A7B2C4 64%,#EEF2F7 80%,#98A3B5 100%);
+  --script:"Alex Brush",cursive; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noche);color:var(--blanco);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+body.cerrada{overflow:hidden}
+body.cerrada main,body.cerrada footer{opacity:0}
+main,footer{transition:opacity 1s ease .2s}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+
+/* ============ Fondo: satén azul con glitter + estrellas plateadas ============ */
+.fondo{position:fixed;inset:0;z-index:0;background:url(../images/luna/fondo.webp) center/cover no-repeat}
+.fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,40,.35),rgba(8,14,40,.55))}
+.estrellas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.estrellas img{position:absolute;width:var(--w);opacity:.95;filter:brightness(1.6) drop-shadow(0 0 8px rgba(255,255,255,.7));animation:titila var(--d) ease-in-out infinite alternate}
+@keyframes titila{from{opacity:.5;transform:scale(.97) rotate(var(--r))}to{opacity:1;transform:scale(1.03) rotate(var(--r))}}
+main{position:relative;z-index:1}
+
+/* texto plateado */
+.foil{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 6s linear infinite;filter:drop-shadow(0 2px 10px rgba(10,20,60,.6))}
+@keyframes brillo{to{background-position:-220% 0}}
+
+/* ============ Entrada ============ */
+#entrada{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1s ease,visibility 0s 1s}
+#entrada.fin{opacity:0;visibility:hidden}
+.e-kick{font-size:.8rem;letter-spacing:.36em;text-transform:uppercase;color:var(--blanco);font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.e-nom{font-family:var(--script);font-size:min(7rem,25vw);line-height:1.05;padding:0 .1em}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--noche);background:linear-gradient(115deg,#FFFFFF,#CBD5E1 45%,#F1F5F9 70%,#B6C0CF);box-shadow:0 0 0 1px rgba(255,255,255,.4),0 10px 28px -8px rgba(0,0,0,.6),0 0 24px rgba(255,255,255,.25);transition:transform .25s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--blanco);box-shadow:inset 0 0 0 1px var(--borde)}
+
+/* ============ Secciones ============ */
+section{min-height:100svh;padding:80px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wrap{width:100%;max-width:430px}
+.kick{font-size:.74rem;letter-spacing:.38em;text-transform:uppercase;color:var(--plata);font-weight:700}
+h2{font-family:var(--serif);font-weight:500;font-size:2.5rem;line-height:1.1;margin:8px 0 14px}
+h2 em{font-family:var(--script);font-style:normal;font-size:1.35em}
+p.txt{color:var(--suave);font-size:1rem}
+.vidrio{background:var(--vidrio);border:1px solid var(--borde);border-radius:26px;padding:30px 22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 60px -30px rgba(0,0,0,.8)}
+.linea{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--plata);margin:16px 0}
+.linea::before,.linea::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--plata))}
+.linea::after{transform:scaleX(-1)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ============ Portada ============ */
+.p-nom{font-family:var(--script);font-weight:400;font-size:min(7.4rem,26vw);line-height:1;padding:0 .2em}
+.p-mis{display:flex;align-items:center;justify-content:center;gap:.08em;margin-top:-.1em}
+.p-mis .s{font-family:var(--script);font-size:min(5.4rem,22vw);line-height:1;padding:0 .1em}
+.p-mis .n{font-family:var(--serif);font-weight:500;font-size:min(9.5rem,38vw);line-height:.9;letter-spacing:-.01em}
+.p-fecha{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;font-size:.82rem;letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:var(--blanco);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.p-fecha::before,.p-fecha::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#fff)}
+.p-fecha::after{transform:scaleX(-1)}
+.bajar{margin-top:46px;font-size:.7rem;letter-spacing:.36em;text-transform:uppercase;color:var(--plata);animation:flota 2.4s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(6px)}}
+
+/* ============ Cinta plateada que recorre los bordes ============ */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.marco{position:relative;isolation:isolate}
+.marco::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;pointer-events:none;
+  background:conic-gradient(from var(--a),rgba(255,255,255,.12) 0 50%,rgba(255,255,255,.35) 60%,#FFFFFF 72%,#DCE3EE 78%,#FFFFFF 84%,rgba(255,255,255,.35) 92%,rgba(255,255,255,.12) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:cinta 5s linear infinite;filter:drop-shadow(0 0 4px rgba(255,255,255,.8))}
+@keyframes cinta{to{--a:360deg}}
+
+/* ============ Cuenta regresiva ============ */
+.cd-t{font-family:var(--script);font-size:2.7rem;white-space:nowrap;line-height:1;margin:4px 0 18px}
+.reloj{display:flex;justify-content:center;align-items:stretch}
+.reloj div{flex:1;padding:4px 2px}
+.reloj div+div{border-left:1px solid rgba(226,232,240,.35)}
+.reloj b{display:block;font-family:var(--serif);font-weight:500;font-size:3.1rem;line-height:1;font-variant-numeric:tabular-nums}
+.reloj small{display:block;margin-top:6px;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--plata);font-weight:700}
+.cd-fecha{font-family:var(--serif);font-style:italic;font-size:1.35rem;margin-top:20px}
+
+
+
+/* ============ Tira de fotos: de bebé a hoy ============ */
+.tira{position:relative;max-width:290px;margin:22px auto 0;background:linear-gradient(180deg,#F4F1EA,#E7E3DA);border-radius:4px;padding:18px 16px 20px;transform:rotate(1.5deg);box-shadow:0 26px 50px -20px rgba(0,0,0,.85)}
+.tira h3{font-family:var(--script);font-weight:400;font-size:2rem;color:var(--noche);line-height:1;margin-bottom:12px}
+.foto{position:relative;display:block;width:100%;margin-bottom:12px;text-align:left}
+.foto .img{width:100%;aspect-ratio:16/10;filter:grayscale(1) contrast(1.12);background-size:cover;background-position:center}
+.foto .ph{background:radial-gradient(circle at 50% 38%,#9a9a9a 0 14%,transparent 14.5%),radial-gradient(ellipse 34% 30% at 50% 92%,#8a8a8a 0 98%,transparent 100%),linear-gradient(160deg,#d9d9d9,#7d7d7d)}
+.foto i{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;font-style:normal;font-family:var(--script);font-size:1.7rem;line-height:1;color:#fff;background:linear-gradient(transparent,rgba(11,22,64,.75))}
+.foto svg{position:absolute;width:44px;height:30px;right:-12px;top:-10px;color:var(--azul);transform:rotate(12deg)}
+.tira p{font-family:var(--script);font-size:1.6rem;line-height:1.2;color:var(--noche)}
+#zoom{position:fixed;inset:0;z-index:60;background:rgba(8,14,40,.94);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:.35s}
+#zoom.on{opacity:1;visibility:visible}
+#zoom .img{width:min(88vw,420px);aspect-ratio:4/3;border:8px solid #F4F1EA;filter:grayscale(1) contrast(1.12);background-size:cover;background-position:center}
+
+/* ============ Frase ============ */
+.frase{font-family:var(--serif);font-style:italic;font-size:1.65rem;line-height:1.35;color:var(--blanco);text-shadow:0 2px 14px rgba(5,10,35,.7)}
+/* ============ Carrusel ============ */
+.c-nom{font-family:var(--script);font-weight:400;font-size:min(5.6rem,21vw);line-height:1.05;padding:0 .2em}
+.c-mis{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;font-weight:600;margin-top:2px}
+.c-mis .foil{font-family:var(--script);font-size:2.2rem;letter-spacing:0;text-transform:none;font-weight:400;vertical-align:middle}
+.car{position:relative;margin-top:22px}
+.car-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car-pista::-webkit-scrollbar{display:none}
+.car-pista figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:4/5;position:relative;overflow:hidden;background:#0A1230}
+.car-pista figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:lento 14s ease-in-out infinite alternate}
+@keyframes lento{from{transform:scale(1)}to{transform:scale(1.1)}}
+.car-pista figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;font-family:var(--script);font-size:2.4rem;line-height:1;color:#fff;background:linear-gradient(transparent,rgba(8,14,40,.85));text-align:center}
+.car-pista figcaption small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--plata);margin-top:8px}
+.car-fl{position:absolute;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;background:rgba(9,18,52,.55);border:1px solid var(--borde);color:#fff;font-size:1.5rem;line-height:1;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.car-fl.izq{left:12px}.car-fl.der{right:12px}
+.puntos{display:flex;justify-content:center;gap:7px;margin-top:16px}
+.puntos button{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.3;transition:.3s;padding:0}
+.puntos button.on{opacity:1;width:22px;border-radius:4px}
+/* ============ Dress code ============ */
+.reserv{margin-top:22px;padding:16px;border-radius:18px;border:1px dashed rgba(226,232,240,.45);background:rgba(255,255,255,.06);display:flex;align-items:center;gap:14px;text-align:left}
+.reserv .tonos{display:flex;flex:none}
+.reserv .tonos i{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.9)}
+.reserv .tonos i+i{margin-left:-12px}
+.reserv p{font-size:.92rem;color:var(--suave);line-height:1.4}
+.reserv b{color:#fff;font-weight:600}
+/* ============ Lugar ============ */
+.dato{font-family:var(--serif);font-size:1.7rem;line-height:1.2}
+.dato small{display:block;font-family:var(--sans);font-size:.9rem;color:var(--suave);margin-top:4px}
+.mapa{margin:20px 0;border-radius:18px;overflow:hidden;border:1px solid var(--borde);height:200px}
+.mapa iframe{width:100%;height:100%;border:0}
+
+/* ============ Formularios ============ */
+.campo{text-align:left;margin-top:16px}
+.campo label{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--plata);margin-bottom:8px;font-weight:700}
+.campo input{width:100%;background:rgba(255,255,255,.08);border:1px solid var(--borde);border-radius:14px;padding:14px 16px;color:var(--blanco);font:inherit;font-size:1rem;outline:none}
+.campo input::placeholder{color:rgba(226,232,240,.55)}
+.campo input:focus{border-color:#fff}
+.chips{display:flex;gap:10px}
+.chips button{flex:1;padding:13px 6px;white-space:nowrap;font-size:.88rem!important;border-radius:14px;border:1px solid var(--borde);background:rgba(255,255,255,.05);font-size:.95rem;transition:.2s}
+.chips button.on{background:rgba(255,255,255,.2);border-color:#fff;font-weight:600}
+
+/* ============ Regalos modal ============ */
+#modal{position:fixed;inset:0;z-index:55;background:rgba(5,10,30,.7);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:.3s}
+#modal.on{opacity:1;visibility:visible}
+#modal .hoja{width:100%;max-width:480px;background:linear-gradient(180deg,#1F3A8A,#0B1640);border:1px solid var(--borde);border-bottom:0;border-radius:28px 28px 0 0;padding:30px 24px calc(30px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .35s;text-align:center}
+#modal.on .hoja{transform:none}
+.alias{font-family:var(--serif);font-size:2rem;margin:8px 0 2px;word-break:break-all}
+.alias-caja{margin:18px 0 6px;padding:16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px dashed rgba(226,232,240,.45)}
+.alias-caja small{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--plata);font-weight:700}
+.toast{position:fixed;left:50%;bottom:30px;z-index:70;transform:translate(-50%,20px);background:#fff;color:var(--noche);padding:12px 20px;border-radius:999px;font-size:.9rem;font-weight:700;opacity:0;transition:.35s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ Música (ícono nota plateada) ============ */
+#musica{position:fixed;right:14px;bottom:14px;z-index:30;width:58px;height:58px;border-radius:50%;background:rgba(9,18,52,.6);border:1px solid var(--borde);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .5s}
+body.abierta #musica{opacity:1}
+body.sin-musica #musica{display:none}
+#musica img{width:30px;animation:late 1.2s ease-in-out infinite alternate}
+#musica.pausa img{animation:none;opacity:.45}
+@keyframes late{to{transform:scale(1.12) rotate(-6deg)}}
+
+footer.cfooter{position:relative;z-index:1;max-width:480px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,rgba(9,18,52,.92),#070E2B);border-top:1px solid rgba(226,232,240,.3);padding:46px 24px 90px;color:var(--blanco)}
+.cfooter .cf-g{font-family:var(--serif);font-style:italic;font-size:1.55rem;line-height:1.2}
+.cfooter .cf-s{margin-top:8px;max-width:290px;font-size:.86rem;line-height:1.55;color:var(--suave)}
+.cfooter .cf-cta{display:inline-block;margin-top:22px;text-decoration:none}
+.cfooter .ver-mas{display:block;margin:14px auto 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;opacity:.8}
+.cfooter .cf-sep{display:block;width:48px;height:1px;background:rgba(226,232,240,.5);margin:28px 0 18px}
+.cfooter .cf-marca{text-decoration:none;font-size:.84rem;font-weight:600}
+.cfooter .cf-der{margin-top:3px;font-size:.7rem;color:var(--suave)}
+.cfooter .cf-mail{margin-top:12px;font-size:.8rem}
+.cfooter .cf-redes{display:flex;gap:16px;margin-top:18px}
+.cfooter .cf-redes a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(226,232,240,.4);display:flex;align-items:center;justify-content:center}
+.cfooter .cf-redes svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.foil,.estrellas img,#musica img,.bajar,.marco::before{animation:none}}
+</style>
+</head>
+<body class="cerrada">
+<div class="fondo" aria-hidden="true"></div>
+<div class="estrellas" id="estrellas" aria-hidden="true"></div>
+
+<!-- Entrada: al tocar arranca la música (los celulares no dejan que suene sola) -->
+<div id="entrada">
+  <p class="e-kick" id="e-kick">Tenés una invitación de</p>
+  <p class="e-nom foil">Krystal</p>
+  <button class="btn" id="abrir" style="margin-top:22px">Abrir invitación ✦</button>
+</div>
+
+<main>
+  <!-- 1. Inicio: nombre + carrusel de bebé a hoy -->
+  <section style="padding:46px 0 60px;justify-content:flex-start">
+    <div class="wrap" style="max-width:480px">
+      <h1 class="c-nom foil rv">Krystal</h1>
+      <p class="c-mis rv"><span class="foil">mis 15</span> · <span id="p-fecha"></span></p>
+      <div class="car rv"><div class="car-pista" id="car"></div>
+        <button class="car-fl izq" id="car-izq" aria-label="Foto anterior">‹</button><button class="car-fl der" id="car-der" aria-label="Foto siguiente">›</button></div>
+      <div class="puntos" id="puntos"></div>
+      <p class="txt rv" id="fraseFotos" style="margin-top:16px;font-family:var(--script);font-size:1.9rem;color:var(--blanco)"></p>
+    </div>
+  </section>
+
+  <!-- 2. Cuenta regresiva -->
+  <section>
+    <div class="wrap vidrio marco rv">
+      <p class="kick">Falta muy poco</p>
+      <p class="cd-t foil">para mi gran noche</p>
+      <div class="reloj" aria-live="polite">
+        <div><b class="foil" id="cd-d">00</b><small>Días</small></div>
+        <div><b class="foil" id="cd-h">00</b><small>Horas</small></div>
+        <div><b class="foil" id="cd-m">00</b><small>Min</small></div>
+        <div><b class="foil" id="cd-s">00</b><small>Seg</small></div>
+      </div>
+      <p class="cd-fecha" id="cd-fecha"></p>
+      <a class="btn ghost" id="agendar" target="_blank" rel="noopener" style="margin-top:18px">Agendar ✦</a>
+    </div>
+  </section>
+
+  
+  <!-- 3. Frase -->
+  <section style="min-height:auto;padding:70px 26px">
+    <div class="wrap rv">
+      <div class="linea">✦</div>
+      <p class="frase" id="frase"></p>
+      <div class="linea">✦</div>
+    </div>
+  </section>
+
+  <!-- 5. Ubicación -->
+  <section>
+    <div class="wrap vidrio marco rv">
+      <p class="kick">Dónde</p>
+      <h2 class="foil">Te espero <em>en</em></h2>
+      <p class="dato" id="l-salon">Salón<small id="l-dir"></small></p>
+      <div class="linea">✦</div>
+      <p class="dato" id="l-hora">21 hs<small id="l-fecha"></small></p>
+      <div class="mapa"><iframe id="l-mapa" loading="lazy" title="Mapa del salón"></iframe></div>
+      <a class="btn" id="l-link" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+  </section>
+
+  <!-- 6. Dress code -->
+  <section>
+    <div class="wrap vidrio marco rv">
+      <p class="kick">Dress code</p>
+      <h2 class="foil" id="dress">Formal</h2>
+      <p class="txt">Vení con tu mejor look para brillar conmigo toda la noche ✦</p>
+      <div class="reserv">
+        <div class="tonos"><i style="background:linear-gradient(135deg,#2B4FB8,#13286B)"></i><i style="background:linear-gradient(135deg,#F6E3A6,#C9A24B 45%,#F3DB94 60%,#A87F2E)"></i></div>
+        <p>El <b>azul</b> y el <b>dorado</b> están reservados para la quinceañera</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Regalos -->
+  <section>
+    <div class="wrap vidrio marco rv">
+      <p class="kick">Regalos</p>
+      <h2 class="foil">Tu presencia es <em>mi regalo</em></h2>
+      <p class="txt">Si además querés hacerme un obsequio, te dejo mis datos.</p>
+      <div class="alias-caja"><small>Alias</small><p class="alias foil" id="g-alias2"></p><p class="txt" id="g-tit2" style="font-size:.9rem"></p></div>
+      <button class="btn" style="margin-top:14px" id="copiar2">Copiar alias</button>
+    </div>
+  </section>
+
+  <!-- 6. Confirmación -->
+  <section>
+    <div class="wrap vidrio marco rv">
+      <p class="kick">Confirmá tu asistencia</p>
+      <h2 class="foil">¿Me <em>acompañás?</em></h2>
+      <p class="txt" id="rsvp-lim"></p>
+      <form id="f-rsvp">
+        <div class="campo"><label for="r-nom">Nombre y apellido</label><input id="r-nom" required autocomplete="name"></div>
+        <div class="campo"><label>¿Venís?</label><div class="chips" id="r-asis"><button type="button" class="on" data-v="si">¡Sí, voy!</button><button type="button" data-v="no">No puedo</button></div></div>
+        <div class="campo" id="r-si"><label>Menú</label><div class="chips" id="r-menu"><button type="button" class="on">Clásico</button><button type="button">Vegetariano</button><button type="button">Sin TACC</button></div></div>
+        <div class="campo"><label for="r-msg">Un mensajito para mí</label><input id="r-msg" placeholder="Opcional"></div>
+        <button class="btn" style="margin-top:22px;width:100%" type="submit">Confirmar por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section>
+    <div class="wrap rv">
+      <p class="kick">Gracias por ser parte</p>
+      <p class="p-nom foil" style="font-size:min(6rem,23vw);white-space:nowrap">¡Te espero!</p>
+    </div>
+  </section>
+</main>
+
+<footer class="cfooter">
+  <p class="cf-g">¿Te gustó esta invitación?</p>
+  <p class="cf-s">Diseñá la tuya con nosotros y compartila con todos tus invitados.</p>
+  <a class="cf-cta btn" id="quiero" target="_blank" rel="noopener">Quiero una así ✦</a>
+  <a class="ver-mas" href="https://celebrainvitaciones.com/catalogo" target="_blank" rel="noopener">Ver más diseños</a>
+  <span class="cf-sep"></span>
+  <a class="cf-marca" href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Celebra Invitaciones Web</a>
+  <p class="cf-der">Todos los derechos reservados.</p>
+  <a class="cf-mail" href="mailto:celebrainvitaciones@gmail.com">celebrainvitaciones@gmail.com</a>
+  <div class="cf-redes">
+    <a href="https://wa.me/5491136218114" target="_blank" rel="noopener" aria-label="WhatsApp Celebra Invitaciones"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.11-1.34A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z"/></svg></a>
+    <a href="https://www.instagram.com/celebrainvitacioness/" target="_blank" rel="noopener" aria-label="Instagram Celebra Invitaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+    <a href="https://www.facebook.com/celebrainvitacioness/" target="_blank" rel="noopener" aria-label="Facebook Celebra Invitaciones"><svg viewBox="0 0 24 24" fill="none"><path d="M14 8H16V5H14C12 5 10.5 6.5 10.5 8.5V11H8.5V14H10.5V20H13.5V14H15.5L16 11H13.5V9C13.5 8.4 13.9 8 14 8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a>
+    <a href="https://celebrainvitaciones.com/" target="_blank" rel="noopener" aria-label="Sitio de Celebra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z"/></svg></a>
+  </div>
+</footer>
+
+<div id="zoom" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
+<button id="musica" aria-label="Pausar o reanudar la música"><img src="../images/luna/nota.webp" alt=""></button>
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+/* ============ Datos editables ============ */
+const C = {
+  nombre: "Krystal",
+  fechaISO: "2027-02-07T21:30:00-03:00", duracionHoras: 7.5,
+  dia: "Domingo", num: "07", mesCorto: "Febrero", anio: "2027", fechaLarga: "Domingo 7 de febrero de 2027", hora: "21:30 a 05:00 hs",
+  salon: "Salón La Cayetana", direccion: "Río Negro 4000, Córdoba",
+  mapaBusqueda: "Río Negro 4000, Córdoba, Argentina",
+  mapaLink: "https://maps.app.goo.gl/1P2cWEUv5HNr4L7WA",
+  frase: "Hay noches que brillan más que todas las estrellas, y la de mis 15 va a ser una de ellas. Me encantaría que estés ahí para vivirla conmigo.",
+  dress: "Formal",
+  confirmarAntes: "Confirmá antes del 1 de febrero ✦",
+  alias: "krys876", titular: "Krystal Priscila Gruppi",
+  whatsappNumero: "5492612502949",
+  cancion: "../images/krystal15/cancion.mp3",
+  fotos: [
+    { src: "../images/krystal15/foto1.webp", texto: "Mi llegada", etapa: "El comienzo de todo", pos: "40% 40%" },
+    { src: "../images/krystal15/foto2.webp", texto: "Mis primeros meses", etapa: "Pura ternura", pos: "50% 45%" },
+    { src: "../images/krystal15/foto3.webp", texto: "Creciendo", etapa: "Mis primeros pasos", pos: "50% 35%" },
+    { src: "../images/krystal15/foto4.webp", texto: "Mi infancia", etapa: "Siempre con imaginación", pos: "50% 30%" },
+    { src: "../images/krystal15/foto5.webp", texto: "Hoy", etapa: "Lista para mis 15", pos: "50% 30%" }
+  ],
+  fraseFotos: "De mis primeros días a mis 15 ✦"
+};
+const $ = id => document.getElementById(id);
+const wa = t => 'https://wa.me/' + C.whatsappNumero + '?text=' + encodeURIComponent(t);
+
+/* ============ Cargar datos ============ */
+$('p-fecha').textContent = C.num + ' · ' + C.mesCorto + ' · ' + C.anio; $('cd-fecha').textContent = C.fechaLarga + ' · ' + C.hora;
+$('l-salon').firstChild.textContent = C.salon; $('l-dir').textContent = C.direccion;
+$('l-hora').firstChild.textContent = C.hora; $('l-fecha').textContent = C.fechaLarga;
+$('l-mapa').src = 'https://www.google.com/maps?q=' + encodeURIComponent(C.mapaBusqueda) + '&output=embed';
+$('l-link').href = C.mapaLink;
+$('rsvp-lim').textContent = C.confirmarAntes;
+$('g-alias2').textContent = C.alias; $('g-tit2').textContent = 'Titular: ' + C.titular;
+if (C.cancion) $('audio').src = C.cancion; else document.body.classList.add('sin-musica');
+const para = new URLSearchParams(location.search).get('para');
+if (para) $('e-kick').textContent = para + ', tenés una invitación de';
+
+/* ============ Estrellas plateadas que titilan ============ */
+[[-6,4,150,-8],[62,-2,170,14],[70,30,120,-20],[-8,46,130,30],[66,64,150,8],[-4,80,120,-14],[40,90,110,22]].forEach(([x,y,w,r],i) => {
+  const im = new Image(); im.src = '../images/luna/estrellas.webp'; im.alt = '';
+  im.style.cssText = `left:${x}%;top:${y}%;--w:${w}px;--r:${r}deg;--d:${2.4 + (i % 3) * .9}s;animation-delay:${i * .4}s`;
+  $('estrellas').appendChild(im);
+});
+
+
+/* ============ Cuenta regresiva ============ */
+(() => {
+  const meta = new Date(C.fechaISO).getTime(), p = n => String(n).padStart(2, '0');
+  function tic() {
+    let d = Math.max(0, meta - Date.now()) / 1000;
+    $('cd-d').textContent = p(Math.floor(d / 86400)); d %= 86400;
+    $('cd-h').textContent = p(Math.floor(d / 3600)); d %= 3600;
+    $('cd-m').textContent = p(Math.floor(d / 60)); $('cd-s').textContent = p(Math.floor(d % 60));
+  }
+  tic(); setInterval(tic, 1000);
+})();
+
+/* ============ Carrusel: de bebé a hoy ============ */
+(() => {
+  const car = $('car'), pts = $('puntos');
+  C.fotos.forEach((f, i) => {
+    const fg = document.createElement('figure'), im = document.createElement('img'), cap = document.createElement('figcaption');
+    im.src = f.src; im.alt = f.texto; im.loading = 'lazy'; if (f.pos) { im.style.objectPosition = f.pos; im.style.transformOrigin = f.pos; }
+    cap.textContent = f.texto; const sm = document.createElement('small'); sm.textContent = f.etapa || ''; cap.appendChild(sm);
+    fg.append(im, cap); car.appendChild(fg);
+    const b = document.createElement('button'); b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.onclick = () => ir(i); pts.appendChild(b);
+  });
+  let act = 0; const ir = i => { act = (i + C.fotos.length) % C.fotos.length; car.scrollTo({ left: act * car.clientWidth, behavior: 'smooth' }); };
+  $('car-izq').onclick = () => ir(act - 1); $('car-der').onclick = () => ir(act + 1);
+  const marcar = () => { act = Math.round(car.scrollLeft / car.clientWidth); [...pts.children].forEach((b, i) => b.classList.toggle('on', i === act)); };
+  car.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true }); marcar();
+  $('fraseFotos').textContent = C.fraseFotos; $('frase').textContent = C.frase; $('dress').textContent = C.dress;
+})();
+
+/* ============ Regalos ============ */
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+$('copiar2').onclick = async () => {
+  try { await navigator.clipboard.writeText(C.alias); }
+  catch { const i = document.createElement('textarea'); i.value = C.alias; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); }
+  toast('¡Alias copiado! ✦');
+};
+
+/* ============ Agendar + footer ============ */
+(() => {
+  const d = new Date(C.fechaISO), f = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const fin = new Date(d.getTime() + C.duracionHoras * 3600e3);
+  $('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Mis 15 · ' + C.nombre) + '&dates=' + f(d) + '/' + f(fin) + '&location=' + encodeURIComponent(C.salon + ', ' + C.direccion);
+  $('quiero').href = 'https://wa.me/5491136218114?text=' + encodeURIComponent('¡Hola Celebra! Vi la invitación de 15 de ' + C.nombre + ' (Luna) y quiero una así ✨');
+})();
+
+/* ============ Confirmación ============ */
+let asiste = 'si';
+$('r-asis').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; asiste = b.dataset.v;
+  [...$('r-asis').children].forEach(x => x.classList.toggle('on', x === b)); $('r-si').hidden = asiste !== 'si';
+});
+let menu = 'Clásico';
+$('r-menu').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; menu = b.textContent; [...$('r-menu').children].forEach(x => x.classList.toggle('on', x === b)); });
+$('f-rsvp').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('r-nom').value.trim(), m = $('r-msg').value.trim(); if (!n) return;
+  const t = asiste === 'si'
+    ? `✨ ¡Confirmo mi asistencia a los 15 de ${C.nombre}!\n👤 ${n}\n🍽️ Menú: ${menu}${m ? '\n💬 ' + m : ''}`
+    : `💫 No voy a poder ir a los 15 de ${C.nombre}.\n👤 ${n}${m ? '\n💬 ' + m : ''}`;
+  window.open(wa(t), '_blank');
+});
+
+/* ============ Abrir + música + aparición ============ */
+$('abrir').onclick = () => {
+  $('entrada').classList.add('fin'); document.body.classList.remove('cerrada'); document.body.classList.add('abierta');
+  if (C.cancion) $('audio').play().catch(() => {});
+};
+$('musica').onclick = () => { const a = $('audio'); a.paused ? a.play() : a.pause(); $('musica').classList.toggle('pausa', a.paused); };
+let sonaba = false;
+document.addEventListener('visibilitychange', () => { const a = $('audio'); if (document.hidden) { sonaba = !a.paused; a.pause(); } else if (sonaba) { a.play().catch(() => {}); sonaba = false; } });
+addEventListener('pagehide', () => $('audio').pause());
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
