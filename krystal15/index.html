@@ -138,6 +138,13 @@ p.txt{color:var(--suave);font-size:1rem}
 .reserv .tonos i+i{margin-left:-12px}
 .reserv p{font-size:.92rem;color:var(--suave);line-height:1.4}
 .reserv b{color:#fff;font-weight:600}
+/* ============ Playlist llamativa ============ */
+.pl-card{background:linear-gradient(160deg,rgba(31,58,138,.55),rgba(9,18,52,.85))!important}
+.pl-disco{width:110px;height:110px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.45);color:#fff;animation:latido 2.4s ease-in-out infinite}
+.pl-disco svg{width:58px;height:58px;animation:baila 2.4s ease-in-out infinite}
+@keyframes latido{50%{box-shadow:0 0 0 14px rgba(255,255,255,.06),0 0 40px rgba(150,180,255,.45)}}
+@keyframes baila{50%{transform:rotate(-8deg) scale(1.06)}}
+.pl-btn{margin-top:24px;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FFFFFF 0%,#D9DEE6 35%,#F4F6F9 55%,#AEB5C1 100%);color:#0B1640;text-decoration:none;font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.04em;padding:15px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 24px -10px rgba(0,0,0,.6),inset 0 1px 0 #fff}
 /* ============ Lugar ============ */
 .dato{font-family:var(--serif);font-size:1.7rem;line-height:1.2}
 .dato small{display:block;font-family:var(--sans);font-size:.9rem;color:var(--suave);margin-top:4px}
@@ -268,9 +275,20 @@ footer.cfooter{position:relative;z-index:1;max-width:480px;margin:0 auto;display
       <h2 class="foil" id="dress">Formal</h2>
       <p class="txt">Vení con tu mejor look para brillar conmigo toda la noche ✦</p>
       <div class="reserv">
-        <div class="tonos"><i style="background:linear-gradient(135deg,#2B4FB8,#13286B)"></i><i style="background:linear-gradient(135deg,#F6E3A6,#C9A24B 45%,#F3DB94 60%,#A87F2E)"></i></div>
-        <p>El <b>azul</b> y el <b>dorado</b> están reservados para la quinceañera</p>
+        <div class="tonos"><i style="background:linear-gradient(135deg,#2B4FB8,#13286B)"></i></div>
+        <p>El <b>azul</b> está reservado para la quinceañera</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Playlist -->
+  <section>
+    <div class="wrap vidrio marco rv pl-card">
+      <div class="pl-disco"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 46V14l28-6v31" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 22l28-6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="17.5" cy="46.5" rx="7.5" ry="6" transform="rotate(-18 17.5 46.5)" fill="currentColor"/><ellipse cx="45.5" cy="40" rx="7.5" ry="6" transform="rotate(-18 45.5 40)" fill="currentColor"/></svg></div>
+      <p class="kick" style="margin-top:22px">Playlist colaborativa</p>
+      <h2 class="foil">¿Qué canción <em>no puede faltar?</em></h2>
+      <p class="txt">Armemos juntos la música de la fiesta: entrá a mi playlist en Spotify y sumá tus temas favoritos.</p>
+      <a class="pl-btn" id="playlist-btn" href="https://open.spotify.com/playlist/65iShsjFkHBfHo47nnZZxi" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.6 14.4a.6.6 0 01-.86.2c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 01-.28-1.21c3.81-.87 7.08-.5 9.72 1.11.3.18.39.56.21.86zm1.22-2.72a.78.78 0 01-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 11-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.37.22.48.7.25 1.07zm.1-2.84C14.7 8.93 9.38 8.75 6.3 9.69a.94.94 0 11-.54-1.8c3.53-1.07 9.41-.86 13.12 1.34a.94.94 0 01-.96 1.61z"/></svg>Sumar canciones en Spotify</a>
     </div>
   </section>
 
