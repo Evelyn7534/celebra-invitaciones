@@ -200,11 +200,30 @@ footer.cfooter{position:relative;z-index:1;max-width:480px;margin:0 auto;display
 </div>
 
 <main>
-  <!-- 1. Inicio: nombre + carrusel de bebé a hoy -->
-  <section style="padding:46px 0 60px;justify-content:flex-start">
+  <!-- 1. Portada -->
+  <section>
+    <div class="wrap">
+      <h1 class="p-nom foil rv">Krystal</h1>
+      <p class="p-mis rv"><span class="s foil">mis</span><span class="n foil">15</span></p>
+      <p class="p-fecha rv" id="p-fecha"></p>
+      <p class="bajar">Deslizá ✦</p>
+    </div>
+  </section>
+
+  <!-- 3. Frase -->
+  <section style="min-height:auto;padding:70px 26px 20px">
+    <div class="wrap rv">
+      <div class="linea">✦</div>
+      <p class="frase" id="frase"></p>
+      <div class="linea">✦</div>
+    </div>
+  </section>
+
+  <!-- 4. Mi historia: carrusel de bebé a hoy -->
+  <section style="min-height:auto;padding:40px 0 70px">
     <div class="wrap" style="max-width:480px">
-      <h1 class="c-nom foil rv">Krystal</h1>
-      <p class="c-mis rv"><span class="foil">mis 15</span> · <span id="p-fecha"></span></p>
+      <p class="kick rv">Mi historia</p>
+      <h2 class="rv foil">Crecí <em>con ustedes</em></h2>
       <div class="car rv"><div class="car-pista" id="car"></div>
         <button class="car-fl izq" id="car-izq" aria-label="Foto anterior">‹</button><button class="car-fl der" id="car-der" aria-label="Foto siguiente">›</button></div>
       <div class="puntos" id="puntos"></div>
@@ -229,15 +248,6 @@ footer.cfooter{position:relative;z-index:1;max-width:480px;margin:0 auto;display
   </section>
 
   
-  <!-- 3. Frase -->
-  <section style="min-height:auto;padding:70px 26px">
-    <div class="wrap rv">
-      <div class="linea">✦</div>
-      <p class="frase" id="frase"></p>
-      <div class="linea">✦</div>
-    </div>
-  </section>
-
   <!-- 5. Ubicación -->
   <section>
     <div class="wrap vidrio marco rv">
