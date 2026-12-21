@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis XV · Abril</title>
+<meta name="description" content="Invitación digital de 15 años con bolas de boliche rosas · Plan Clásica.">
+<meta property="og:title" content="Mis XV · Abril">
+<meta property="og:description" content="Tocá para abrir la invitación">
+<meta property="og:image" content="https://celebrainvitaciones.com/images/mockup-disco.webp">
+<meta name="theme-color" content="#3B0A2C">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+/* Plantilla "Disco" · Mis XV · Plan Clásica
+   Foto de bolas de boliche a sangre, tipografía sobre la imagen y bloques de color plano.
+   La entrada se parte en dos al tocarla. */
+:root{
+  --vino:#3B0A2C; --vino2:#2A0620; --rubor:#F3D5E3; --rosa:#E07BB0; --blanco:#FFF8FB;
+  --script:"Great Vibes",cursive; --caps:"Cinzel",serif; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Tenor Sans",system-ui,sans-serif;
+  --foto:url(images/disco/fondo.webp);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--vino2);color:var(--blanco);font-family:var(--serif);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.cerrada{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.app{max-width:480px;margin:0 auto;background:var(--vino);overflow:hidden;position:relative}
+
+.k{font-family:var(--sans);font-size:.68rem;letter-spacing:.4em;text-transform:uppercase}
+.tit{font-family:var(--script);font-weight:400;font-size:3.6rem;line-height:1.05}
+.txt{max-width:320px;margin:14px auto 0;font-size:1.12rem}
+.btn{display:inline-block;padding:14px 28px;border:1px solid currentColor;color:inherit;font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;transition:.3s}
+.btn:hover,.btn:active{background:var(--blanco);color:var(--vino)}
+.rubor .btn:hover,.rubor .btn:active{background:var(--vino);color:var(--rubor)}
+.btn.lleno{background:var(--blanco);color:var(--vino);border-color:var(--blanco)}
+.linea{width:1px;height:46px;background:currentColor;opacity:.5;margin:0 auto 26px}
+
+/* entrada: la foto y el nombre se parten en dos */
+#entrada{position:fixed;inset:0;z-index:50;cursor:pointer}
+#entrada.fin{visibility:hidden}
+.mitad{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 1.5s cubic-bezier(.75,0,.2,1)}
+.mitad.izq{left:0}.mitad.der{right:0}
+.compo{position:absolute;top:0;bottom:0;width:200%;background:linear-gradient(rgba(42,6,32,.15),rgba(42,6,32,.15) 45%,rgba(42,6,32,.7)),var(--foto) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:8vh}
+.mitad.der .compo{right:0}
+#entrada.abre .izq{transform:translateX(-100%)}
+#entrada.abre .der{transform:translateX(100%)}
+.e-nom{font-family:var(--script);font-weight:400;font-size:min(8.4rem,33vw);line-height:1;color:var(--blanco);text-shadow:0 2px 24px rgba(42,6,32,.55)}
+.e-mis{font-family:var(--caps);font-size:1.25rem;letter-spacing:.6em;padding-left:.6em;margin-top:6px;color:var(--blanco);text-shadow:0 1px 12px rgba(42,6,32,.6)}
+.e-toca{position:absolute;left:0;right:0;text-align:center;padding-left:.45em;bottom:calc(34px + env(safe-area-inset-bottom,0px));font-family:var(--sans);font-size:.7rem;letter-spacing:.45em;color:var(--blanco);text-shadow:0 1px 10px rgba(42,6,32,.9);animation:late 2.4s ease-in-out infinite}
+@keyframes late{50%{opacity:.5}}
+
+/* portada: tapa de revista */
+.portada{position:relative;height:100svh;min-height:600px;background:linear-gradient(rgba(42,6,32,0) 35%,rgba(42,6,32,.85) 100%),var(--foto) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:0 26px 48px}
+.p-mis{font-family:var(--caps);font-size:1.05rem;letter-spacing:.55em}
+.p-nom{font-family:var(--script);font-weight:400;font-size:min(8.6rem,34vw);line-height:1;margin:18px 0 0 -6px}
+.p-pie{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,248,251,.45);font-family:var(--sans);font-size:.72rem;letter-spacing:.32em}
+
+/* secciones */
+.sec{padding:84px 28px;text-align:center}
+.rubor{background:var(--rubor);color:var(--vino)}
+.vino{background:var(--vino)}
+.vino .k{color:var(--rosa)}
+.rubor .k{color:#A23A76}
+.banda{height:42svh;background:var(--foto) center/cover;background-attachment:scroll}
+.frase{font-style:italic;font-size:1.75rem;line-height:1.35;max-width:340px;margin:0 auto}
+
+.reloj{display:flex;justify-content:center;margin-top:28px;border-top:1px solid rgba(255,248,251,.25);border-bottom:1px solid rgba(255,248,251,.25)}
+.reloj div{flex:1;max-width:84px;padding:16px 0}
+.reloj div+div{border-left:1px solid rgba(255,248,251,.25)}
+.reloj b{display:block;font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1}
+.reloj small{font-family:var(--sans);font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+.dato{font-family:var(--caps);font-size:1.25rem;letter-spacing:.1em;margin-top:10px}
+
+.car{position:relative;margin:30px -28px 0}
+.car-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car-pista::-webkit-scrollbar{display:none}
+.car-pista figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:4/5;position:relative;overflow:hidden}
+.car-pista figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:lento 14s ease-in-out infinite alternate}
+@keyframes lento{to{transform:scale(1.1)}}
+.car-fl{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;background:rgba(42,6,32,.6);color:#fff;font-size:1.4rem;display:flex;align-items:center;justify-content:center}
+.car-fl.izq{left:12px}.car-fl.der{right:12px}
+.puntos{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.puntos button{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3;padding:0;transition:.3s}
+.puntos button.on{opacity:1;width:20px;border-radius:4px}
+
+.caja{display:none;margin:20px auto 0;max-width:300px;padding:18px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+.caja.on{display:block}
+.alias{font-family:var(--caps);font-size:1.3rem;letter-spacing:.06em;margin:4px 0 12px;word-break:break-all}
+
+.form{max-width:330px;margin:24px auto 0;text-align:left}
+.form label{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;margin:18px 0 8px;color:var(--rosa)}
+.form input{width:100%;padding:12px 2px;border:0;border-bottom:1px solid rgba(255,248,251,.5);background:transparent;font:inherit;color:#fff;outline:none;border-radius:0}
+.form input::placeholder{color:rgba(255,248,251,.45)}
+.chips{display:flex;gap:8px}
+.chips button{flex:1;padding:11px 4px;border:1px solid rgba(255,248,251,.5);font-family:var(--sans);font-size:.76rem;white-space:nowrap}
+.chips button.on{background:var(--blanco);color:var(--vino);border-color:var(--blanco)}
+.form .btn{width:100%;margin-top:28px;text-align:center}
+
+.cierre{position:relative;height:88svh;min-height:540px;background:linear-gradient(rgba(42,6,32,.25),rgba(42,6,32,.7)),var(--foto) center 70%/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.c-tit{font-family:var(--script);font-weight:400;font-size:min(6rem,24vw);line-height:1;text-shadow:0 2px 24px rgba(42,6,32,.55)}
+footer{padding:18px 20px 90px;text-align:center;font-family:var(--sans);font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;background:var(--vino2)}
+footer a{text-decoration:none;opacity:.7}
+
+#glitter{position:fixed;inset:0;z-index:25;pointer-events:none;width:100%;height:100%}
+#musica{position:fixed;right:14px;bottom:14px;z-index:30;width:48px;height:48px;border-radius:50%;background:var(--blanco);color:var(--vino);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+#musica svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#musica.pausa{opacity:.6}
+body.cerrada #musica{display:none}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,16px);padding:10px 18px;background:var(--blanco);color:var(--vino);font-family:var(--sans);font-size:.78rem;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="cerrada">
+
+<!-- Entrada: se parte en dos al tocarla -->
+<div id="entrada" role="button" aria-label="Abrir invitación">
+  <div class="mitad izq"><div class="compo"><h1 class="e-nom">Abril</h1><p class="e-mis">MIS 15</p></div></div>
+  <div class="mitad der"><div class="compo"><p class="e-nom" aria-hidden="true">Abril</p><p class="e-mis" aria-hidden="true">MIS 15</p></div></div>
+  <p class="e-toca">TOCÁ PARA ABRIR</p>
+</div>
+
+<div class="app">
+  <header class="portada">
+    <p class="p-mis rv">MIS XV</p>
+    <h1 class="p-nom rv" id="nombre">Abril</h1>
+    <div class="p-pie rv"><span id="p-fecha">14 · 08 · 2027</span><span>DESLIZÁ ↓</span></div>
+  </header>
+
+  <section class="sec rubor rv">
+    <p class="k" style="margin-bottom:22px">Esta noche</p>
+    <p class="frase" id="frase"></p>
+  </section>
+
+  <section class="sec vino rv">
+    <p class="k">Falta poco</p>
+    <h2 class="tit">para mi noche</h2>
+    <div class="reloj" aria-live="polite">
+      <div><b id="cd-d">00</b><small>Días</small></div>
+      <div><b id="cd-h">00</b><small>Horas</small></div>
+      <div><b id="cd-m">00</b><small>Min</small></div>
+      <div><b id="cd-s">00</b><small>Seg</small></div>
+    </div>
+    <a class="btn" id="agendar" target="_blank" rel="noopener" style="margin-top:30px">Agendar fecha</a>
+  </section>
+
+  <section class="sec vino rv" id="s-fotos" style="padding-top:0">
+    <p class="k">Mis momentos</p>
+    <h2 class="tit">Mi historia</h2>
+    <div class="car"><div class="car-pista" id="car"></div>
+      <button class="car-fl izq" id="car-izq" aria-label="Foto anterior">‹</button><button class="car-fl der" id="car-der" aria-label="Foto siguiente">›</button></div>
+    <div class="puntos" id="puntos"></div>
+  </section>
+
+  <div class="banda"></div>
+
+  <section class="sec rubor rv">
+    <p class="k">La fiesta</p>
+    <h2 class="tit">Te espero en</h2>
+    <p class="dato" id="d-lugar"></p>
+    <p class="txt" id="d-dir" style="margin-top:6px"></p>
+    <p class="txt" id="d-hora" style="font-style:italic;margin-top:4px"></p>
+    <a class="btn" id="d-mapa" target="_blank" rel="noopener" style="margin-top:26px">Cómo llegar</a>
+  </section>
+
+  <section class="sec vino rv">
+    <p class="k">Dress code</p>
+    <h2 class="tit" id="dress"></h2>
+    <p class="txt" id="dress-txt"></p>
+  </section>
+
+  <section class="sec rubor rv" id="s-regalo">
+    <p class="k">Regalos</p>
+    <p class="txt">Tu presencia es mi mejor regalo. Si querés hacerme un obsequio, te dejo mi alias.</p>
+    <button class="btn" id="ver-alias" style="margin-top:24px">Ver alias</button>
+    <div class="caja" id="caja"><p class="k" style="font-size:.6rem">Alias</p><p class="alias" id="alias"></p><button class="btn" id="copiar" style="padding:10px 22px">Copiar</button></div>
+  </section>
+
+  <section class="sec vino rv">
+    <p class="k">Confirmá tu asistencia</p>
+    <h2 class="tit" style="font-size:min(3.4rem,13.5vw);white-space:nowrap">¿Me acompañás?</h2>
+    <p class="txt" id="limite"></p>
+    <form class="form" id="f-rsvp">
+      <label for="r-nom">Nombre y apellido</label>
+      <input id="r-nom" required autocomplete="name">
+      <label>¿Venís?</label>
+      <div class="chips" id="r-asis"><button type="button" class="on" data-v="si">¡Sí, voy!</button><button type="button" data-v="no">No puedo</button></div>
+      <div id="r-si">
+        <label>Menú</label>
+        <div class="chips" id="r-menu"><button type="button" class="on">Clásico</button><button type="button">Vegetariano</button><button type="button">Sin TACC</button></div>
+      </div>
+      <label for="r-msg">Un mensajito para mí</label>
+      <input id="r-msg" placeholder="Opcional">
+      <button class="btn lleno" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <section class="cierre">
+    <h2 class="c-tit rv">Te espero</h2>
+    <p class="k rv" style="margin-top:14px" id="c-firma"></p>
+  </section>
+
+  <footer><a href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Invitación creada por Celebra Invitaciones</a></footer>
+</div>
+
+<canvas id="glitter"></canvas>
+<div class="toast" id="toast"></div>
+<button id="musica" aria-label="Pausar o reanudar la música"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+/* ============ Datos de la invitación ============ */
+const C = {
+  nombre: "Abril",
+  fechaISO: "2027-08-14T21:30:00-03:00", duracionHoras: 7,
+  fechaCorta: "14 · 08 · 2027",
+  fechaHora: "Sábado 14 de agosto · 21:30 hs",
+  lugar: "Salón de eventos", direccion: "Dirección del salón, Ciudad",
+  mapaLink: "https://maps.google.com",
+  frase: "Prendé las luces, subí la música y vení a brillar conmigo. Cumplo 15 y la pista es nuestra.",
+  fotos: [],                // hasta 5: { src, pos }
+  dress: "Elegante", dressTexto: "Vení con tu mejor look, la pista te espera.",
+  confirmarAntes: "Antes del 1 de agosto",
+  alias: "alias.de.ejemplo",
+  whatsappNumero: "5491136218114",
+  cancion: "images/los30/cancion.mp3"
+};
+{
+const $ = id => document.getElementById(id);
+document.title = 'Mis XV · ' + C.nombre;
+document.querySelectorAll('.e-nom').forEach(e => e.textContent = C.nombre); $('nombre').textContent = C.nombre;
+$('c-firma').textContent = C.nombre + ' · Mis XV';
+$('p-fecha').textContent = C.fechaCorta; $('frase').textContent = C.frase;
+$('d-lugar').textContent = C.lugar; $('d-dir').textContent = C.direccion; $('d-hora').textContent = C.fechaHora; $('d-mapa').href = C.mapaLink;
+$('dress').textContent = C.dress; $('dress-txt').textContent = C.dressTexto; $('limite').textContent = C.confirmarAntes;
+if (C.alias) $('alias').textContent = C.alias; else $('s-regalo').hidden = true;
+if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
+
+// textura de glitter (se genera una vez y se usa en los textos brillantes)
+{ const t = document.createElement('canvas'); t.width = t.height = 110; const x = t.getContext('2d');
+  for (let i = 0; i < 900; i++) { const v = Math.random(); x.fillStyle = v > .7 ? '#fff' : v > .4 ? '#ffd6ec' : v > .15 ? '#f08cc4' : '#b9a7b4'; x.globalAlpha = .5 + Math.random() * .5; const s = 1 + Math.random() * 2.2; x.fillRect(Math.random() * 110, Math.random() * 110, s, s); }
+  document.documentElement.style.setProperty('--g', 'url(' + t.toDataURL() + ')'); }
+
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// glitter que cae
+{ const cv = $('glitter'), x = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1); let W, Hh, P = [];
+  const tam = () => { W = innerWidth; Hh = innerHeight; cv.width = W * dpr; cv.height = Hh * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  tam(); addEventListener('resize', tam);
+  const cols = ['#FFD3EA', '#F7A6D2', '#ffffff', '#EDE6EC', '#ffffff', '#ff9fd0'];
+  const nuevo = (y) => ({ x: Math.random() * W, y: y ?? -10, s: 1.5 + Math.random() * 3, v: .25 + Math.random() * .6, w: Math.random() * 6.28, f: .02 + Math.random() * .04, c: cols[Math.random() * cols.length | 0], g: Math.random() * 6.28 });
+  for (let i = 0; i < 26; i++) P.push(nuevo(Math.random() * Hh));
+  let extra = 0; addEventListener('scroll', () => { extra = Math.min(1, extra + .08); }, { passive: true });
+  function paso() { x.clearRect(0, 0, W, Hh);
+    P.forEach(p => { p.y += p.v * (1 + extra * 3); p.w += p.f; p.g += .12; p.x += Math.sin(p.w) * .4;
+      if (p.y > Hh + 10) Object.assign(p, nuevo());
+      const brillo = .35 + .65 * Math.abs(Math.sin(p.g)); x.globalAlpha = brillo; x.fillStyle = p.c;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.w); x.fillRect(-p.s / 2, -p.s / 2 * Math.abs(Math.cos(p.g)), p.s, p.s * Math.abs(Math.cos(p.g)) + .4); x.restore(); });
+    extra *= .96; x.globalAlpha = 1; if (!quieto) requestAnimationFrame(paso); }
+  paso(); }
+
+// fotos
+const car = $('car'), pts = $('puntos');
+if (!C.fotos.length) $('s-fotos').hidden = true;
+C.fotos.forEach((f, i) => { const fg = document.createElement('figure'), im = document.createElement('img'); im.src = f.src; im.alt = ''; im.loading = 'lazy'; if (f.pos) { im.style.objectPosition = f.pos; im.style.transformOrigin = f.pos; } fg.appendChild(im); car.appendChild(fg);
+  const b = document.createElement('button'); b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.onclick = () => ir(i); pts.appendChild(b); });
+let act = 0; const ir = i => { act = (i + C.fotos.length) % C.fotos.length; car.scrollTo({ left: act * car.clientWidth, behavior: 'smooth' }); };
+$('car-izq').onclick = () => ir(act - 1); $('car-der').onclick = () => ir(act + 1);
+const marcar = () => { act = Math.round(car.scrollLeft / car.clientWidth); [...pts.children].forEach((b, i) => b.classList.toggle('on', i === act)); };
+car.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true }); marcar();
+if (C.fotos.length < 2) { $('car-izq').hidden = $('car-der').hidden = true; }
+
+// entrada y música
+const mus = $('musica'), au = $('audio');
+$('entrada').onclick = () => { $('entrada').classList.add('abre'); setTimeout(() => $('entrada').classList.add('fin'), 1500); document.body.classList.remove('cerrada'); if (C.cancion) au.play().then(() => mus.classList.add('sonando')).catch(() => mus.classList.add('pausa')); };
+mus.onclick = () => { if (au.paused) { au.play(); mus.classList.add('sonando'); mus.classList.remove('pausa'); } else { au.pause(); mus.classList.remove('sonando'); mus.classList.add('pausa'); } };
+let sonaba = false;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { sonaba = !au.paused; au.pause(); } else if (sonaba) { au.play().catch(() => {}); sonaba = false; } });
+addEventListener('pagehide', () => au.pause());
+
+// cuenta regresiva y agenda
+const meta = new Date(C.fechaISO).getTime(), p2 = n => String(n).padStart(2, '0');
+function tic() { const d = Math.max(0, meta - Date.now()) / 1000;
+  [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), Math.floor(d % 60)].forEach((v, i) => $(['cd-d','cd-h','cd-m','cd-s'][i]).textContent = p2(v)); }
+tic(); setInterval(tic, 1000);
+const ini = new Date(C.fechaISO), g = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+$('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Mis XV · ' + C.nombre) + '&dates=' + g(ini) + '/' + g(new Date(ini.getTime() + C.duracionHoras * 3600e3)) + '&location=' + encodeURIComponent(C.lugar + ', ' + C.direccion);
+
+// alias
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2000); }
+$('ver-alias').onclick = () => $('caja').classList.toggle('on');
+$('copiar').onclick = async () => { try { await navigator.clipboard.writeText(C.alias); } catch {} toast('¡Alias copiado!'); };
+
+// confirmación
+let asiste = 'si', menu = 'Clásico';
+const chips = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(id).children].forEach(x => x.classList.toggle('on', x === b)); fn(b); });
+chips('r-asis', b => { asiste = b.dataset.v; $('r-si').hidden = asiste !== 'si'; });
+chips('r-menu', b => menu = b.textContent);
+$('f-rsvp').addEventListener('submit', e => { e.preventDefault(); const n = $('r-nom').value.trim(), m = $('r-msg').value.trim(); if (!n) return;
+  const t = asiste === 'si' ? `✨ ¡Confirmo mi asistencia a los XV de ${C.nombre}!\n👤 ${n}\n🍽️ Menú: ${menu}` : `✨ No voy a poder ir a los XV de ${C.nombre}.\n👤 ${n}`;
+  location.href = 'https://wa.me/' + C.whatsappNumero + '?text=' + encodeURIComponent(t + (m ? '\n💬 ' + m : '')); });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
