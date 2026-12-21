@@ -36,6 +36,7 @@ a{color:inherit}
 .btn:hover,.btn:active{background:var(--blanco);color:var(--vino)}
 .rubor .btn:hover,.rubor .btn:active{background:var(--vino);color:var(--rubor)}
 .btn.lleno{background:var(--blanco);color:var(--vino);border-color:var(--blanco)}
+.ico-img{display:block;margin:0 auto 16px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .linea{width:1px;height:46px;background:currentColor;opacity:.5;margin:0 auto 26px}
 
 /* entrada: la foto y el nombre se parten en dos */
@@ -169,12 +170,14 @@ body.cerrada #musica{display:none}
   </section>
 
   <section class="sec vino rv">
+    <i class="ico-img" style="--m:url(images/selene/dress.png);width:120px;height:92px;color:var(--rubor)"></i>
     <p class="k">Dress code</p>
     <h2 class="tit" id="dress"></h2>
     <p class="txt" id="dress-txt"></p>
   </section>
 
   <section class="sec rubor rv" id="s-regalo">
+    <i class="ico-img" style="--m:url(images/selene/cinta.png);width:200px;height:68px"></i>
     <p class="k">Regalos</p>
     <p class="txt">Tu presencia es mi mejor regalo. Si querés hacerme un obsequio, te dejo mi alias.</p>
     <button class="btn" id="ver-alias" style="margin-top:24px">Ver alias</button>
