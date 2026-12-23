@@ -9,7 +9,9 @@
 <meta property="og:title" content="Lola · Mis XV 🖤">
 <meta property="og:description" content="Te invito a celebrar mis 15 · Viernes 8 de enero">
 <meta property="og:url" content="https://celebrainvitaciones.com/lola15/">
-<meta property="og:image" content="https://celebrainvitaciones.com/images/lola15/og.jpg">
+<meta property="og:image" content="https://celebrainvitaciones.com/images/lola15/og-lola.jpg">
+<meta property="og:image:secure_url" content="https://celebrainvitaciones.com/images/lola15/og-lola.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -114,7 +116,7 @@
   .gallery img { width: 100%; height: 100%; object-fit: cover; }
   .gallery img:first-child { grid-row: 1 / 3; }
   .gallery { overflow: hidden; } .gallery img { animation: lento 16s ease-in-out infinite alternate; } @keyframes lento { to { transform: scale(1.08); } }
-  .split.solo { grid-template-columns: 1fr; } .split.solo .lugar { text-align: center; }
+  .split.solo { grid-template-columns: 1fr; margin-top: 6px; } .split.solo .lugar { text-align: center; }
 
   /* dress code */
   .chips { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
@@ -229,7 +231,6 @@ footer.cfooter .cf-redes svg{width:16px;height:16px;display:block}
   #entrada .izq { left: 0; } #entrada .der { right: 0; }
   #entrada .compo { position: absolute; top: 0; bottom: 0; width: 100vw; background: linear-gradient(rgba(6,10,28,.38), rgba(6,10,28,.42) 45%, rgba(6,10,28,.85)), #0a0d1c url(../images/lola15/fondo.webp) center top / cover; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 15vh; text-align: center; color: #fff; }
   #entrada .der .compo { right: 0; }
-  #entrada .izq::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: linear-gradient(transparent, rgba(255,255,255,.9) 25%, rgba(190,205,255,1) 50%, rgba(255,255,255,.9) 75%, transparent); box-shadow: 0 0 12px 2px rgba(150,175,255,.8); }
   #entrada.abre .izq { transform: translateX(-100%); } #entrada.abre .der { transform: translateX(100%); }
   #entrada .e-mis { font-family: var(--caps); font-weight: 400; font-size: 13px; letter-spacing: .45em; padding-left: .45em; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
   #entrada .e-nom { font-family: var(--script); font-size: clamp(5rem, 30vw, 9rem); line-height: 1.15; text-shadow: 0 2px 24px rgba(0,0,0,.55); }
@@ -242,6 +243,8 @@ footer.cfooter .cf-redes svg{width:16px;height:16px;display:block}
   /* Portada después de abrir: solo el 15 y la fecha */
   .hero .caps, .hero .hero-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
   .hero-15 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(6rem, 34vw, 11rem); line-height: 1; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.55); margin-bottom: 10px; }
+
+  .credito-mini { display: inline-block; white-space: nowrap; margin-top: 18px; font-family: var(--caps); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.7); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: 2px; }
 </style>
 </head>
 <body class="cerrada">
@@ -347,8 +350,9 @@ const CONFIG = {
   </section>
 
   <!-- LA CELEBRACIÓN -->
-  <section class="sheet">
+  <section class="sheet center">
     <h2 class="sheet-title">La celebración</h2>
+    <hr class="rule">
     <div class="split">
       <ul class="agenda" id="agenda"></ul>
       <div class="lugar">
@@ -428,21 +432,7 @@ const CONFIG = {
   <div class="thanks">
     <p class="thanks-title">Gracias</p>
     <p class="thanks-msg" id="gracias"></p>
-    <div class="credit">
-      <small>Invitación diseñada por</small>
-      <a class="brand" href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Celebra Invitaciones</a>
-      <div class="socials">
-        <a href="https://www.instagram.com/celebrainvitacioness/" target="_blank" rel="noopener" aria-label="Instagram de Celebra Invitaciones">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
-        </a>
-        <a href="https://wa.me/5491136218114?text=Hola%20Celebra!%20Vi%20la%20invitaci%C3%B3n%20de%20Lola%20y%20quiero%20una%20para%20mi%20evento%20%E2%9C%A8" target="_blank" rel="noopener" aria-label="WhatsApp de Celebra Invitaciones">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.6z"/><path d="M9 8.6c.3 2.9 2.6 5.3 5.6 5.8l.9-1.3-1.7-.9-.8.8a4.4 4.4 0 0 1-2.4-2.4l.8-.8-.9-1.7z"/></svg>
-        </a>
-        <a href="https://celebrainvitaciones.com/" target="_blank" rel="noopener" aria-label="Sitio web de Celebra Invitaciones">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z"/></svg>
-        </a>
-      </div>
-    </div>
+    <a class="credito-mini" href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Invitación diseñada por Celebra Invitaciones</a>
   </div>
 </footer>
 <!-- FOOTER OFICIAL CELEBRA INVITACIONES -->
