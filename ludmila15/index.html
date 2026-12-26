@@ -187,6 +187,7 @@ h2 em{font-size:1.35em;display:inline-block;transform:translateY(.12em) rotate(-
 .fecha-xl{position:relative}
 .fecha-xl::after{content:"mi gran noche";position:absolute;right:-4px;bottom:-34px;font-family:var(--script);font-size:46px;color:var(--violeta);transform:rotate(-6deg);letter-spacing:0}
 .evento .tabla{margin-top:56px}
+.reserva{display:flex;gap:22px;margin-top:28px}.reserva span{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}.reserva i{width:54px;height:54px;border-radius:50%;border:1px solid var(--linea);box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}.reserva-k{font:italic 400 17px var(--serif);color:var(--gris);margin-top:16px}
 /* ---- brillo metálico ---- */
 .portada h1 #n-1,.cierre .fin,.fecha-xl span{background:linear-gradient(100deg,#1E2127 0%,#1E2127 38%,#9AA1AD 47%,#F4F6FA 50%,#9AA1AD 53%,#1E2127 62%,#1E2127 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 5s ease-in-out infinite}
 h2 em,.portada h1 em,.cierre .fin em,.fecha-xl::after{padding:.08em .3em .12em .12em;margin-right:-.3em;background:linear-gradient(100deg,#4E5460 0%,#6F7683 35%,#C9CED6 47%,#F4F6FA 50%,#C9CED6 53%,#6F7683 65%,#4E5460 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 4s ease-in-out infinite}
@@ -241,6 +242,8 @@ h2 em,.portada h1 em,.cierre .fin em,.fecha-xl::after{padding:.08em .3em .12em .
     <p class="k rv"><span>04 — Dress code</span></p>
     <h2 class="rv" id="dress-titulo"></h2>
     <p class="txt rv" id="dress-texto"></p>
+    <div class="reserva rv"><span><i style="background:linear-gradient(135deg,#8E949F,#E6E8EC 50%,#9AA1AD)"></i>Plateado</span><span><i style="background:#A9D4F0"></i>Celeste</span><span><i style="background:#FFFFFF"></i>Blanco</span></div>
+    <p class="reserva-k rv">Colores reservados para la quinceañera</p>
   </section>
 
 
@@ -321,7 +324,7 @@ const CONFIG = {
   ],
   itinerario: [],
   dressTitulo: "Vení <em>cómodo</em>",
-  dressTexto: "No hay dress code: vení como te sientas más cómodo o cómoda. Lo único importante es que vengas a pasarla bien conmigo ✨",
+  dressTexto: "No hay dress code: vení como te sientas más cómodo o cómoda. Solo te pido una cosa: el plateado, el celeste y el blanco me los reservo para mí ✨",
   tonos: [],
   alias: "Ludmilamercado22.mp",
   cbu: "",
