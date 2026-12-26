@@ -170,20 +170,23 @@
   /* ===== Ajustes Leila: foto oscura en verde bosque, textos claros en la portada ===== */
   :root { --rose: #7E9B6A; }
   body, .bg { background-color: #0a130d; }
-  .veil { background: rgba(6, 14, 9, .30); }
-  .hero::before { background: radial-gradient(closest-side, rgba(5,13,8,.62), rgba(5,13,8,.32) 55%, rgba(5,13,8,0)); }
+  .veil { background: rgba(6, 14, 9, .12); }
+  .hero::before { background: radial-gradient(closest-side, rgba(5,13,8,.42), rgba(5,13,8,.18) 55%, rgba(5,13,8,0)); }
   .hero .caps, .hero-name, .hero-date { color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
   .hero-date::before, .hero-date::after { background: #fff; }
   .scroll-cue span { background: linear-gradient(#fff, transparent); }
   .thanks { background: rgba(255, 253, 251, .9); }
   .hero { justify-content: flex-end; padding-bottom: 13vh; }
   footer#final { padding-top: 64vh; }
-  /* Momentos: una foto grande arriba y dos abajo */
-  .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 1.1fr 1fr 1fr; height: 680px; }
-  .gallery img:first-child { grid-column: 1 / 3; grid-row: auto; object-position: center 30%; }
-  .gallery img:nth-child(2) { object-position: 40% 30%; }
-  .gallery img:nth-child(3) { object-position: 58% 30%; }
-  .gallery img:nth-child(4) { grid-column: 1 / 3; object-position: center 35%; }
+    /* Carrusel: dos fotos iguales (arriba y abajo) por pantalla, se desliza solo */
+  .gallery { display: flex !important; height: auto !important; gap: 0 !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-left: -30px; margin-right: -30px; scroll-behavior: smooth; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; padding: 0 30px; }
+  .gallery .slide div { height: 250px; overflow: hidden; }
+  .gallery .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; grid-row: auto !important; }
+  .gal-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+  .gal-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.35); transition: background .3s, transform .3s; }
+  .gal-dots i.on { background: #fff; transform: scale(1.2); }
   .bg { background-position: center top; }
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -204,7 +207,7 @@ footer.cfooter .cf-redes svg{width:16px;height:16px;display:block}
 
   /* ===== Hojas difuminadas sobre la foto (vidrio verde bosque) ===== */
   .sheet { --ink: #ffffff; --soft: rgba(255,255,255,.78); --line: rgba(255,255,255,.22); --rose: #c8dcb4;
-    background: rgba(16, 32, 22, .45); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+    background: rgba(16, 32, 22, .28); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
     border: 1px solid rgba(255,255,255,.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); color: #fff; }
   .sheet .caps, .sheet .sheet-title, .sheet .frase, .sheet .muted, .sheet .count b, .sheet .lugar strong, .sheet .agenda li { color: #fff; }
   .sheet .count small, .sheet .chips-label, .sheet .alias small, .sheet .save-alt, .sheet .save-alt a { color: rgba(255,255,255,.72); }
@@ -219,7 +222,7 @@ footer.cfooter .cf-redes svg{width:16px;height:16px;display:block}
   .sheet .choice input:checked + label { background: #fff; border-color: #fff; color: #15281c; }
   .sheet .chips i { box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
   .sheet .link { color: #fff; }
-  .thanks { background: rgba(16, 32, 22, .48); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: rgba(255,255,255,.25); }
+  .thanks { background: rgba(16, 32, 22, .3); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: rgba(255,255,255,.25); }
   .thanks-title, .thanks-msg, .credit .brand { color: #fff; }
   .credit small { color: rgba(255,255,255,.7); } .credit { border-top-color: rgba(255,255,255,.2); }
   .socials a { color: #fff; border-color: rgba(255,255,255,.5); }
@@ -230,7 +233,7 @@ footer.cfooter .cf-redes svg{width:16px;height:16px;display:block}
   #entrada.fin { visibility: hidden; }
   #entrada .mitad { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; transition: transform 1.5s cubic-bezier(.75,0,.2,1); }
   #entrada .izq { left: 0; } #entrada .der { right: 0; }
-  #entrada .compo { position: absolute; top: 0; bottom: 0; width: 100vw; background: linear-gradient(rgba(5,13,8,.38), rgba(5,13,8,.42) 45%, rgba(5,13,8,.85)), #0a130d url(../images/leila15/fondo.webp) center top / cover; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 15vh; text-align: center; color: #fff; }
+  #entrada .compo { position: absolute; top: 0; bottom: 0; width: 100vw; background: linear-gradient(rgba(5,13,8,.12), rgba(5,13,8,.18) 45%, rgba(5,13,8,.7)), #0a130d url(../images/leila15/fondo.webp) center top / cover; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 15vh; text-align: center; color: #fff; }
   #entrada .der .compo { right: 0; }
   #entrada.abre .izq { transform: translateX(-100%); } #entrada.abre .der { transform: translateX(100%); }
   #entrada .e-mis { font-family: var(--caps); font-weight: 400; font-size: 13px; letter-spacing: .45em; padding-left: .45em; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
@@ -478,7 +481,24 @@ document.addEventListener('DOMContentLoaded', function () {
   cols.forEach(function (c) { var i = document.createElement('i'); i.style.background = c; $('chips').appendChild(i); });
   if (!cols.length) $('chips-label').style.display = 'none';
   (C.agenda || []).forEach(function (a) { var li = document.createElement('li'); li.innerHTML = '<small></small><span></span>'; li.children[0].textContent = a.hora + ' hs'; li.children[1].textContent = a.titulo; $('agenda').appendChild(li); });
-  (C.fotos || []).slice(0, 4).forEach(function (src, i) { var im = document.createElement('img'); im.src = src; im.alt = 'Foto ' + (i + 1); im.loading = 'lazy'; $('gallery').appendChild(im); });
+  (function () {
+    var g = $('gallery'), f = C.fotos || [], slides = [];
+    for (var i = 0; i < f.length; i += 2) {
+      var sl = document.createElement('div'); sl.className = 'slide';
+      f.slice(i, i + 2).forEach(function (src, k) { var w = document.createElement('div'); var im = document.createElement('img'); im.src = src; im.alt = 'Foto ' + (i + k + 1); im.loading = 'lazy'; w.appendChild(im); sl.appendChild(w); });
+      g.appendChild(sl); slides.push(sl);
+    }
+    if (slides.length < 2) return;
+    var dots = document.createElement('div'); dots.className = 'gal-dots';
+    slides.forEach(function () { dots.appendChild(document.createElement('i')); });
+    g.parentNode.insertBefore(dots, g.nextSibling);
+    var actual = 0;
+    function marcar() { actual = Math.round(g.scrollLeft / g.clientWidth); [].forEach.call(dots.children, function (d, j) { d.classList.toggle('on', j === actual); }); }
+    g.addEventListener('scroll', function () { clearTimeout(g._t); g._t = setTimeout(marcar, 80); });
+    marcar();
+    var pausa = false; g.addEventListener('touchstart', function () { pausa = true; setTimeout(function () { pausa = false; }, 6000); }, { passive: true });
+    setInterval(function () { if (pausa || document.hidden) return; var n = (actual + 1) % slides.length; g.scrollTo({ left: n * g.clientWidth, behavior: 'smooth' }); }, 4000);
+  })();
   if (!(C.agenda || []).length) { $('agenda').style.display = 'none'; $('agenda').parentNode.classList.add('solo'); }
   if (C.dressCodeEtiqueta) $('chips-label').textContent = C.dressCodeEtiqueta;
   if (!C.regaloCbu) $('fila-cbu').style.display = 'none';
