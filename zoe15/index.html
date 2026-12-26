@@ -3,640 +3,483 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mis XV · Zoe Aylin</title>
-<meta name="description" content="Te invito a celebrar mis 15 en un bosque encantado.">
-<meta property="og:title" content="Tenés una invitación encantada de Zoe Aylin 🦋">
-<meta property="og:description" content="Mis XV · Tocá para abrirla">
+<title>Zoe · Mis 15</title>
+<meta name="description" content="Invitación a los 15 de Zoe.">
+<meta property="og:title" content="Zoe · Mis 15">
+<meta property="og:description" content="Sábado 16 de enero de 2027 · 21:30 · Salón La Francisco">
 <meta property="og:image" content="https://celebrainvitaciones.com/images/zoe15/og.jpg">
-<meta name="theme-color" content="#0A1A12">
-<link rel="icon" type="image/png" href="../favicon.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:url" content="https://celebrainvitaciones.com/zoe15/">
+<meta name="theme-color" content="#FBF4F5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
-/* ============ Tokens ============ */
-:root{
-  --noche:#0A1A12; --noche2:#10261A; --lila:#F7B58F; --lila2:#E8956B; --oro:#F4D58D; --oro2:#E0B45A;
-  --crema:#FFF8EC; --suave:rgba(240,244,238,.86);
-  --vidrio:rgba(8,26,17,.50); --borde:rgba(244,213,141,.35);
-  --script:"Great Vibes",cursive; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
-}
+:root{--papel:#FBF4F5;--tinta:#3B2329;--gris:#8C7378;--linea:rgba(59,35,41,.13);--violeta:#B86A80;--lila:#F1CDD5;--script:'Mrs Saint Delafield',cursive;--serif:'Instrument Serif',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--noche);color:var(--crema);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
-body.cerrada{overflow:hidden}
-body.cerrada main,body.cerrada footer,body.cerrada #musica{opacity:0;pointer-events:none}
-main,footer,#musica{transition:opacity 1.2s ease .3s}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--tinta);font:300 15px/1.65 var(--sans);overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+img{display:block;max-width:100%}
 a{color:inherit}
+main{max-width:480px;margin:0 auto}
+section{padding:88px 28px;border-top:1px solid var(--linea)}
+.k{font:500 10.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gris);display:flex;justify-content:space-between}
+.k b{font-weight:500;color:var(--tinta)}
+h2{font:400 52px/.98 var(--serif);letter-spacing:-.02em;margin:34px 0 0}
+h2 em{font-style:italic;color:var(--violeta)}
+.txt{font-size:16px;color:var(--gris);max-width:360px;margin-top:22px}
+.foto{overflow:hidden;background:#ddd}
+.foto img{width:100%;height:100%;object-fit:cover}
+.link{display:inline-flex;align-items:center;gap:10px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--tinta);padding-bottom:5px;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;color:var(--tinta)}
+.link svg{width:13px;height:13px;transition:transform .3s}
+.link:hover svg{transform:translate(3px,-3px)}
+.btn{display:block;width:100%;background:var(--tinta);color:var(--papel);border:none;font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;padding:20px;cursor:pointer}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
 
-/* ============ Fondo mágico en movimiento ============ */
-.fondo{position:fixed;inset:-6%;z-index:0;translate:0 calc(var(--sy,0) * -40px);background:url(../images/zoe15/fondo.webp) center/cover no-repeat;animation:respira 28s ease-in-out infinite alternate}
-@keyframes respira{0%{transform:scale(1.12) translate(0,0)}50%{transform:scale(1.04) translate(-1.5%,1%)}100%{transform:scale(1.1) translate(1.5%,-1%)}}
-.velo{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 55% at 50% 45%,rgba(8,24,16,.05),rgba(4,14,9,.62) 100%)}
-.rayos{position:fixed;inset:0;z-index:0;pointer-events:none;background:conic-gradient(from 200deg at 52% 0%,transparent 0 40%,rgba(255,236,190,.10) 44%,transparent 48%,rgba(255,236,190,.07) 52%,transparent 56%);animation:rayos 9s ease-in-out infinite alternate;mix-blend-mode:screen}
-@keyframes rayos{from{opacity:.35}to{opacity:.9}}
-#magia{position:fixed;inset:0;z-index:1;pointer-events:none}
-.deco{position:fixed;z-index:1;pointer-events:none}
-.titila{animation:titila var(--d,3s) ease-in-out infinite alternate}
-@keyframes titila{from{opacity:.25;transform:scale(.85) rotate(0)}to{opacity:1;transform:scale(1.08) rotate(12deg)}}
-.vuela{position:fixed;z-index:1;pointer-events:none;width:var(--w);animation:vuela var(--t) linear infinite;animation-delay:var(--dl)}
-.vuela img{width:100%;animation:aletea .35s ease-in-out infinite alternate;transform-origin:50% 50%}
-@keyframes aletea{from{transform:scaleX(1)}to{transform:scaleX(.55)}}
-@keyframes vuela{0%{transform:translate(-20vw,90vh) rotate(-8deg)}25%{transform:translate(25vw,60vh) rotate(6deg)}50%{transform:translate(60vw,70vh) rotate(-4deg)}75%{transform:translate(85vw,35vh) rotate(8deg)}100%{transform:translate(120vw,10vh) rotate(-6deg)}}
-.petalos{position:fixed;z-index:1;pointer-events:none;width:var(--w);animation:caen var(--t) linear infinite;animation-delay:var(--dl);opacity:.75}
-@keyframes caen{from{transform:translate(0,-30vh) rotate(0)}to{transform:translate(var(--dx),120vh) rotate(25deg)}}
-main{position:relative;z-index:2}
+/* apertura: foto que se abre en dos */
+#apertura{position:fixed;inset:0;z-index:50}
+#apertura .puerta{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 1.5s cubic-bezier(.77,0,.18,1)}
+#apertura .izq{left:0}#apertura .der{right:0}
+#apertura.fin .puerta{box-shadow:0 0 40px rgba(0,0,0,.35)}
+#apertura .puerta img{position:absolute;top:0;width:100vw;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
+#apertura .izq img{left:0}#apertura .der img{right:0}
+#apertura .puerta::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(70,25,40,.15),rgba(70,25,40,.1) 40%,rgba(70,25,40,.6))}
+#apertura .txt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:3;padding:0 26px;color:#fff;text-align:center;transition:opacity .5s}
+#apertura .k2{font:500 10.5px var(--sans);letter-spacing:.34em;text-transform:uppercase;opacity:.85}
+#apertura .nom{font:400 clamp(60px,18vw,86px)/.9 var(--serif);letter-spacing:-.03em;margin:16px 0 0}
+#apertura .nom em{font-style:italic;font-size:.6em;opacity:.8;margin-right:.08em}
+#apertura .para{font:italic 400 19px var(--serif);opacity:.9;margin-top:14px;min-height:26px}
+#abrir{margin-top:22px;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.7);font:500 10.5px var(--sans);letter-spacing:.34em;color:#fff;cursor:pointer;padding:8px 2px}
+#abrir span{display:inline-block;animation:resp 2s ease-in-out infinite}
+@keyframes resp{50%{opacity:.4}}
+#apertura .puerta img{transform:scale(1.06);animation:acerca 8s ease-out forwards}
+@keyframes acerca{to{transform:scale(1)}}
+#apertura.fin .txt{opacity:0}
+#apertura .nom{text-shadow:0 4px 30px rgba(90,30,50,.45)}
+#apertura.fin .izq{transform:translateX(-101%)}
+#apertura.fin .der{transform:translateX(101%)}
 
-/* brillo mágico de texto */
-.oro{color:var(--oro);text-shadow:0 0 12px rgba(255,214,140,.65),0 0 30px rgba(255,200,120,.35),0 2px 6px rgba(0,0,0,.55)}
+/* portada */
+.portada{border-top:0;padding:28px 22px 0;min-height:100svh;display:flex;flex-direction:column}
+.portada .k{padding:0 6px}
+.portada h1{font:400 clamp(74px,23vw,104px)/.86 var(--serif);letter-spacing:-.035em;margin:44px 0 0 -2px}
+.portada h1 em{display:block;font-style:italic;font-size:.42em;color:var(--violeta);margin:10px 0 0 4px;letter-spacing:0}
+.portada h1 .n2{display:block;text-align:right}
+.portada .foto{position:relative;margin-top:34px;flex:1;min-height:300px;max-height:62svh}
+.portada .foto img{position:absolute;inset:0;object-position:50% 35%}
+.portada .foto img{transform:scale(1.12);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+body.abierta .portada .foto img{transform:scale(1)}
+.bajo{display:flex;justify-content:space-between;align-items:center;padding:18px 6px 22px;font:500 10.5px var(--sans);letter-spacing:.3em}
 
-/* ============ Entrada: varita ============ */
-#entrada{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(60% 50% at 50% 45%,rgba(18,48,32,.55),rgba(4,14,9,.92));transition:opacity 1.1s ease,visibility 0s 1.1s}
-#entrada.fin{opacity:0;visibility:hidden}
-.e-kick{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--lila)}
-.e-nom{font-family:var(--script);font-size:min(8rem,32vw);line-height:1.1;padding:0 .15em}
-.e-hada{position:relative;width:150px;margin:6px auto 18px;animation:flota 3.2s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(247,181,143,.8)) drop-shadow(0 0 40px rgba(247,181,143,.45))}
-@keyframes flota{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:999px;font-family:var(--sans);font-weight:500;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:#3A2808;background:linear-gradient(115deg,#FFF5D6,#F4D58D 38%,#FFEBBE 60%,#D9AE55 85%,#C49A42);box-shadow:0 0 0 1px rgba(255,250,230,.5),0 0 24px rgba(244,213,141,.6),0 12px 26px -10px rgba(0,0,0,.6);text-decoration:none;position:relative;overflow:hidden;transition:transform .2s;white-space:nowrap}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-120%);animation:brillo 3.2s ease-in-out infinite}
-@keyframes brillo{60%,100%{transform:translateX(120%)}}
-.btn:active{transform:scale(.96)}
-.btn.lila{color:#4A2414;background:linear-gradient(115deg,#FFE6D4,#F7B58F 38%,#FCD3B8 60%,#E3946A 85%,#D08257);box-shadow:0 0 0 1px rgba(255,240,230,.5),0 0 24px rgba(247,181,143,.6),0 12px 26px -10px rgba(0,0,0,.6)}
-.btn{animation:late-btn 2.6s ease-in-out infinite alternate}
-@keyframes late-btn{from{filter:brightness(1)}to{filter:brightness(1.12) drop-shadow(0 0 10px rgba(255,230,170,.45))}}
-.e-pista{margin-top:14px;font-size:.85rem;color:var(--suave);letter-spacing:.08em}
+/* cuenta */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--tinta);margin-top:34px}
+.cd div{padding:18px 0 0 8px;border-left:1px solid var(--linea)}
+.cd div:first-child{border-left:0;padding-left:0}
+.cd b{display:block;font:400 54px/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd small{font:500 9.5px var(--sans);letter-spacing:.26em;color:var(--gris)}
+.cuenta .link{margin-top:36px}
 
-/* ============ Secciones ============ */
-section{min-height:100svh;padding:80px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.wrap{width:100%;max-width:430px}
-.kick{font-family:var(--sans);font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;color:#DDE3EA;text-shadow:0 0 8px rgba(220,230,240,.5);font-weight:500}
-h2{font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1.1;margin:8px 0 12px}
-h2 em{font-family:var(--script);font-style:normal;font-size:1.45em;color:var(--oro);background:linear-gradient(100deg,#E0B45A 20%,#FFF6D8 40%,#F4D58D 50%,#E8B4A6 62%,#E0B45A 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(255,214,140,.45));animation:dora 4s linear infinite;padding:0 .08em}
-@keyframes dora{to{background-position:-250% 0}}
-.p-nom.oro,.e-nom.oro{animation:pulso 3.5s ease-in-out infinite alternate}
-@keyframes pulso{from{text-shadow:0 0 12px rgba(255,214,140,.55),0 0 30px rgba(255,200,120,.3),0 2px 6px rgba(0,0,0,.55)}to{text-shadow:0 0 18px rgba(255,236,190,.95),0 0 50px rgba(255,200,120,.6),0 2px 6px rgba(0,0,0,.55)}}
-.txt{font-size:1.02rem;color:var(--suave)}
-.aviso-conf{display:block;margin:18px auto 4px;max-width:300px;padding:14px 18px;border:1.5px solid var(--oro);border-radius:18px;background:rgba(244,213,141,.12);text-align:center;text-decoration:none;box-shadow:0 0 22px rgba(244,213,141,.25)}
-.aviso-conf small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#DDE3EA}
-.aviso-conf b{display:block;font-family:var(--serif);font-weight:600;font-size:1.55rem;color:var(--oro);text-shadow:0 0 12px rgba(255,214,140,.6);margin-top:4px}
-.aviso-conf.chico{margin-top:18px;padding:10px 16px}.aviso-conf.chico b{font-size:1.25rem}
-.vidrio{position:relative;background:var(--vidrio);border:1px solid var(--borde);border-radius:30px;padding:34px 24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 40px rgba(232,149,107,.18),0 30px 60px -30px rgba(0,0,0,.85)}
-@property --g{syntax:"<angle>";inherits:false;initial-value:0deg}
-.vidrio::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--g),transparent 0 55%,#F4D58D 68%,#FFF6D8 72%,#E8B4A6 78%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira 6s linear infinite;pointer-events:none}
-@keyframes gira{to{--g:360deg}}
-.vidrio.in::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,246,216,.22) 50%,transparent 65%) 0 0/250% 100%;animation:barre 1.6s ease .3s both}
-@keyframes barre{from{background-position:150% 0}to{background-position:-100% 0}}
-.vidrio .esq{position:absolute;width:64px;pointer-events:none}
-.vidrio .esq.a{top:-22px;right:-14px}.vidrio .esq.b{bottom:-20px;left:-16px;width:54px}
-.rv{opacity:0;transform:translateY(30px) scale(.97);filter:blur(4px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),filter 1.1s ease}
-.rv.in{opacity:1;transform:none;filter:none}
+/* historia */
+.historia .foto{aspect-ratio:4/3;margin:36px -28px 0}
+.cita{font:italic 400 30px/1.2 var(--serif);margin-top:34px;letter-spacing:-.01em}
 
-/* ============ Portada ============ */
-.p-mis{margin-bottom:6px;font-family:var(--serif);font-size:1.25rem;letter-spacing:.55em;text-transform:uppercase;color:var(--lila);text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.p-nom{font-family:var(--script);font-weight:400;font-size:min(9.5rem,38vw);line-height:1.05;padding:0 .15em}
-.p-15{font-family:var(--serif);font-size:min(5rem,20vw);line-height:1;margin-top:-6px}
-.p-fecha{margin-top:18px;font-variant-numeric:lining-nums;display:inline-flex;gap:14px;align-items:center;font-size:.95rem;letter-spacing:.34em;color:var(--crema);text-shadow:0 2px 10px rgba(0,0,0,.8)}
-.p-fecha::before,.p-fecha::after{content:"✦";color:var(--oro)}
-.bajar{margin-top:40px;font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--lila)}
-.bajar{cursor:pointer;background:none}
-.bajar span{display:block;font-style:normal;animation:baja 1.8s ease-in-out infinite}
-@keyframes baja{50%{transform:translateY(8px)}}
+/* evento */
+.tabla{margin-top:40px;border-top:1px solid var(--tinta)}
+.fila{display:grid;grid-template-columns:70px 1fr;gap:0 18px;padding:24px 0;border-bottom:1px solid var(--linea)}
+.fila .h{font:400 30px/1 var(--serif);letter-spacing:-.02em}
+.fila .tag{font:500 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
+.fila h3{font:400 28px/1.05 var(--serif);margin:6px 0 6px}
+.fila p{font-size:14.5px;color:var(--gris);margin-bottom:14px}
+.fecha-xl{display:flex;align-items:baseline;justify-content:space-between;margin-top:34px;font:400 clamp(60px,19vw,88px)/1 var(--serif);letter-spacing:-.04em}
+.fecha-xl i{font-style:normal;color:var(--linea);font-size:.6em}
 
-/* ============ Frase ============ */
-.frase{font-family:var(--serif);font-style:italic;font-size:clamp(1.45rem,6.4vw,1.9rem);line-height:1.35;color:var(--crema);text-shadow:0 2px 14px rgba(0,0,0,.95)}
-.frase-a{margin-top:14px;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
+/* itinerario */
+.itin{list-style:none;margin-top:36px;counter-reset:n}
+.itin li{display:flex;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid var(--linea);counter-increment:n}
+.itin li::before{content:counter(n,decimal-leading-zero);font:500 10px var(--sans);letter-spacing:.2em;color:var(--gris);width:22px}
+.itin .t{flex:1;font:400 24px var(--serif)}
+.itin .h{font:400 13px var(--sans);letter-spacing:.12em;color:var(--gris)}
 
-/* ============ Cuenta regresiva: frascos de luz ============ */
-.reloj{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
-.orbe{position:relative;aspect-ratio:1/1.18;border-radius:46% 46% 40% 40%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 38%,rgba(255,240,200,.45),rgba(247,181,143,.18) 45%,rgba(8,26,17,.55) 75%);
-  border:1px solid rgba(244,213,141,.55);box-shadow:inset 0 -10px 22px rgba(232,149,107,.25),inset 0 6px 14px rgba(255,255,255,.18),0 0 22px rgba(244,213,141,.35);animation:late var(--d) ease-in-out infinite alternate}
-.orbe::before{content:"";position:absolute;top:-9px;left:50%;width:34%;height:12px;margin-left:-17%;border-radius:4px 4px 2px 2px;background:linear-gradient(#C9A86A,#8E6E36);box-shadow:0 2px 4px rgba(0,0,0,.4)}
-.orbe::after{content:"";position:absolute;top:14%;left:20%;width:18%;height:30%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.55),transparent);transform:rotate(18deg)}
-@keyframes late{from{box-shadow:inset 0 -10px 22px rgba(232,149,107,.25),inset 0 6px 14px rgba(255,255,255,.18),0 0 14px rgba(244,213,141,.25)}to{box-shadow:inset 0 -10px 22px rgba(232,149,107,.35),inset 0 6px 14px rgba(255,255,255,.25),0 0 30px rgba(244,213,141,.6)}}
-.orbe b{font-family:var(--serif);font-weight:500;font-variant-numeric:lining-nums tabular-nums;font-size:2.1rem;line-height:1;color:var(--oro);text-shadow:0 0 12px rgba(255,214,140,.8)}
-.orbe small{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--crema);margin-top:4px}
-.orbe b.tic{animation:tic .5s ease}
-@keyframes tic{40%{transform:scale(1.18);text-shadow:0 0 22px #fff}}
-.chispa{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;background:url(../images/zoe15/destellos-oro.webp) center/contain no-repeat;pointer-events:none;animation:sube 1.3s ease-out forwards}
-@keyframes sube{from{transform:scale(.4)}40%{transform:translate(calc(var(--x)*.4),-20px) scale(1.2)}to{transform:translate(var(--x),-56px) scale(.6);opacity:0}}
+/* dress */
+.tonos{display:flex;gap:0;margin-top:32px;border:1px solid var(--linea)}
+.tonos i{flex:1;height:70px}
 
-/* ============ Datos ============ */
-.dato{font-family:var(--serif);font-size:1.7rem;line-height:1.2}
-.dato small{display:block;font-family:var(--sans);font-size:.92rem;color:var(--suave);margin-top:4px}
-.sep{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--oro);margin:16px 0}
-.sep::before,.sep::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
-.sep::after{transform:scaleX(-1)}
-.paleta{display:flex;justify-content:center;gap:10px;margin:16px 0 6px}
-.paleta i{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.2)}
-.prohibido{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,182,200,.5);background:rgba(255,182,200,.1);font-size:.92rem}
-.prohibido b{font-weight:500;color:#F7B6CC}.prohibido i{flex:none;width:20px;height:20px;border-radius:50%;background:#F5A9C4;position:relative}
-.prohibido i::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;background:#fff;transform:rotate(-45deg)}
-.info{text-align:left;margin-top:16px;display:grid;gap:12px}
-.info div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.info span.ic{font-size:1.4rem;line-height:1.2}
-.info b{display:block;font-weight:500;color:var(--crema)}
-.info p{font-size:.92rem;color:var(--suave)}
-.datos-caja{display:none;margin-top:16px;padding:16px;border-radius:18px;border:1px dashed rgba(244,213,141,.5);background:rgba(255,255,255,.06)}
-.datos-caja.on{display:block;animation:aparece .5s ease}
-@keyframes aparece{from{opacity:0;transform:translateY(-6px)}}
-.datos-caja small{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--lila)}
-.alias{font-family:var(--serif);font-size:1.8rem;color:var(--oro);word-break:break-all;line-height:1.2;margin:4px 0}
-.botones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
-.campo{text-align:left;margin-top:16px}
-.campo label{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--lila);margin-bottom:8px;font-weight:500}
-.campo input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px;color:var(--crema);font:inherit;font-size:1rem;outline:none}
-.campo input:focus{border-color:var(--oro);box-shadow:0 0 14px rgba(244,213,141,.3)}
-.campo input::placeholder{color:rgba(240,244,238,.5)}
-.chips{display:flex;gap:10px}
-.chips button{flex:1;padding:13px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);font-size:.95rem;transition:.25s}
-.chips button.on{background:rgba(244,213,141,.2);border-color:var(--oro);box-shadow:0 0 16px rgba(244,213,141,.35);font-weight:500}
-.toast{position:fixed;left:50%;bottom:30px;z-index:70;transform:translate(-50%,20px);background:var(--crema);color:var(--noche);padding:12px 20px;border-radius:999px;font-size:.9rem;font-weight:500;opacity:0;transition:.35s;pointer-events:none;white-space:nowrap;box-shadow:0 0 24px rgba(244,213,141,.5)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.tonos+.txt{margin-top:18px}
 
-/* ============ Música: mariposa ============ */
-#musica{position:fixed;right:14px;bottom:14px;z-index:30;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,rgba(18,48,32,.75),rgba(8,26,17,.85));border:1px solid var(--borde);box-shadow:0 0 22px rgba(244,213,141,.45);display:flex;align-items:center;justify-content:center}
-#musica img{width:40px;animation:aletea .3s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(255,190,210,.8))}
-#musica::after{content:"✦";position:absolute;top:4px;right:8px;font-size:.8rem;color:var(--oro);animation:titila 1.2s ease-in-out infinite alternate}
-#musica.pausa img{animation:none;opacity:.5;filter:grayscale(.6)}
-#musica.pausa::after{display:none}
+/* galería */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:36px -28px 0;padding:0 8px}
+.grid .foto{aspect-ratio:3/4;cursor:zoom-in}
+.grid .foto:first-child{grid-column:1/3;aspect-ratio:4/3}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.95);display:none;align-items:center;justify-content:center;padding:20px}
+#lb.on{display:flex}#lb img{max-height:88vh;filter:grayscale(1)}
+#lb button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:20px;cursor:pointer}
 
-/* ============ Footer Celebra ============ */
-footer.cfooter{position:relative;z-index:2;max-width:480px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,rgba(8,26,17,.92),#06120B);border-top:1px solid var(--borde);padding:46px 24px 100px;color:var(--crema)}
-.cfooter .cf-g{font-family:var(--serif);font-style:italic;font-size:1.6rem;line-height:1.2}
-.cfooter .cf-s{margin-top:8px;max-width:290px;font-size:.88rem;color:var(--suave)}
-.cfooter .cf-cta{margin-top:22px}
-.cfooter .ver-mas{display:block;margin:14px auto 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-underline-offset:4px;opacity:.8}
-.cfooter .cf-sep{display:block;width:48px;height:1px;background:rgba(244,213,141,.5);margin:28px 0 18px}
-.cfooter .cf-marca{text-decoration:none;font-size:.86rem;font-weight:500}
-.cfooter .cf-der{margin-top:3px;font-size:.72rem;opacity:.75}
-.cfooter .cf-mail{margin-top:12px;font-size:.82rem}
-.cfooter .cf-redes{display:flex;gap:16px;margin-top:18px}
-.cfooter .cf-redes a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,213,141,.45);display:flex;align-items:center;justify-content:center}
-.cfooter .cf-redes svg{width:18px;height:18px}
-@media (prefers-reduced-motion:reduce){.btn,h2 em,.p-nom.oro,.vidrio::before,.fondo,.rayos,.titila,.vuela,.petalos,.e-hada,.btn::after,.orbe,.bajar span,#musica img{animation:none}.rv{opacity:1;transform:none;filter:none}}
+/* regalos */
+.datos{max-height:0;overflow:hidden;transition:max-height .7s ease}
+.datos.open{max-height:400px}
+.datos .f{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:16px 0;border-bottom:1px solid var(--linea)}
+.datos .f:first-child{margin-top:26px;border-top:1px solid var(--tinta)}
+.datos small{display:block;font:500 9.5px var(--sans);letter-spacing:.26em;color:var(--gris)}
+.datos span{font:400 21px var(--serif);word-break:break-all}
+.copiar{flex:none;background:none;border:none;border-bottom:1px solid var(--tinta);font:500 9.5px var(--sans);letter-spacing:.2em;cursor:pointer;padding-bottom:3px}
+.regalos .link{margin-top:30px}
 
-.regalo{display:block;width:120px;margin:20px auto 0;filter:drop-shadow(0 0 18px rgba(244,213,141,.45));animation:flota 3.6s ease-in-out infinite}
-.estela{position:fixed;z-index:1;pointer-events:none;width:var(--w);opacity:.85;animation:estela var(--t) ease-in-out infinite alternate}
-@keyframes estela{from{transform:translate(0,0) rotate(-4deg);opacity:.45}to{transform:translate(var(--dx),-30px) rotate(4deg);opacity:.95}}
-footer.cmini{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 20px 96px;text-align:center;background:linear-gradient(180deg,transparent,rgba(4,14,9,.85) 40%)}
-.cm-marca{font-size:.78rem;letter-spacing:.04em;color:rgba(240,244,238,.7);text-decoration:none}
-.cm-marca b{font-weight:500;color:var(--oro)}
-.cmini .cf-redes{display:flex;gap:14px}
-.cmini .cf-redes a{width:30px;height:30px;border-radius:50%;border:1px solid rgba(244,213,141,.4);display:flex;align-items:center;justify-content:center;color:rgba(240,244,238,.8)}
-.cmini .cf-redes svg{width:14px;height:14px}
-.qr-caja{display:none;margin-top:20px}
-.qr-caja.on{display:block;animation:aparece .5s ease}
-.qr-in{position:relative;width:min(230px,70vw);margin:0 auto;padding:16px;background:#FFF8EC;border-radius:22px;box-shadow:0 0 0 2px #F4D58D,0 0 0 7px rgba(244,213,141,.25),0 0 30px rgba(244,213,141,.45)}
-.qr-in img.qr{display:block;width:100%;height:auto;image-rendering:pixelated}
-.qr-logo{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#FFF8EC;box-shadow:0 0 0 2px #F4D58D;display:flex;align-items:center;justify-content:center}
-.qr-logo img{width:32px}
-.plata{color:#E4E8EE;text-shadow:0 0 10px rgba(220,230,240,.6),0 2px 6px rgba(0,0,0,.6)}
-.corona{display:block;margin:0 auto;width:110px;filter:drop-shadow(0 0 12px rgba(244,213,141,.7));animation:flota 3.4s ease-in-out infinite}
-.corona .gema{animation:titila 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-.p-nom.dos{font-size:min(6.6rem,27vw);line-height:.95}
-/* tira de fotos */
-.tira{position:relative;max-width:290px;margin:22px auto 0;background:linear-gradient(180deg,#FBF6EC,#EFE6D6);border-radius:4px;padding:18px 16px 20px;transform:rotate(1.5deg);box-shadow:0 0 0 1px rgba(244,213,141,.6),0 0 30px rgba(244,213,141,.25),0 26px 50px -20px rgba(0,0,0,.85)}
-.tira h3{font-family:var(--script);font-weight:400;font-size:2.1rem;color:#7A4A2A;line-height:1;margin-bottom:12px}
-.foto{position:relative;display:block;width:100%;margin-bottom:12px;text-align:left}
-.foto .img{width:100%;aspect-ratio:16/10;filter:sepia(.25) contrast(1.05);background-size:cover;background-position:center}
-.foto .ph{background:radial-gradient(circle at 50% 38%,#b8ab98 0 14%,transparent 14.5%),radial-gradient(ellipse 34% 30% at 50% 92%,#a89a86 0 98%,transparent 100%),linear-gradient(160deg,#e9e0d0,#9c8f7b)}
-.foto i{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;font-style:normal;font-family:var(--script);font-size:1.7rem;line-height:1;color:#fff;background:linear-gradient(transparent,rgba(122,64,34,.78))}
-.foto img.mar{position:absolute;width:46px;right:-18px;top:-16px;transform:rotate(14deg);animation:none}
-.tira p{font-family:var(--script);font-size:1.6rem;line-height:1.2;color:#7A4A2A}
-#zoom{position:fixed;inset:0;z-index:90;background:rgba(4,14,9,.92);display:none;align-items:center;justify-content:center;padding:24px}
-#zoom.on{display:flex}#zoom .img{width:100%;max-width:440px;aspect-ratio:4/5;background-size:contain;background-repeat:no-repeat;background-position:center}
-#zoom .ph{background:radial-gradient(circle at 50% 38%,#b8ab98 0 14%,transparent 14.5%),radial-gradient(ellipse 34% 30% at 50% 92%,#a89a86 0 98%,transparent 100%),linear-gradient(160deg,#e9e0d0,#9c8f7b)}
-/* trivia */
-.tv-prog{display:flex;gap:6px;justify-content:center;margin:14px 0 18px}
-.tv-prog i{width:30px;height:4px;border-radius:4px;background:rgba(255,255,255,.18)}
-.tv-prog i.on{background:var(--oro);box-shadow:0 0 8px var(--oro)}
-.tv-q{font-family:var(--serif);font-size:1.5rem;line-height:1.25;margin-bottom:14px}
-.tv-op{display:grid;gap:10px}
-.tv-op button{display:flex;gap:12px;align-items:center;text-align:left;padding:13px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font-size:1rem;transition:.25s}
-.tv-op button b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:.85rem;border:1px solid rgba(244,213,141,.6);color:var(--oro)}
-.tv-op button.ok{border-color:#9FE0B0;background:rgba(120,210,150,.18);box-shadow:0 0 16px rgba(120,210,150,.35)}
-.tv-op button.mal{border-color:#F0A08A;background:rgba(240,140,110,.16)}
-.tv-op button:disabled{cursor:default}
-.tv-res{font-family:var(--serif);font-size:4rem;line-height:1;color:var(--oro);text-shadow:0 0 20px rgba(255,214,140,.7)}
-.lugares{display:grid;gap:4px;margin-top:18px}
-.lugar{padding:6px 0}
-.frase .f1{display:block;font-style:normal;font-size:clamp(1.7rem,7.6vw,2.2rem);line-height:1.2}
-.frase .f2{display:block;font-family:var(--script);font-style:normal;font-size:clamp(2.5rem,11.5vw,3.3rem);line-height:1.15;margin:10px 0 12px}
-.frase .f3{display:block;font-size:clamp(1.3rem,5.8vw,1.5rem);color:var(--crema)}
-.lugar .hh{font-family:var(--serif);font-weight:500;font-size:2.2rem;line-height:1;font-variant-numeric:lining-nums;margin:-2px 0 8px}
-.l-gran{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,13vw,3.4rem);line-height:1.05;letter-spacing:.04em;font-variant-numeric:lining-nums;margin-top:4px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-items:center;margin-top:18px}
-.duo img{width:100%;max-width:130px;margin:0 auto;display:block;filter:drop-shadow(0 0 16px rgba(244,213,141,.45));animation:flota 3.6s ease-in-out infinite}
-.duo img.s2{animation-delay:-1.8s}
-.duo p{font-size:1rem;line-height:1.5;color:var(--suave)}
-.duo p.izq{text-align:left}.duo p.der{text-align:right}
-.duo p b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;color:var(--crema);margin-bottom:2px}
-.lugar .hora{display:inline-block;margin-bottom:8px;padding:5px 14px;border-radius:999px;background:rgba(244,213,141,.16);border:1px solid rgba(244,213,141,.45);color:var(--oro);font-size:.8rem;letter-spacing:.16em;white-space:nowrap}
-.campo select{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px;color:var(--crema);font:inherit;font-size:1rem;outline:none;appearance:none}
-.campo select option{color:#222}
-.chips.multi{flex-wrap:wrap}.chips.multi button{flex:1 1 40%}
+/* wishlist */
+.wl{list-style:none;margin-top:36px;border-top:1px solid var(--tinta)}
+.wl li{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--linea)}
+.wl b{display:block;font:400 22px/1.15 var(--serif)}
+.wl small{font-size:13px;color:var(--gris)}
+.wl a{font:500 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--tinta);padding:9px 12px;white-space:nowrap;transition:.25s}
+.wl a:hover{background:var(--tinta);color:var(--papel)}
+
+/* rsvp */
+.form{margin-top:36px}
+.form label{display:block;font:500 9.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gris);margin:26px 0 12px}
+.form input,.form textarea{width:100%;border:none;border-bottom:1px solid var(--tinta);background:transparent;font:400 22px var(--serif);color:var(--tinta);padding:6px 0;outline:none;border-radius:0}
+.form textarea{resize:none;height:62px}
+.seg{display:flex;border:1px solid var(--tinta)}
+.seg button{flex:1;background:none;border:none;border-left:1px solid var(--tinta);font:400 14px var(--sans);padding:13px 6px;cursor:pointer;color:var(--tinta)}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--tinta);color:var(--papel)}
+.form .btn{margin-top:36px}
+#para-quien{display:none;font:italic 400 20px var(--serif);margin-top:18px}
+#para-quien.on{display:block}
+.oculto{display:none}
+
+/* cierre */
+.cierre{padding-bottom:40px}
+.cierre .foto{aspect-ratio:3/4;margin:0 -28px}
+.cierre .fin{font:400 clamp(64px,20vw,92px)/.9 var(--serif);letter-spacing:-.035em;margin-top:30px}
+.cierre .fin em{font-style:italic;color:var(--violeta)}
+.cierre .bajo{padding:26px 0 0}
+.firma{background:var(--tinta);color:#A9A7A2;text-align:center;padding:40px 26px 48px;font-size:13px}
+.firma b{display:block;font:italic 400 27px var(--serif);color:var(--papel);margin-bottom:6px;font-weight:400}
+.firma a{display:inline-block;margin-top:20px;color:var(--papel);font:500 10.5px var(--sans);letter-spacing:.26em;text-decoration:none;border-bottom:1px solid var(--papel);padding-bottom:5px}
+
+#musica{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--tinta);background:var(--papel);color:var(--tinta);cursor:pointer;display:none;align-items:center;justify-content:center}
+#musica.show{display:flex}
+#musica .eq{display:none;gap:3px;align-items:flex-end;height:14px}
+#musica.on .eq{display:flex}#musica.on .nota{display:none}
+.eq i{width:2px;height:4px;background:currentColor;animation:eq .9s infinite ease-in-out}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:14px}}
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:var(--tinta);color:var(--papel);padding:10px 18px;font-size:13px;opacity:0;transition:.3s;z-index:90;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* acentos violeta */
+.cd{border-top-color:var(--violeta)}.tabla{border-top-color:var(--violeta)}.wl{border-top-color:var(--violeta)}
+.btn{background:var(--violeta)}.seg{border-color:var(--violeta)}.seg button{border-left-color:var(--violeta)}.seg button.on{background:var(--violeta)}
+.firma{background:#3B2329}
+#apertura .nom{font-size:clamp(68px,21vw,96px)}
+
+/* ---- acentos manuscritos ---- */
+h2 em,.portada h1 em,.cierre .fin em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--violeta);letter-spacing:0;line-height:.6}
+h2 em{font-size:1.35em;display:inline-block;transform:translateY(.12em) rotate(-4deg);margin-left:.05em}
+.portada h1 em{display:block;font-size:.62em;margin:-4px 0 0 18%;transform:rotate(-5deg);line-height:1}
+.cierre .fin em{font-size:1.25em;display:inline-block;transform:translateY(.1em) rotate(-5deg)}
+.firma{position:relative}
+.esc{display:block;font-family:var(--script);color:var(--violeta);font-size:52px;line-height:1;transform:rotate(-5deg);margin:4px 0 -6px 2px}
+.esc.der{text-align:right;margin-right:6px}
+.k .esc{display:none}
+#apertura .scr{display:block;font-family:var(--script);font-size:clamp(44px,13vw,62px);color:#FFE6EC;transform:rotate(-6deg);margin:-14px 0 6px 30%;text-shadow:0 2px 18px rgba(120,40,70,.55);line-height:1}
+.cita::before{content:"para vos";display:block;font-family:var(--script);font-style:normal;font-size:50px;color:var(--violeta);transform:rotate(-5deg);margin:0 0 6px -4px;line-height:1}
+.fecha-xl{position:relative}
+.fecha-xl::after{content:"mi gran noche";position:absolute;right:-4px;bottom:-34px;font-family:var(--script);font-size:46px;color:var(--violeta);transform:rotate(-6deg);letter-spacing:0}
+.evento .tabla{margin-top:56px}
+.portada{position:relative}.rama{position:absolute;top:0;right:-6px;width:min(62vw,280px);pointer-events:none;opacity:.95}
+#apertura .txt{top:auto;bottom:max(7svh,40px);transform:none}
+#apertura .nom{font-size:clamp(110px,36vw,170px)!important;line-height:.8}
+#apertura .scr{font-size:clamp(56px,17vw,80px);margin:-18px 0 4px 34%}
+#apertura .puerta img{object-position:50% 30%}
+#apertura .puerta::after{background:linear-gradient(180deg,rgba(70,25,40,0) 0%,rgba(70,25,40,0) 45%,rgba(70,25,40,.55) 78%,rgba(60,20,35,.75))}
+.cierre .foto img{object-position:42% 50%}
+/* ---- glitter ---- */
+#glitter{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 </style>
 </head>
-<body class="cerrada">
-<div class="fondo" aria-hidden="true"></div>
-<div class="velo" aria-hidden="true"></div>
-<div class="rayos" aria-hidden="true"></div>
-<canvas id="magia" aria-hidden="true"></canvas>
-<div id="decos" aria-hidden="true"></div>
+<body class="locked">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="gOro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3CF"/><stop offset=".45" stop-color="#F4D58D"/><stop offset="1" stop-color="#C49A42"/></linearGradient>
-    <symbol id="corona" viewBox="0 0 120 80">
-      <path d="M10 66 L4 18 L32 42 L60 6 L88 42 L116 18 L110 66 Z" fill="url(#gOro)" stroke="#FFF3CF" stroke-width="1.5" stroke-linejoin="round"/>
-      <rect x="10" y="64" width="100" height="10" rx="3" fill="url(#gOro)" stroke="#FFF3CF" stroke-width="1.2"/>
-      <circle class="gema" cx="60" cy="40" r="7" fill="#F7B58F" stroke="#fff" stroke-width="1"/>
-      <circle class="gema" cx="32" cy="52" r="4.5" fill="#DDE3EA" stroke="#fff" stroke-width="1" style="animation-delay:.5s"/>
-      <circle class="gema" cx="88" cy="52" r="4.5" fill="#DDE3EA" stroke="#fff" stroke-width="1" style="animation-delay:.9s"/>
-      <circle cx="4" cy="16" r="4" fill="#FFF3CF"/><circle cx="60" cy="5" r="4.5" fill="#FFF3CF"/><circle cx="116" cy="16" r="4" fill="#FFF3CF"/>
-    </symbol>
-  </defs>
-</svg>
-
-<!-- Entrada -->
-<div id="entrada">
-  <p class="e-kick" id="e-kick">Tenés una invitación encantada de</p>
-  <p class="e-nom oro" style="font-size:min(6rem,25vw)">Zoe Aylin</p>
-  <div style="position:relative;margin:8px auto 22px;width:150px">
-    <img class="corona" src="../images/zoe15/corona.webp" alt="" style="width:120px">
-    <img src="../images/zoe15/mar1.webp" alt="" style="position:absolute;width:44px;left:-28px;top:-10px;animation:flota 2.6s ease-in-out infinite">
-    <img src="../images/zoe15/mar2.webp" alt="" style="position:absolute;width:36px;right:-24px;top:22px;animation:flota 3s ease-in-out infinite .6s">
+<div id="apertura">
+  <div class="puerta izq"><img src="../images/zoe15/entrada.jpg" alt=""></div>
+  <div class="puerta der"><img src="../images/zoe15/entrada.jpg" alt=""></div>
+  <div class="txt">
+    <p class="nom" id="ap-ini"></p>
+    <span class="scr">mis 15</span>
+    <p class="para" id="ap-para"></p>
+    <button id="abrir"><span>ABRIR INVITACIÓN</span></button>
   </div>
-  <button class="btn" id="abrir">Entrar al bosque 🦋</button>
-  <p class="e-pista">con música 🎶</p>
 </div>
 
 <main>
-  <!-- Portada -->
+  <section class="portada">
+    <svg class="rama" viewBox="0 0 270 140" aria-hidden="true"><path d="M262 6 C220 30 190 40 150 70 C120 92 92 98 60 120 M190 42 C196 66 192 84 180 104 M128 84 C120 104 104 116 86 122" stroke="#5E4047" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="158.0" cy="70.6" rx="7.2" ry="5.5" transform="rotate(4 158.0 70.6)" fill="#F0BCC8"/><ellipse cx="152.3" cy="77.7" rx="7.2" ry="5.5" transform="rotate(74 152.3 77.7)" fill="#F0BCC8"/><ellipse cx="143.0" cy="73.9" rx="7.2" ry="5.5" transform="rotate(151 143.0 73.9)" fill="#F0BCC8"/><ellipse cx="143.7" cy="65.0" rx="7.2" ry="5.5" transform="rotate(219 143.7 65.0)" fill="#F0BCC8"/><ellipse cx="152.6" cy="62.4" rx="7.2" ry="5.5" transform="rotate(289 152.6 62.4)" fill="#F0BCC8"/><circle cx="150" cy="70" r="2.9" fill="#B86A80"/><ellipse cx="186.8" cy="104.8" rx="6.1" ry="4.6" transform="rotate(7 186.8 104.8)" fill="#F6D3DB"/><ellipse cx="180.3" cy="110.8" rx="6.1" ry="4.6" transform="rotate(88 180.3 110.8)" fill="#F6D3DB"/><ellipse cx="173.7" cy="106.6" rx="6.1" ry="4.6" transform="rotate(158 173.7 106.6)" fill="#F6D3DB"/><ellipse cx="175.5" cy="98.8" rx="6.1" ry="4.6" transform="rotate(229 175.5 98.8)" fill="#F6D3DB"/><ellipse cx="182.5" cy="97.7" rx="6.1" ry="4.6" transform="rotate(292 182.5 97.7)" fill="#F6D3DB"/><circle cx="180" cy="104" r="2.4" fill="#B86A80"/><ellipse cx="93.3" cy="123.2" rx="6.6" ry="5.0" transform="rotate(9 93.3 123.2)" fill="#E7A3B4"/><ellipse cx="87.7" cy="129.2" rx="6.6" ry="5.0" transform="rotate(77 87.7 129.2)" fill="#E7A3B4"/><ellipse cx="79.8" cy="126.1" rx="6.6" ry="5.0" transform="rotate(147 79.8 126.1)" fill="#E7A3B4"/><ellipse cx="80.1" cy="117.4" rx="6.6" ry="5.0" transform="rotate(218 80.1 117.4)" fill="#E7A3B4"/><ellipse cx="88.7" cy="115.1" rx="6.6" ry="5.0" transform="rotate(292 88.7 115.1)" fill="#E7A3B4"/><circle cx="86" cy="122" r="2.6" fill="#B86A80"/><ellipse cx="66.0" cy="121.7" rx="5.5" ry="4.2" transform="rotate(16 66.0 121.7)" fill="#F6D3DB"/><ellipse cx="60.4" cy="126.2" rx="5.5" ry="4.2" transform="rotate(86 60.4 126.2)" fill="#F6D3DB"/><ellipse cx="54.3" cy="122.3" rx="5.5" ry="4.2" transform="rotate(158 54.3 122.3)" fill="#F6D3DB"/><ellipse cx="56.0" cy="115.3" rx="5.5" ry="4.2" transform="rotate(230 56.0 115.3)" fill="#F6D3DB"/><ellipse cx="62.3" cy="114.2" rx="5.5" ry="4.2" transform="rotate(291 62.3 114.2)" fill="#F6D3DB"/><circle cx="60" cy="120" r="2.2" fill="#B86A80"/><ellipse cx="221.4" cy="34.7" rx="6.6" ry="5.0" transform="rotate(5 221.4 34.7)" fill="#F3C6D1"/><ellipse cx="214.9" cy="41.4" rx="6.6" ry="5.0" transform="rotate(83 214.9 41.4)" fill="#F3C6D1"/><ellipse cx="207.2" cy="37.0" rx="6.6" ry="5.0" transform="rotate(157 207.2 37.0)" fill="#F3C6D1"/><ellipse cx="209.3" cy="28.2" rx="6.6" ry="5.0" transform="rotate(231 209.3 28.2)" fill="#F3C6D1"/><ellipse cx="218.1" cy="27.8" rx="6.6" ry="5.0" transform="rotate(303 218.1 27.8)" fill="#F3C6D1"/><circle cx="214" cy="34" r="2.6" fill="#B86A80"/><ellipse cx="123.6" cy="92.1" rx="5.0" ry="3.8" transform="rotate(1 123.6 92.1)" fill="#FBE5EA"/><ellipse cx="118.7" cy="97.5" rx="5.0" ry="3.8" transform="rotate(82 118.7 97.5)" fill="#FBE5EA"/><ellipse cx="112.9" cy="94.3" rx="5.0" ry="3.8" transform="rotate(156 112.9 94.3)" fill="#FBE5EA"/><ellipse cx="114.0" cy="88.1" rx="5.0" ry="3.8" transform="rotate(225 114.0 88.1)" fill="#FBE5EA"/><ellipse cx="120.0" cy="86.8" rx="5.0" ry="3.8" transform="rotate(291 120.0 86.8)" fill="#FBE5EA"/><circle cx="118" cy="92" r="2.0" fill="#B86A80"/><ellipse cx="246.1" cy="18.9" rx="5.5" ry="4.2" transform="rotate(8 246.1 18.9)" fill="#F0BCC8"/><ellipse cx="241.8" cy="23.9" rx="5.5" ry="4.2" transform="rotate(74 241.8 23.9)" fill="#F0BCC8"/><ellipse cx="234.2" cy="20.1" rx="5.5" ry="4.2" transform="rotate(160 234.2 20.1)" fill="#F0BCC8"/><ellipse cx="236.1" cy="13.2" rx="5.5" ry="4.2" transform="rotate(231 236.1 13.2)" fill="#F0BCC8"/><ellipse cx="242.9" cy="12.5" rx="5.5" ry="4.2" transform="rotate(297 242.9 12.5)" fill="#F0BCC8"/><circle cx="240" cy="18" r="2.2" fill="#B86A80"/></svg>
+    <p class="k"><span>Mis 15 años</span><b id="p-anio"></b></p>
+    <h1><span id="n-1"></span><em>mis quince</em></h1>
+    <div class="foto"><img id="foto-portada" alt=""></div>
+    <div class="bajo"><span id="p-fecha"></span><span id="p-lugar"></span></div>
+  </section>
+
+  <section class="cuenta">
+    <p class="k rv"><span>01 — Cuenta regresiva</span><b>Faltan</b></p>
+    <div class="cd rv"><div><b id="cd-d">000</b><small>DÍAS</small></div><div><b id="cd-h">00</b><small>HS</small></div><div><b id="cd-m">00</b><small>MIN</small></div><div><b id="cd-s">00</b><small>SEG</small></div></div>
+    <a class="link rv" id="agendar" target="_blank" rel="noopener">Agendar la fecha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  </section>
+
+  <section class="historia">
+    <p class="k rv"><span>02 — Para vos</span></p>
+    <p class="cita rv" id="cita"></p>
+    <p class="txt rv" id="historia-texto"></p>
+  </section>
+
+  <section class="evento">
+    <p class="k rv"><span>03 — La celebración</span></p>
+    <div class="fecha-xl rv" id="fecha-xl"></div>
+    <div class="tabla" id="eventos"></div>
+  </section>
+
+
   <section>
-    <div class="wrap">
-      <img class="corona rv" src="../images/zoe15/corona.webp" alt="" style="width:84px;margin-bottom:6px">
-      <p class="p-mis rv plata">Mis XV</p>
-      <h1 class="p-nom dos oro rv">Zoe<br>Aylin</h1>
-      <p class="p-fecha rv">19 · 12 · 2026</p>
-      <button class="bajar" id="bajar">Seguí a las mariposas<span>↓</span></button>
+    <p class="k rv"><span>04 — Dress code</span></p>
+    <h2 class="rv" id="dress-titulo"></h2>
+    <div class="tonos rv" id="tonos"></div>
+    <p class="txt rv" id="dress-texto"></p>
+  </section>
+
+
+  <section class="regalos">
+    <p class="k rv"><span>05 — Regalos</span></p>
+    <h2 class="rv">Lluvia <em>de sobres</em></h2>
+    <p class="txt rv">Tu presencia es mi mejor regalo. Si además querés hacerme un regalo, habrá un buzón en la fiesta o te dejo mis datos.</p>
+    <button class="link rv" id="ver-datos">Ver datos bancarios</button>
+    <div class="datos" id="datos">
+      <div class="f"><div><small>ALIAS</small><span id="d-alias"></span></div><button class="copiar" data-c="d-alias">COPIAR</button></div>
+      <div class="f"><div><small>TITULAR</small><span id="d-titular"></span></div></div>
     </div>
   </section>
 
-  <!-- Frase 1 -->
-  <section style="min-height:75svh">
-    <div class="wrap" style="padding:34px 18px;border-radius:30px;background:radial-gradient(closest-side,rgba(4,14,9,.72),rgba(4,14,9,.4) 70%,transparent)">
-      <img src="../images/zoe15/destellos-oro.webp" alt="" class="titila rv" style="width:70px;--d:2.2s">
-      <p class="frase rv" id="frase1"></p>
-    </div>
-  </section>
 
-  <!-- Cuenta regresiva -->
-  <section>
-    <div class="wrap vidrio rv">
-      <img class="esq a titila" src="../images/zoe15/destellos-oro.webp" alt="" style="--d:2.6s;width:96px;top:-40px;right:-26px">
-      <img class="esq b" src="../images/zoe15/mar2.webp" alt="" style="width:54px;bottom:-22px;left:-14px;animation:flota 3s ease-in-out infinite">
-      <p class="kick">Falta muy poco</p>
-      <h2>Para la noche <em>encantada</em></h2>
-      <div class="reloj" aria-live="polite">
-        <div class="orbe" style="--d:2.2s"><b id="cd-d">00</b><small>Días</small></div>
-        <div class="orbe" style="--d:2.6s"><b id="cd-h">00</b><small>Horas</small></div>
-        <div class="orbe" style="--d:2.4s"><b id="cd-m">00</b><small>Min</small></div>
-        <div class="orbe" style="--d:2.8s"><b id="cd-s">00</b><small>Seg</small></div>
+
+  <section id="confirmar">
+    <p class="k rv"><span>06 — Confirmación</span><b id="rsvp-limite"></b></p>
+    <h2 class="rv">¿Venís? <em>te espero</em></h2>
+    <p id="para-quien"></p>
+    <div class="form">
+      <label>Asistencia</label>
+      <div class="seg" data-g="asiste"><button class="on" data-v="si">Sí, voy</button><button data-v="no">No puedo</button></div>
+      <div id="si-va">
+        <label>Menú</label>
+        <div class="seg" data-g="menu"><button class="on" data-v="Clásico">Clásico</button><button data-v="Vegetariano">Veggie</button><button data-v="Sin TACC">Sin TACC</button></div>
       </div>
-      <a class="btn lila" id="agendar" target="_blank" rel="noopener" style="margin-top:24px">Agendar la fecha</a>
-      <a class="aviso-conf chico" href="#f-rsvp"><small>Confirmá tu asistencia hasta el</small><b>Jueves 17/12 ↓</b></a>
+      <label for="f-nombre">Nombre y apellido</label>
+      <input id="f-nombre" autocomplete="name">
+      <label for="f-msg">Un mensajito para mí</label>
+      <textarea id="f-msg" placeholder="(opcional)"></textarea>
+      <button class="btn" id="enviar">Confirmar por WhatsApp</button>
     </div>
   </section>
 
-  <!-- Lugares -->
-  <section>
-    <div class="wrap vidrio rv">
-      <img class="esq a titila" src="../images/zoe15/destellos-oro.webp" alt="" style="--d:2.2s">
-      <h2>¿Dónde y <em>cuándo?</em></h2>
-      <p class="l-gran oro">19 · 12 · 26</p>
-      <p class="txt" id="l-fecha"></p>
-      <p class="txt" style="margin-top:6px;font-weight:600">⏰ Se ruega puntualidad</p>
-      <div class="lugares" id="lugares"></div>
-    </div>
+  <section class="cierre">
+    <div class="foto rv"><img id="foto-cierre" alt=""></div>
+    <p class="fin rv">Te <em>espero.</em></p>
+    <div class="bajo"><span id="c-ini"></span><span id="c-fecha"></span></div>
   </section>
 
-  <!-- Tira de fotos -->
-  <section>
-    <div class="wrap">
-      <p class="kick rv">Mi historia</p>
-      <h2 class="rv">Crecí <em>con ustedes</em></h2>
-      <div class="tira rv" id="tira"></div>
-      <p class="txt rv" style="margin-top:14px;font-size:.85rem">Tocá una foto para verla grande</p>
-    </div>
-  </section>
-
-  <!-- Dress code -->
-  <section>
-    <div class="wrap vidrio rv">
-      <img src="../images/zoe15/mar1.webp" alt="" style="width:86px;margin:-70px auto 8px;display:block;filter:drop-shadow(0 0 16px rgba(244,213,141,.8));animation:flota 3s ease-in-out infinite">
-      <p class="kick">Dress code</p>
-      <p class="txt">Tu look más lindo y cómodo, ¡listo para bailar toda la noche! 🦋</p>
-    </div>
-  </section>
-
-  <!-- Trivia -->
-  <section>
-    <div class="wrap vidrio rv">
-      <img class="esq a titila" src="../images/zoe15/destellos-oro.webp" alt="" style="--d:2.4s">
-      <p class="kick">Trivia</p>
-      <h2>¿Cuánto <em>me conocés?</em></h2>
-      <div id="trivia"></div>
-    </div>
-  </section>
-
-  <!-- Playlist -->
-  <section style="min-height:80svh">
-    <div class="wrap vidrio rv">
-      <img class="esq a" src="../images/zoe15/mar2.webp" alt="" style="width:52px;top:-22px;right:-8px;animation:flota 3s ease-in-out infinite">
-      <p class="kick">Música</p>
-      <h2>Hagamos una playlist <em>en equipo</em></h2>
-      <p class="txt">Sumá esa canción que no puede faltar en mi fiesta 🎶</p>
-      <a class="btn" id="playlist" target="_blank" rel="noopener" style="margin-top:20px">Sumar mi canción 🎵</a>
-    </div>
-  </section>
-
-  <!-- Regalos -->
-  <section style="min-height:80svh">
-    <div class="wrap vidrio rv">
-      <img class="corona" src="../images/zoe15/corona.webp" alt="" style="width:130px;margin:-74px auto 10px">
-      <h2>Mesa de <em>regalos</em></h2>
-      <div class="duo">
-        <img src="../images/zoe15/regalo.webp" alt="Caja de regalo">
-        <p class="izq"><b>Tu presencia es el mejor regalo</b></p>
-        <p class="der">Pero si deseás sorprenderme con un detalle especial, será bien recibido con mucho cariño y gratitud 🤍</p>
-        <img class="s2" src="../images/zoe15/sobre.webp" alt="Sobre">
-      </div>
-      <div id="regalo-alias" hidden>
-        <button class="btn" id="ver-regalo" style="margin-top:20px">Ver alias 🎁</button>
-        <div class="datos-caja" id="caja-regalo"><small>Alias para regalo</small><p class="alias" id="g-alias"></p><p class="txt" id="g-tit" style="font-size:.9rem"></p>
-          <button class="btn lila" id="copiar" style="margin-top:12px">Copiar alias</button></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Álbum QR -->
-  <section style="min-height:80svh">
-    <div class="wrap vidrio rv">
-      <img class="esq a" src="../images/zoe15/mar2.webp" alt="" style="width:52px;top:-22px;right:-8px;animation:flota 3s ease-in-out infinite">
-      <p class="kick">Álbum de la noche</p>
-      <h2>Compartí <em>tus fotos</em></h2>
-      <p class="txt">Subí tus fotos y videos de la fiesta a mi álbum compartido. En las mesas vas a encontrar el código QR 📸</p>
-      <div class="botones"><a class="btn" id="album" target="_blank" rel="noopener">Subir mis fotos 📸</a><button class="btn lila" id="ver-qr">Ver QR</button></div>
-      <div class="qr-caja" id="qr-caja"><div class="qr-in"><img class="qr" src="../images/zoe15/qr-album.svg" alt="Código QR del álbum de fotos"><span class="qr-logo"><img src="../images/zoe15/mar1.webp" alt=""></span></div><p class="txt" style="font-size:.85rem;margin-top:10px">Escanealo con la cámara del celu 📷</p></div>
-    </div>
-  </section>
-
-  <!-- Confirmación con menú -->
-  <section>
-    <div class="wrap vidrio rv">
-      <img class="esq a titila" src="../images/zoe15/destellos-oro.webp" alt="" style="--d:2.3s">
-      <p class="kick">Confirmá tu asistencia</p>
-      <h2>¿Venís a mi <em>noche encantada?</em></h2>
-      <div class="aviso-conf"><small>Tenés tiempo hasta el</small><b>Jueves 17 de diciembre</b></div>
-      <form id="f-rsvp">
-        <div class="campo"><label for="r-nom">Nombre y apellido</label><input id="r-nom" required autocomplete="name"></div>
-        <div class="campo"><label>¿Venís?</label><div class="chips" id="r-asis"><button type="button" class="on" data-v="si">¡Sí, voy! 🦋</button><button type="button" data-v="no">No puedo</button></div></div>
-        <div id="r-si">
-          <div class="campo"><label for="r-cant">¿Cuántos son? (contándote)</label><select id="r-cant"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-        </div>
-        <button class="btn" type="submit" style="margin-top:22px;width:100%">Confirmar por WhatsApp</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Cierre -->
-  <section style="min-height:80svh">
-    <div class="wrap rv">
-      <img class="corona" src="../images/zoe15/corona.webp" alt="" style="width:90px">
-      <p class="frase" id="frase2" style="margin-top:14px"></p>
-      <p class="p-nom oro" style="font-size:min(5.4rem,22vw);margin-top:10px">Zoe Aylin</p>
-    </div>
-  </section>
+  <footer class="firma">
+    <b>¿Te gustó esta invitación?</b>
+    Diseñamos la tuya y la compartís con un link.
+    <br><a id="quiero" target="_blank" rel="noopener">QUIERO UNA ASÍ</a>
+    <a class="ver-mas-celebra" href="https://celebrainvitaciones.com/catalogo" target="_blank" rel="noopener" style="display:block;margin:14px auto 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;color:inherit;opacity:.8;width:max-content">Ver más diseños</a>
+  </footer>
 </main>
 
-<footer class="cmini">
-  <a class="cm-marca" href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Hecha con 🤍 por <b>Celebra Invitaciones</b></a>
-  <div class="cf-redes">
-    <a href="https://wa.me/5491136218114" target="_blank" rel="noopener" aria-label="WhatsApp Celebra Invitaciones"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.11-1.34A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z"/></svg></a>
-    <a href="https://www.instagram.com/celebrainvitacioness/" target="_blank" rel="noopener" aria-label="Instagram Celebra Invitaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
-    <a href="https://www.facebook.com/celebrainvitacioness/" target="_blank" rel="noopener" aria-label="Facebook Celebra Invitaciones"><svg viewBox="0 0 24 24" fill="none"><path d="M14 8H16V5H14C12 5 10.5 6.5 10.5 8.5V11H8.5V14H10.5V20H13.5V14H15.5L16 11H13.5V9C13.5 8.4 13.9 8 14 8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a>
-    <a href="https://celebrainvitaciones.com/" target="_blank" rel="noopener" aria-label="Sitio de Celebra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z"/></svg></a>
-  </div>
-</footer>
-
-<div id="zoom" role="dialog" aria-label="Foto ampliada"></div>
-<div class="toast" id="toast"></div>
-<button id="musica" aria-label="Pausar o reanudar la música"><img src="../images/zoe15/mar1.webp" alt=""></button>
-<audio id="audio" loop preload="none"></audio>
+<div id="lb"><img id="lb-img" alt=""><button id="lb-x" aria-label="Cerrar">×</button></div>
+<button id="musica" aria-label="Música"><svg class="nota" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 18.5a2.5 2.5 0 11-2-2.45V5l11-2v12.5a2.5 2.5 0 11-2-2.45V6.4l-7 1.3z"/></svg><span class="eq"><i></i><i></i><i></i><i></i></span></button>
+<div id="toast"></div>
+<audio id="audio" loop preload="auto"></audio>
 
 <script>
-/* ============ Datos de la invitación ============ */
-const C = {
-  nombre: "Zoe Aylin", corto: "Zoe",
-  fechaISO: "2026-12-19T18:30:00-03:00", fechaLarga: "Sábado 19 de diciembre de 2026",
-  lugares: [
-    { tipo: "Ceremonia religiosa", hora: "18:30 hs", nombre: "Iglesia San Antonio de Padua", dir: "San Antonio de los Cobres, Salta", mapa: "" },
-    { tipo: "Recepción", hora: "20:30 hs", nombre: "Complejo Municipal SAC", dir: "", mapa: "" }
+/* ======================================================
+   CONFIG — todo lo editable de la invitación está acá.
+   Tip: agregá ?invitado=Familia%20Pérez al link y la
+   invitación sale con el nombre de cada invitado.
+   ====================================================== */
+const CONFIG = {
+  nombre: "Zoe",
+  fechaISO: "2027-01-16T21:30:00-03:00",
+  dia: "16", mes: "01", anio: "2027",
+  fechaLarga: "Sábado 16 de enero",
+  ciudad: "Tucumán",
+  fotoPortada: "../images/zoe15/entrada.jpg",
+  fotoEntrada: "../images/zoe15/entrada.jpg",
+  fotoCierre: "../images/zoe15/foto.jpg",
+  cita: "“Los momentos de la vida merecen ser compartidos. Gracias por celebrar mis 15 años.”",
+  historiaTexto: "Quince años de recuerdos, de risas y de gente que quiero. Te espero para celebrar el comienzo de esta nueva etapa.",
+  eventos: [
+    { hora: "21:30", tag: "La fiesta", titulo: "Salón La Francisco", texto: "De 21:30 a 05:30 hs", mapa: "https://maps.app.goo.gl/3NZaxzpSyCn4xXbw7" }
   ],
-  frase1: "<span class='f1'>Los sueños tienen<br>momentos especiales,</span><span class='f2 oro'>y este es uno de ellos</span><span class='f3'>Me encantaría que formes parte de él.</span>",
-  frase2: "Me hará muy feliz contar con tu compañía<br>en este día tan especial.",
-  fotos: [ { src: "../images/zoe15/foto-bebe.webp", full: "../images/zoe15/foto-bebe-full.webp", texto: "De bebé" }, { src: "../images/zoe15/foto-creciendo.webp", full: "../images/zoe15/foto-creciendo-full.webp", texto: "Creciendo" }, { src: "../images/zoe15/foto-hoy.webp", full: "../images/zoe15/foto-hoy-full.webp", texto: "Hoy" } ],
-  fraseFotos: "De mis primeros pasos a mis 15 🦋",
-  album: "https://photos.app.goo.gl/j5h3q2Dut6uNbjP49",
-  playlist: "https://open.spotify.com/playlist/6pwto3WT3SkoiDjVbBxla8",
-  confirmarAntes: "Confirmá antes del 17 de diciembre 🦋",
-  menus: ["Clásico", "Vegetariano", "Vegano", "Sin TACC"],
-  aliasRegalo: "", titularRegalo: "",
-  whatsappNumero: "5493875865524",
-  cancion: "../images/zoe15/cancion2.mp3",
-  trivia: [
-    { p: "¿Cuáles son mis colores favoritos?", o: ["Rosa y blanco", "Negro y rojo vino", "Azul y gris", "Violeta y negro"], ok: 1 },
-    { p: "¿Cuál es mi comida favorita?", o: ["Milanesa con puré", "Pizza", "Pastel de papa", "Empanadas"], ok: 2 },
-    { p: "¿Qué artista podría escuchar mil veces?", o: ["Milo J", "Los Kjarkas", "Duki", "Paulo Londra"], ok: 1 },
-    { p: "¿Qué frase digo constantemente?", o: ["No sé", "Ya fue", "Te juro", "Literalmente"], ok: 1 },
-    { p: "¿Qué materia del colegio me gusta más?", o: ["Historia", "Arte", "Geografía", "Literatura"], ok: 2 }
-  ]
+  itinerario: [],
+  dressTitulo: "Elegante, <em>el rosa es mío</em>",
+  dressTexto: "Vení elegante, como te sientas más lindo o linda. El rosa, solo para la quinceañera 🌸",
+  tonos: ["#3B2329", "#8C4A5E", "#B86A80", "#E3A9B7", "#F6DCE2"],
+  alias: "Zoemorena.lopez",
+  cbu: "",
+  titular: "Lorena Elizabeth Páez",
+  wishlist: [],
+  rsvpLimite: "Antes del 9/1",
+  audioUrl: "../images/zoe15/cancion.mp3",
+  whatsappNumero: "5493816378035",
+  celebraWhatsapp: "5491136218114"
 };
-{
-const $ = id => document.getElementById(id);
-const wa = t => 'https://wa.me/' + C.whatsappNumero + '?text=' + encodeURIComponent(t);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* datos */
-$('frase1').innerHTML = C.frase1; $('frase2').innerHTML = C.frase2;
-$('l-fecha').textContent = C.fechaLarga;
-$('lugares').innerHTML = C.lugares.map((l, i) => (i ? '<div class="sep">✦</div>' : '') + `<div class="lugar"><span class="hora">${l.tipo.toUpperCase()}</span><p class="hh oro">${l.hora}</p><p class="dato">${l.nombre}${l.dir ? `<small>${l.dir}</small>` : ''}</p></div>`).join('');
-$('playlist').href = C.playlist; $('album').href = C.album;
-$('ver-qr').onclick = () => { const on = $('qr-caja').classList.toggle('on'); $('ver-qr').textContent = on ? 'Ocultar QR' : 'Ver QR'; };
-if (C.aliasRegalo) { $('regalo-alias').hidden = false; $('g-alias').textContent = C.aliasRegalo; $('g-tit').textContent = C.titularRegalo ? 'Titular: ' + C.titularRegalo : ''; }
-if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
-const para = new URLSearchParams(location.search).get('para');
-if (para) $('e-kick').textContent = para + ', tenés una invitación encantada de';
+(function(){
+  const C = CONFIG, $ = id => document.getElementById(id);
+  const wa = (n, t) => 'https://wa.me/' + n + '?text=' + encodeURIComponent(t);
+  const pareja = C.nombre, pad = (n, l) => String(n).padStart(l || 2, '0');
+  const flecha = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M8 7h9v9"/></svg>';
 
-/* mariposas, destellos y pétalos */
-const deco = $('decos');
-[[6,12,60,2.4],[80,22,64,3],[10,58,50,2.6],[86,66,48,2.2],[44,88,42,3.2]].forEach(([x,y,w,d]) => {
-  const i = new Image(); i.src = '../images/zoe15/destellos-oro.webp'; i.alt = ''; i.className = 'deco titila';
-  i.style.cssText = `left:${x}%;top:${y}%;width:${w}px;--d:${d}s`; deco.appendChild(i);
-});
-[[60,26,0,1],[46,34,-9,2],[30,30,-17,3],[50,38,-25,1],[38,32,-5,2]].forEach(([w,t,dl,c]) => {
-  const v = document.createElement('div'); v.className = 'vuela';
-  v.style.cssText = `--w:${w}px;--t:${t}s;--dl:${dl}s`; v.innerHTML = `<img src="../images/zoe15/mar${c}.webp" alt="">`; deco.appendChild(v);
-});
-[[8,90,24,0,40],[60,110,30,-12,-60],[30,80,28,-20,30]].forEach(([x,w,t,dl,dx]) => {
-  const p = new Image(); p.src = '../images/zoe15/petalos.webp'; p.alt = ''; p.className = 'petalos';
-  p.style.cssText = `left:${x}%;--w:${w}px;--t:${t}s;--dl:${dl}s;--dx:${dx}px`; deco.appendChild(p);
-});
-
-[[ -6,8,190,9,30],[62,52,170,11,-26],[4,78,150,10,24]].forEach(([x,y,w,t,dx]) => {
-  const e = new Image(); e.src = '../images/zoe15/estela.webp'; e.alt = ''; e.className = 'estela';
-  e.style.cssText = `left:${x}%;top:${y}%;--w:${w}px;--t:${t}s;--dx:${dx}px`; deco.appendChild(e);
-});
-/* luciérnagas doradas y plateadas */
-const cv = $('magia'), ctx = cv.getContext('2d'); let W, H, dpr, luces = [];
-function crear() {
-  dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
-  cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
-  luces = Array.from({ length: Math.round(innerWidth * innerHeight / 9000) }, () => ({
-    x: Math.random() * W, y: Math.random() * H, r: (1 + Math.random() * 2.2) * dpr,
-    vx: (Math.random() - .5) * .25 * dpr, vy: (-.15 - Math.random() * .35) * dpr,
-    f: .6 + Math.random() * 1.6, fase: Math.random() * 6.28, c: Math.random() < .55 ? '255,226,150' : (Math.random() < .5 ? '247,181,143' : '225,232,240')
-  }));
-}
-function dibujar(t) {
-  ctx.clearRect(0, 0, W, H);
-  luces.forEach(l => {
-    if (!reduce) { l.x += l.vx + Math.sin(t / 1500 + l.fase) * .2; l.y += l.vy; if (l.y < -10) { l.y = H + 10; l.x = Math.random() * W; } }
-    const a = .35 + .65 * Math.abs(Math.sin(t / 1000 * l.f + l.fase));
-    const g = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 5);
-    g.addColorStop(0, `rgba(${l.c},${a})`); g.addColorStop(1, `rgba(${l.c},0)`);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(l.x, l.y, l.r * 5, 0, 6.283); ctx.fill();
-  });
-  requestAnimationFrame(dibujar);
-}
-crear(); addEventListener('resize', crear); requestAnimationFrame(dibujar);
-
-/* polvo dorado al tocar */
-function polvo(x, y, n = 26) {
-  for (let i = 0; i < n; i++) {
-    const s = document.createElement('span'); const a = Math.random() * 6.28, d = 40 + Math.random() * 110;
-    const col = ['#FFE7A0', '#F7B58F', '#E4E8EE'][i % 3];
-    s.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${3 + Math.random() * 5}px;height:${3 + Math.random() * 5}px;border-radius:50%;z-index:80;pointer-events:none;background:${col};box-shadow:0 0 10px ${col};transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s ease;`;
-    document.body.appendChild(s);
-    requestAnimationFrame(() => { s.style.transform = `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`; s.style.opacity = '0'; });
-    setTimeout(() => s.remove(), 950);
+  /* --- invitado personalizado --- */
+  const invitado = (new URLSearchParams(location.search).get('invitado') || '').trim().slice(0, 60);
+  if (invitado){
+    $('ap-para').textContent = 'Para ' + invitado;
+    $('para-quien').textContent = 'Esta invitación es para ' + invitado + '.'; $('para-quien').classList.add('on');
+    $('f-nombre').value = invitado;
   }
-}
-document.addEventListener('pointerdown', e => { if (!reduce) polvo(e.clientX, e.clientY, 10); });
 
-/* bajar: una mariposa te guía */
-$('bajar').onclick = () => {
-  const r = $('bajar').getBoundingClientRect(), sig = document.querySelectorAll('main section')[1];
-  polvo(r.left + r.width / 2, r.top + r.height / 2, 30);
-  if (!reduce) { const d = new Image(); d.src = '../images/zoe15/mar1.webp'; d.alt = '';
-    d.style.cssText = `position:fixed;left:${r.left + r.width / 2 - 35}px;top:${r.top - 20}px;width:70px;z-index:80;pointer-events:none;filter:drop-shadow(0 0 14px #FFE7A0);transition:transform 1.2s cubic-bezier(.5,0,.3,1),opacity 1.2s ease;`;
-    document.body.appendChild(d); requestAnimationFrame(() => { d.style.transform = `translate(60px,${innerHeight - r.top + 40}px) rotate(160deg) scale(1.4)`; d.style.opacity = '.2'; });
-    setTimeout(() => d.remove(), 1300); }
-  setTimeout(() => sig.scrollIntoView({ behavior: 'smooth' }), reduce ? 0 : 280);
-};
-$('abrir').onclick = e => {
-  polvo(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 46);
-  setTimeout(() => { $('entrada').classList.add('fin'); document.body.classList.remove('cerrada'); }, 350);
-  if (C.cancion) $('audio').play().catch(() => {});
-};
-$('musica').onclick = () => { const a = $('audio'); a.paused ? a.play() : a.pause(); $('musica').classList.toggle('pausa', a.paused); };
+  /* --- textos --- */
+  $('ap-ini').textContent = C.nombre;
+  $('n-1').textContent = C.nombre;
+  $('p-anio').textContent = C.anio; $('p-fecha').textContent = C.dia + '.' + C.mes + '.' + C.anio.slice(2); $('p-lugar').textContent = C.ciudad.toUpperCase();
+  $('foto-portada').src = C.fotoPortada; document.querySelectorAll('#apertura .puerta img').forEach(i => i.src = C.fotoEntrada); $('foto-cierre').src = C.fotoCierre;
+  $('cita').textContent = C.cita; $('historia-texto').textContent = C.historiaTexto;
+  $('fecha-xl').innerHTML = '<span>' + C.dia + '</span><i>/</i><span>' + C.mes + '</span><i>/</i><span>' + C.anio.slice(2) + '</span>';
+  $('dress-titulo').innerHTML = C.dressTitulo; $('dress-texto').textContent = C.dressTexto;
+  $('tonos').innerHTML = C.tonos.map(c => '<i style="background:' + c + '"></i>').join('');
+  $('d-alias').textContent = C.alias; $('d-titular').textContent = C.titular;
+  $('rsvp-limite').textContent = C.rsvpLimite;
+  $('c-ini').textContent = C.nombre + ' · Mis 15'; $('c-fecha').textContent = C.fechaLarga;
 
-/* cuenta regresiva */
-const meta = new Date(C.fechaISO).getTime(), p2 = n => String(n).padStart(2, '0');
-function tic() {
-  const d = Math.max(0, meta - Date.now()) / 1000;
-  const v = [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), Math.floor(d % 60)];
-  ['cd-d','cd-h','cd-m','cd-s'].forEach((id, i) => {
-    const el = $(id), t = p2(v[i]); if (el.textContent === t) return;
-    el.textContent = t; el.classList.remove('tic'); void el.offsetWidth; el.classList.add('tic');
-    if (!reduce) { const s = document.createElement('i'); s.className = 'chispa'; s.style.cssText = `left:${30 + Math.random() * 40}%;top:30%;--x:${(Math.random() - .5) * 30}px`; el.parentNode.appendChild(s); setTimeout(() => s.remove(), 1300); }
+  $('eventos').innerHTML = C.eventos.map(e => '<div class="fila rv"><span class="h">' + e.hora + '</span><div><p class="tag">' + e.tag + '</p><h3>' + e.titulo + '</h3><p>' + e.texto + '</p><a class="link" href="' + e.mapa + '" target="_blank" rel="noopener">Cómo llegar ' + flecha + '</a></div></div>').join('');
+
+
+  /* --- agendar --- */
+  const ini = new Date(C.fechaISO), fin = new Date(ini.getTime() + 11 * 3600e3);
+  const g = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  $('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Los 15 de ' + pareja) + '&dates=' + g(ini) + '/' + g(fin) + '&location=' + encodeURIComponent(C.eventos[0].titulo + ', ' + C.ciudad);
+
+  /* --- cuenta regresiva --- */
+  const meta = ini.getTime();
+  function tick(){
+    let d = Math.max(0, meta - Date.now()) / 1000;
+    $('cd-d').textContent = pad(Math.floor(d / 86400), 3); d %= 86400;
+    $('cd-h').textContent = pad(Math.floor(d / 3600)); d %= 3600;
+    $('cd-m').textContent = pad(Math.floor(d / 60)); $('cd-s').textContent = pad(Math.floor(d % 60));
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* --- música --- */
+  const audio = $('audio'), mus = $('musica');
+  if (C.audioUrl) audio.src = C.audioUrl;
+  const estado = () => mus.classList.toggle('on', !audio.paused);
+  audio.addEventListener('play', estado); audio.addEventListener('pause', estado);
+  mus.addEventListener('click', () => audio.paused ? audio.play().catch(()=>{}) : audio.pause());
+  let pausadaPorSalir = false;
+  document.addEventListener('visibilitychange', () => { if (document.hidden){ if (!audio.paused){ audio.pause(); pausadaPorSalir = true; } } else if (pausadaPorSalir){ pausadaPorSalir = false; audio.play().catch(()=>{}); } });
+
+  /* --- abrir --- */
+  $('abrir').addEventListener('click', () => {
+    if (C.audioUrl) audio.play().catch(()=>{});
+    $('apertura').classList.add('fin'); document.body.classList.remove('locked');
+    setTimeout(() => document.body.classList.add('abierta'), 300);
+    setTimeout(() => { mus.classList.add('show'); $('apertura').style.display = 'none'; }, 1700);
   });
-}
-tic(); setInterval(tic, 1000);
-const ini = new Date(C.fechaISO), g = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-$('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Los XV de ' + C.nombre + ' 🦋') + '&dates=' + g(ini) + '/' + g(new Date(ini.getTime() + 10.5 * 3600e3)) + '&location=' + encodeURIComponent(C.lugares.map(l => l.nombre).join(' / '));
 
-/* tira de fotos */
-const t = $('tira');
-t.innerHTML = `<h3>${C.corto} ✦ mis 15</h3>` + C.fotos.map((f, i) =>
-  `<button type="button" class="foto" data-src="${f.full || f.src}"><div class="img ${f.src ? '' : 'ph'}" ${f.src ? `style="background-image:url('${f.src}')"` : ''}></div><i>${f.texto}</i>${i === 2 ? '<img class="mar" src="../images/zoe15/mar1.webp" alt="">' : ''}</button>`).join('') + `<p>${C.fraseFotos}</p>`;
-t.addEventListener('click', e => {
-  const f = e.target.closest('.foto'); if (!f) return;
-  $('zoom').innerHTML = `<div class="img ${f.dataset.src ? '' : 'ph'}" ${f.dataset.src ? `style="background-image:url('${f.dataset.src}')"` : ''}></div>`;
-  $('zoom').classList.add('on');
-});
-$('zoom').onclick = () => $('zoom').classList.remove('on');
+  /* --- aparición (después de generar todo el contenido) --- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-/* trivia */
-const tv = $('trivia'), L = 'ABCD'; let q = 0, pts = 0;
-function pregunta() {
-  const it = C.trivia[q];
-  tv.innerHTML = `<div class="tv-prog">${C.trivia.map((_, i) => `<i class="${i <= q ? 'on' : ''}"></i>`).join('')}</div>
-    <p class="tv-q">${it.p}</p><div class="tv-op">${it.o.map((o, i) => `<button type="button" data-i="${i}"><b>${L[i]}</b>${o}</button>`).join('')}</div>`;
-}
-function final() {
-  const n = C.trivia.length, msg = pts === n ? '¡Me conocés de memoria! 👑' : pts >= n - 2 ? '¡Casi casi! Me conocés un montón 🦋' : '¡En la fiesta nos conocemos más! ✨';
-  tv.innerHTML = `<p class="kick" style="margin-top:10px">Tu resultado</p><p class="tv-res">${pts}/${n}</p><p class="txt" style="margin:8px 0 16px">${msg}</p>
-    <div class="campo"><label for="tv-nom">Tu nombre</label><input id="tv-nom" placeholder="Para que ${C.corto} sepa quién sos"></div>
-    <div class="botones"><button class="btn" id="tv-env">Mandarle mi resultado 💌</button><button class="btn lila" id="tv-comp">Desafiar a un amigo</button><button class="bajar" id="tv-otra" style="font-size:1rem">Jugar de nuevo</button></div>`;
-  const txt = () => { const nm = $('tv-nom').value.trim(); return `🦋 ¿Cuánto me conocés? — Trivia de los XV de ${C.nombre}\n${nm ? nm + ' sacó' : 'Saqué'} ${pts}/${n} ${pts === n ? '👑' : '✨'}`; };
-  $('tv-env').onclick = () => window.open(wa(txt()), '_blank');
-  $('tv-comp').onclick = async () => { const tx = txt() + '\n¿Vos cuántos sacás? 👉 ' + location.href.split('?')[0];
-    if (navigator.share) { try { await navigator.share({ text: tx }); } catch {} } else window.open('https://wa.me/?text=' + encodeURIComponent(tx), '_blank'); };
-  $('tv-otra').onclick = () => { q = 0; pts = 0; pregunta(); };
-  if (pts === C.trivia.length && !reduce) { const r = tv.getBoundingClientRect(); polvo(r.left + r.width / 2, r.top + 60, 50); }
-}
-tv.addEventListener('click', e => {
-  const b = e.target.closest('.tv-op button'); if (!b) return;
-  const ok = C.trivia[q].ok, i = +b.dataset.i, bs = tv.querySelectorAll('.tv-op button');
-  bs.forEach(x => x.disabled = true); bs[ok].classList.add('ok'); if (i !== ok) b.classList.add('mal'); else { pts++; const r = b.getBoundingClientRect(); if (!reduce) polvo(r.right - 30, r.top + r.height / 2, 18); }
-  setTimeout(() => { q++; q < C.trivia.length ? pregunta() : final(); }, 1100);
-});
-pregunta();
+  /* --- regalos --- */
+  $('ver-datos').addEventListener('click', e => { const d = $('datos'); d.classList.toggle('open'); e.currentTarget.textContent = d.classList.contains('open') ? 'Ocultar datos' : 'Ver datos bancarios'; });
+  const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1800); };
+  document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+    const v = $(b.dataset.c).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('Copiado'), () => toast(v));
+  }));
 
-/* regalos */
-function toast(x) { const el = $('toast'); el.textContent = x; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
-$('ver-regalo').onclick = () => $('caja-regalo').classList.toggle('on');
-$('copiar').onclick = async () => {
-  try { await navigator.clipboard.writeText(C.aliasRegalo); } catch { const i = document.createElement('textarea'); i.value = C.aliasRegalo; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); }
-  toast('¡Alias copiado! 🦋');
-};
+  /* --- canción + quiero una así --- */
+  $('quiero').href = wa(C.celebraWhatsapp, '¡Hola Celebra! Vi la invitación de 15 de ' + pareja + ' y quiero una así 🌸');
 
-/* confirmación con menú */
-let asiste = 'si', menu = C.menus[0];
-$('r-asis').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; asiste = b.dataset.v; [...$('r-asis').children].forEach(x => x.classList.toggle('on', x === b)); $('r-si').hidden = asiste !== 'si'; });
-$('f-rsvp').addEventListener('submit', e => {
-  e.preventDefault(); const n = $('r-nom').value.trim(); if (!n) return;
-  window.open(wa(asiste === 'si'
-    ? `🦋 ¡Confirmo mi asistencia a los XV de ${C.nombre}!\n👤 ${n}\n👥 Somos: ${$('r-cant').value}`
-    : `💫 No voy a poder ir a los XV de ${C.nombre}.\n👤 ${n}`), '_blank');
-});
+  /* --- RSVP --- */
+  const sel = {};
+  document.querySelectorAll('.seg').forEach(g => {
+    sel[g.dataset.g] = g.querySelector('.on').dataset.v;
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); sel[g.dataset.g] = b.dataset.v;
+      if (g.dataset.g === 'asiste') $('si-va').classList.toggle('oculto', b.dataset.v === 'no');
+    });
+  });
+  $('enviar').addEventListener('click', () => {
+    const nombre = $('f-nombre').value.trim();
+    if (!nombre){ toast('Escribí tu nombre'); $('f-nombre').focus(); return; }
+    const msg = $('f-msg').value.trim();
+    let t = sel.asiste === 'si'
+      ? '🌸 ¡Confirmo mi asistencia a los 15 de ' + pareja + '!\n👤 ' + nombre + '\n🍽️ Menú: ' + sel.menu
+      : '🌸 ' + nombre + ': lamentablemente no voy a poder ir a los 15 de ' + pareja + '. ¡Que la pases hermoso!';
+    if (msg) t += '\n💌 ' + msg;
+    open(wa(C.whatsappNumero, t), '_blank');
+  });
+})();
+</script>
 
-/* aparición con scroll + brillitos */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target);
-  if (!reduce && e.target.classList.contains('vidrio')) { const r = e.target.getBoundingClientRect(); setTimeout(() => { polvo(r.left + 20, r.top + 20, 14); polvo(r.right - 20, r.top + 20, 14); }, 250); } } }), { threshold: .15 });
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-let ultY = scrollY, acum = 0;
-addEventListener('scroll', () => {
-  const dy = Math.abs(scrollY - ultY); ultY = scrollY; document.documentElement.style.setProperty('--sy', (scrollY / Math.max(1, document.body.scrollHeight - innerHeight)).toFixed(3));
-  if (reduce) return; acum += dy;
-  while (acum > 70) { acum -= 70; const s = document.createElement('span'); const x = Math.random() < .5 ? 6 + Math.random() * 22 : 78 + Math.random() * 18;
-    s.textContent = Math.random() < .5 ? '✦' : '✧'; s.style.cssText = `position:fixed;left:${x}vw;top:${20 + Math.random() * 60}vh;z-index:3;pointer-events:none;font-size:${10 + Math.random() * 12}px;color:${['#F4D58D', '#F7B58F', '#E4E8EE'][Math.floor(Math.random() * 3)]};text-shadow:0 0 8px #FFE7A0;transition:transform 1.4s ease-out,opacity 1.4s ease-out`;
-    document.body.appendChild(s); requestAnimationFrame(() => { s.style.transform = `translateY(${40 + Math.random() * 60}px) rotate(${Math.random() * 180}deg) scale(.4)`; s.style.opacity = '0'; }); setTimeout(() => s.remove(), 1500); }
-}, { passive: true });
-}
+<canvas id="glitter" aria-hidden="true"></canvas>
+<script>
+/* Pétalos de cerezo que caen mientras se hace scroll */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.getElementById('glitter'), ctx = cv.getContext('2d');
+  const COL = ['#F6D3DB','#F0BCC8','#E7A3B4','#FBE5EA','#F3C6D1','#FFFFFF'];
+  let W, H, dpr, parts = [], lastY = scrollY, activo = false, t = 0;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const nueva = (y0, impulso) => {
+    const tipo = Math.random();
+    parts.push({ x: Math.random() * W, y: y0 ?? -10 - Math.random() * 40, vy: .35 + Math.random() * .9 + impulso, vx: (Math.random() - .5) * .3,
+      r: tipo < .55 ? 1 + Math.random() * 1.6 : 2.2 + Math.random() * 2.6, f: tipo < .55 ? 0 : tipo < .85 ? 1 : 2,
+      rot: Math.random() * 6.28, vr: (Math.random() - .5) * .06, c: COL[(Math.random() * COL.length) | 0], tw: 2 + Math.random() * 4, ph: Math.random() * 6.28, osc: Math.random() * 6.28 });
+  };
+  const petalo = (r) => { ctx.beginPath(); ctx.moveTo(0, -r); ctx.bezierCurveTo(r * 1.1, -r * .6, r * .9, r * .7, 0, r); ctx.bezierCurveTo(-r * .9, r * .7, -r * 1.1, -r * .6, -r * .25, -r * .75); ctx.lineTo(0, -r * .5); ctx.closePath(); ctx.fill(); };
+  const estrella = (r) => { ctx.beginPath(); for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4, rr = i % 2 ? r * .32 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); };
+  addEventListener('scroll', () => {
+    if (!activo) return;
+    const dy = scrollY - lastY; lastY = scrollY;
+    const n = Math.min(14, Math.abs(dy) / 6);
+    for (let i = 0; i < n; i++) nueva(dy > 0 ? -10 - Math.random() * 60 : H * Math.random() * .3, Math.min(2.2, Math.abs(dy) / 40));
+  }, { passive: true });
+  function frame(){
+    t += 1 / 60;
+    ctx.clearRect(0, 0, W, H);
+    if (activo && Math.random() < .25 && parts.length < 60) nueva();
+    for (let i = parts.length - 1; i >= 0; i--){
+      const p = parts[i];
+      p.vy = Math.max(.35, p.vy * .985); p.osc += .03;
+      p.y += p.vy; p.x += p.vx + Math.sin(p.osc) * .25; p.rot += p.vr;
+      if (p.y > H + 20) { parts.splice(i, 1); continue; }
+      const a = .45 + .55 * Math.abs(Math.sin(t * p.tw + p.ph));
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = a; ctx.fillStyle = p.c;
+      if (p.f === 0){ ctx.beginPath(); ctx.arc(0, 0, p.r * .8, 0, 6.28); ctx.fill(); }
+      else { ctx.globalAlpha = Math.min(1, a + .35); petalo(p.r * 2.1); }
+      ctx.restore();
+    }
+    if (parts.length > 260) parts.splice(0, parts.length - 260);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  // arranca cuando se abre la invitación, con una lluvia inicial
+  document.getElementById('abrir').addEventListener('click', () => setTimeout(() => {
+    activo = true; lastY = scrollY;
+    for (let i = 0; i < 70; i++) nueva(-Math.random() * H * .8, Math.random() * 1.5);
+  }, 900));
+})();
 </script>
 </body>
 </html>
