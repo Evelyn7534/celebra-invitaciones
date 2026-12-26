@@ -149,7 +149,7 @@ body.abierta .portada .foto img{transform:scale(1)}
 /* cierre */
 .cierre{padding-bottom:40px}
 .cierre .foto{aspect-ratio:3/4;margin:0 -28px}
-.cierre .fin{font:400 clamp(64px,20vw,92px)/.9 var(--serif);letter-spacing:-.035em;margin-top:30px}
+.cierre .fin{margin-top:0!important;font:400 clamp(64px,20vw,92px)/.9 var(--serif);letter-spacing:-.035em;margin-top:30px}
 .cierre .fin em{font-style:italic;color:var(--violeta)}
 .cierre .bajo{padding:26px 0 0}
 .firma{background:var(--tinta);color:#A9A7A2;text-align:center;padding:40px 26px 48px;font-size:13px}
@@ -281,7 +281,6 @@ h2 em,.portada h1 em,.cierre .fin em,.fecha-xl::after{padding:.08em .3em .12em .
   </section>
 
   <section class="cierre">
-    <div class="foto rv"><img id="foto-cierre" alt=""></div>
     <p class="fin rv">Te <em>espero.</em></p>
     <div class="bajo"><span id="c-ini"></span><span id="c-fecha"></span></div>
   </section>
@@ -351,7 +350,7 @@ const CONFIG = {
   $('ap-ini').textContent = C.nombre;
   $('n-1').textContent = C.nombre;
   $('p-anio').textContent = C.anio; $('p-fecha').textContent = C.dia + '.' + C.mes + '.' + C.anio.slice(2); $('p-lugar').textContent = C.ciudad.toUpperCase();
-  $('foto-portada').src = C.fotoPortada; document.querySelectorAll('#apertura .puerta img').forEach(i => i.src = C.fotoEntrada); $('foto-cierre').src = C.fotoCierre;
+  $('foto-portada').src = C.fotoPortada; document.querySelectorAll('#apertura .puerta img').forEach(i => i.src = C.fotoEntrada);
   $('cita').textContent = C.cita; $('historia-texto').textContent = C.historiaTexto;
   $('fecha-xl').innerHTML = '<span>' + C.dia + '</span><i>/</i><span>' + C.mes + '</span><i>/</i><span>' + C.anio.slice(2) + '</span>';
   $('dress-titulo').innerHTML = C.dressTitulo; $('dress-texto').textContent = C.dressTexto;
