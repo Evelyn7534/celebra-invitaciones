@@ -188,6 +188,10 @@
   .gal-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
   .gal-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.35); transition: background .3s, transform .3s; }
   .gal-dots i.on { background: #fff; transform: scale(1.2); }
+  /* Pedido de Leila: todas las fotos una abajo de la otra, a todo el ancho */
+  .gallery { flex-direction: column !important; gap: 8px !important; overflow: visible !important; scroll-snap-type: none !important; }
+  .gallery .slide { flex: none !important; gap: 8px; }
+  .gal-dots { display: none !important; }
   .bg { background-position: center top; }
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
