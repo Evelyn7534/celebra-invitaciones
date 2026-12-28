@@ -112,6 +112,14 @@
   .lugar-ic{width:64px;height:64px;margin:0 auto;color:var(--fucsia)}
   .lugar .nom{margin-top:14px;font-family:var(--gorda);font-size:2rem;line-height:1.05;color:var(--tinta)}
 
+  .llegar-btn{display:inline-block;margin-top:14px;background:none;border:0;color:var(--fucsia);font:600 .85rem var(--sans,inherit);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  #llegar{max-height:0;overflow:hidden;transition:max-height .8s ease;text-align:left}
+  #llegar.open{max-height:1400px}
+  #llegar figure{margin:18px 0 0}
+  #llegar img{width:100%;border-radius:16px;display:block}
+  #llegar figcaption{font-size:.85rem;line-height:1.45;margin-top:8px;color:var(--tinta)}
+  #llegar figcaption b{color:var(--fucsia)}
+
   /* ================= DRESS ================= */
   .dress .tipo{margin-top:8px;font-family:var(--gorda);font-size:2.4rem;color:var(--fucsia);line-height:1}
   .dress .ojo{display:inline-block;margin-top:18px;background:var(--fucsia);color:#fff;border-radius:999px;padding:10px 18px;font-size:.85rem;font-weight:500;transform:rotate(-2deg)}
@@ -230,6 +238,11 @@
     <div class="nom" id="lugar-nombre">Salón Lumière</div>
     <p id="lugar-dir">Av. del Libertador 4100, Palermo</p>
     <a class="btn blanco" id="maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0113 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Cómo llegar</a>
+    <br><button class="llegar-btn" id="llegar-btn" type="button">📍 Es un lugar escondido: ver fotos para encontrarlo</button>
+    <div id="llegar">
+      <figure><img src="../images/valentina15/llegar1.jpg" alt="Peatonal 25 de Mayo, entrada a la galería" loading="lazy"><figcaption><b>1.</b> Por la peatonal 25 de Mayo, al lado de Carrefour, buscá la entrada de la galería (la flecha azul).</figcaption></figure>
+      <figure><img src="../images/valentina15/llegar2.jpg" alt="Entrada a la Galería M" loading="lazy"><figcaption><b>2.</b> Entrá a la Galería M del Shopping Karina (Peatonal 25 de Mayo 167) y subí al <b>piso 1</b>.</figcaption></figure>
+    </div>
   </section>
 
   <!-- 4. DRESS CODE -->
@@ -319,8 +332,8 @@ const CONFIG = {
   primerDiaSemana: 2,   // el 1° de diciembre de 2026 es martes
   diasDelMes: 31,
   lugarNombre: "Mimicry Sensaciones",
-  lugarDireccion: "",
-  lugarMaps: "https://maps.app.goo.gl/ctGYmYZPqLVe92W4A",
+  lugarDireccion: "Peatonal 25 de Mayo 167, al lado de Carrefour · Galería M del Shopping Karina, piso 1",
+  lugarMaps: "https://maps.app.goo.gl/UGq3JrdUDXzkCZHV8",
   dress: "Cómodo",
   dressTexto: "Vení como te sientas cómodo/a, ¡y con ganas de bailar toda la noche!",
   dressOjo: "",
@@ -353,6 +366,7 @@ const CONFIG = {
   $('hasta').textContent = C.confirmarHasta;
   if (C.aviso) $('aviso').textContent = C.aviso; else $('aviso').style.display = 'none';
   if (!C.lugarDireccion) $('lugar-dir').style.display = 'none';
+  $('llegar-btn').addEventListener('click', () => { const l = $('llegar'); l.classList.toggle('open'); $('llegar-btn').textContent = l.classList.contains('open') ? 'Ocultar fotos' : '📍 Es un lugar escondido: ver fotos para encontrarlo'; });
   if (!C.dressOjo) $('dress-ojo').style.display = 'none';
   if (!C.regaloCbu) $('cbu').closest('.dato').style.display = 'none';
   if (!C.regaloTitular) $('titular').closest('.dato').style.display = 'none';
