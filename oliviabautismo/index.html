@@ -20,7 +20,9 @@
   --azul:#EBD9D3;   /* rosa muy suave */
   --azul2:#C98E95;  /* rosa empolvado (botones) */
   --beige:#B99A7E;
-  --cielo:#F6F0E8;  /* fondo beige claro */
+  --cielo:#DDD0C2;  /* fondo beige */
+  --fondo:#DDD0C2;
+  --rosa:#C97C8C;
   --tinta:#5A4A42;  /* textos y trazos */
   --marca:"Great Vibes",cursive; --mano:"Caveat",cursive; --sans:"Quicksand",system-ui,sans-serif;
 }
@@ -32,7 +34,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 a{color:inherit}
 [hidden]{display:none!important}
 .app{max-width:480px;margin:0 auto;background:#fff;min-height:100svh;box-shadow:0 0 40px rgba(90,74,66,.08);overflow:hidden}
-.rayas{background:#fff url(../images/olivia/rayas.webp) center top/620px auto repeat}
+.rayas{background:var(--fondo)}
 
 /* adornos */
 .nube{position:absolute;width:var(--w,220px);aspect-ratio:1;background:url(../images/olivia/nube.webp) center/contain no-repeat;pointer-events:none;opacity:.9}
@@ -55,15 +57,15 @@ a{color:inherit}
 
 /* portada */
 .portada{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 0 40px;overflow:hidden;text-align:center}
-.hero{position:relative;width:100%;height:74svh;min-height:470px;overflow:hidden;z-index:2}
+.hero{position:relative;width:100%;aspect-ratio:3/4;max-height:80svh;overflow:hidden;z-index:2}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:zoomLento 22s ease-in-out infinite alternate}
 @keyframes zoomLento{from{transform:scale(1)}to{transform:scale(1.12)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,240,232,0) 55%,rgba(246,240,232,.75) 82%,#F6F0E8 100%)}
-.hero-txt{position:absolute;left:0;right:0;bottom:4%;z-index:3}
+
+.hero-txt{position:absolute;left:0;right:0;top:80%;z-index:3}
 .hero .m-nom,.hero .m-mano{position:static;transform:none}
 .marco{position:relative;width:min(400px,94vw);aspect-ratio:1;z-index:2}
 .marco>svg.rulos{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.m-nom{position:absolute;left:0;right:0;top:62%;font-family:var(--marca);font-size:min(5.6rem,22vw);line-height:1;z-index:3;white-space:nowrap;color:var(--tinta);text-shadow:0 2px 14px rgba(255,255,255,.9)}
+.m-nom{font-family:var(--marca);font-size:min(6rem,24vw);line-height:1;z-index:3;white-space:nowrap;color:var(--rosa);text-shadow:0 0 1px #fff,0 0 12px rgba(255,255,255,.85)}
 .m-mano{position:absolute;left:50%;top:94%;white-space:nowrap;font-family:var(--mano);font-weight:600;font-size:min(1.9rem,8vw);line-height:1;text-align:center;z-index:3;color:var(--azul2)}
 .m-rayitas{position:absolute;left:28%;top:66%;width:11%;transform:rotate(-8deg);z-index:3}
 .foto-c{position:absolute;inset:9%;border-radius:50%;overflow:hidden;z-index:2;box-shadow:inset 0 0 0 6px #fff}
@@ -71,10 +73,10 @@ a{color:inherit}
 .foto-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 52%,rgba(246,240,232,.92) 88%)}
 .bebe-x{position:absolute;left:41%;top:43%;width:47%;z-index:3;filter:drop-shadow(0 6px 10px rgba(90,74,66,.12))}
 .gorro{position:absolute;left:53.5%;top:14.5%;width:28%;z-index:4;transform:rotate(14deg);transform-origin:50% 100%}
-.p-fecha{position:relative;z-index:3;margin-top:6px;padding:10px 22px;background:#fff;border-radius:999px;font-weight:700;letter-spacing:.06em;box-shadow:0 8px 18px -12px rgba(90,74,66,.5)}
+.p-fecha{position:relative;z-index:3;margin-top:22px;color:var(--rosa);padding:10px 22px;background:#fff;border-radius:999px;font-weight:700;letter-spacing:.06em;box-shadow:0 8px 18px -12px rgba(90,74,66,.5)}
 .reloj{position:relative;z-index:3;display:flex;gap:8px;justify-content:center;margin-top:14px}
 .reloj div{width:66px;padding:9px 0 7px;background:rgba(255,255,255,.92);border-radius:18px}
-.reloj b{display:block;font-size:1.55rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.reloj b{display:block;font-size:1.55rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--rosa)}
 .reloj small{display:block;margin-top:3px;font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .baja{position:relative;z-index:3;margin-top:16px;font-family:var(--mano);font-size:1.35rem}
 .baja span{display:block;animation:baja 1.8s ease-in-out infinite}
@@ -92,14 +94,14 @@ a{color:inherit}
 .frase b{font-weight:600;color:var(--azul2)}
 
 /* fotos */
-.polas{position:relative;z-index:2;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 12% 26px;scrollbar-width:none}
+.polas{position:relative;z-index:2;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 18px;scrollbar-width:none}
 .polas::-webkit-scrollbar{display:none}
-.pola{flex:0 0 76%;min-width:0;scroll-snap-align:center;background:#fff;padding:12px 12px 8px;border-radius:6px;box-shadow:0 14px 30px -16px rgba(90,74,66,.55)}
-.pola:nth-child(odd){transform:rotate(-2.5deg)}.pola:nth-child(even){transform:rotate(2deg)}
+.pola{flex:0 0 100%;min-width:0;scroll-snap-align:center;margin:0;overflow:hidden}
+
 .pola{position:relative}
 .pola .gorrito{position:absolute;width:33%;left:40%;top:1%;transform:rotate(14deg);z-index:2}
-.pola .img{aspect-ratio:4/5;background:var(--cielo) center/88% auto no-repeat;border-radius:3px}
-.pola p{font-family:var(--mano);font-size:1.45rem;padding-top:6px}
+.pola .img{aspect-ratio:3/4;background:var(--cielo) center/cover no-repeat;animation:zoomLento 18s ease-in-out infinite alternate}
+.pola p{display:none}
 .puntos{display:flex;justify-content:center;gap:7px}
 .puntos button{width:8px;height:8px;border-radius:50%;background:var(--tinta);opacity:.25;transition:.3s}
 .puntos button.on{opacity:.8;width:20px;border-radius:4px}
@@ -192,7 +194,7 @@ body.cerrada #musica{display:none}
 
     <div class="hero">
       <img id="bebe" src="../images/olivia/portada.jpg" alt="Olivia">
-      <div class="hero-txt"><p class="m-mano">mi bautismo</p><p class="m-nom" id="nombre">Olivia</p></div>
+      <div class="hero-txt"><p class="m-nom" id="nombre">Olivia</p></div>
     </div>
     <p class="p-fecha" id="p-fecha">Sábado 15 de mayo · 16 hs</p>
     <div class="reloj" aria-live="polite">
@@ -214,8 +216,7 @@ body.cerrada #musica{display:none}
 
   <!-- Fotos (hasta 5) -->
   <section class="sec rayas" id="s-fotos" style="padding:56px 0 46px">
-    <p class="kick" style="position:relative;z-index:2">mis momentos</p>
-    <h2 class="tit" style="position:relative;z-index:2">Olivia</h2>
+    <h2 class="tit" style="position:relative;z-index:2">mis momentos</h2>
     <div class="polas" id="polas"></div>
     <div class="puntos" id="puntos"></div>
   </section>
@@ -274,9 +275,8 @@ body.cerrada #musica{display:none}
       <path d="M60 78l-14-8v16zM60 78l14-8v16z" fill="#EBD9D3" stroke="#4A3F45" stroke-width="2.6" stroke-linejoin="round"/>
       <circle cx="60" cy="78" r="4.5" fill="#B99A7E" stroke="#4A3F45" stroke-width="2.4"/>
     </svg>
-    <p class="kick">los más chiquitos</p>
-    <p class="dato" id="dress"></p>
-    <p class="txt" id="dress-txt">¡Va a haber mucha diversión!</p>
+    <p class="dato" id="dress" hidden></p>
+    <p class="txt" id="dress-txt" hidden>¡Va a haber mucha diversión!</p>
   </section>
 
   <!-- Regalos -->
@@ -337,7 +337,7 @@ const C = {
   fechaISO: "2027-02-07T22:00:00-03:00", duracionHoras: 7,
   fechaCorta: "Domingo 7 de febrero · 22 hs",
   fechaTexto: "Domingo 7 de febrero de 2027", hora: "De 22 a 05 hs",
-  iglesia: "Parroquia Nuestra Señora de las Gracias", iglesiaDir: "Av. Belgrano 2827", iglesiaHora: "",
+  iglesia: "Parroquia Nuestra Señora de las Gracias", iglesiaDir: "Av. Belgrano 2827", iglesiaHora: "18:30 hs",
   iglesiaMapa: "https://maps.app.goo.gl/5GfYkR5bxRaFsijGA",
   lugar: "Brothers Eventos", direccion: "", lugarHora: "De 22 a 05 hs",
   mapaLink: "https://maps.app.goo.gl/DCHXgoVYexcLc1td6",
@@ -347,8 +347,10 @@ const C = {
   whatsappNumero: "5493812071909",
   fotoPortada: "../images/olivia/portada.jpg",
   fotos: [
-    { src: "../images/olivia/foto1.jpg", texto: "", pos: "50% 40%" },
-    { src: "../images/olivia/foto2.jpg", texto: "", pos: "50% 40%" }
+    { src: "../images/olivia/foto1.jpg", pos: "50% 40%" },
+    { src: "../images/olivia/foto2.jpg", pos: "50% 40%" },
+    { src: "../images/olivia/foto3.jpg", pos: "50% 40%" },
+    { src: "../images/olivia/foto4.jpg", pos: "50% 40%" }
   ],
   cancion: "../images/olivia/cancion.mp3"
 };
@@ -361,7 +363,7 @@ $('p-fecha').textContent = C.fechaCorta; $('c-fecha').textContent = C.fechaTexto
 $('d-lugar').textContent = C.lugar; $('d-dir').textContent = C.direccion; $('d-mapa').href = C.mapaLink; $('d-hora').textContent = C.lugarHora;
 $('i-lugar').textContent = C.iglesia; $('i-dir').textContent = C.iglesiaDir; $('i-mapa').href = C.iglesiaMapa; $('i-hora').textContent = C.iglesiaHora;
 ['d-dir','i-dir','i-hora','d-hora'].forEach(i => { if (!$(i).textContent) $(i).hidden = true; });
-$('dress').textContent = C.dressCode; $('dress-txt').textContent = C.dressTexto; $('limite').textContent = C.confirmarAntes;
+ $('limite').textContent = C.confirmarAntes;
 if (C.alias) $('alias').textContent = C.alias; else $('s-regalo').hidden = true;
 if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
 
@@ -376,7 +378,7 @@ C.fotos.forEach((f, i) => {
   if (f.gorro) d.insertAdjacentHTML('beforeend', '<svg class="gorrito" viewBox="0 0 100 160" aria-hidden="true"><use href="#g-gorro"/></svg>');
   if (C.fotos.length > 1) { const b = document.createElement('button'); b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.onclick = () => d.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); pts.appendChild(b); }
 });
-if (C.fotos.length === 1) { polas.style.justifyContent = 'center'; polas.firstChild.style.flexBasis = '72%'; }
+
 function marcar() { const c = polas.scrollLeft + polas.clientWidth / 2; let m = 0, dm = 1e9;
   [...polas.children].forEach((f, i) => { const x = Math.abs(f.offsetLeft + f.clientWidth / 2 - c); if (x < dm) { dm = x; m = i; } });
   [...pts.children].forEach((b, i) => b.classList.toggle('on', i === m)); }
