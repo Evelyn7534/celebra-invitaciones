@@ -22,7 +22,7 @@
   --beige:#B99A7E;
   --cielo:#DDD0C2;  /* fondo beige */
   --fondo:#DDD0C2;
-  --rosa:#C97C8C;
+  --rosa:#D99AA5;
   --tinta:#5A4A42;  /* textos y trazos */
   --marca:"Great Vibes",cursive; --mano:"Caveat",cursive; --sans:"Quicksand",system-ui,sans-serif;
 }
@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 a{color:inherit}
 [hidden]{display:none!important}
 .app{max-width:480px;margin:0 auto;background:#fff;min-height:100svh;box-shadow:0 0 40px rgba(90,74,66,.08);overflow:hidden}
-.rayas{background:var(--fondo)}
+.rayas{background:#fff url(../images/olivia/rayas.webp) center top/620px auto repeat}
 
 /* adornos */
 .nube{position:absolute;width:var(--w,220px);aspect-ratio:1;background:url(../images/olivia/nube.webp) center/contain no-repeat;pointer-events:none;opacity:.9}
@@ -56,16 +56,16 @@ a{color:inherit}
 .e-sub{font-size:.92rem;margin:0 auto 22px;max-width:250px}
 
 /* portada */
-.portada{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 0 40px;overflow:hidden;text-align:center}
+.portada{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 0 30px;overflow:hidden;text-align:center}
 .hero{position:relative;width:100%;aspect-ratio:3/4;max-height:80svh;overflow:hidden;z-index:2}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:zoomLento 22s ease-in-out infinite alternate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 45%;animation:zoomLento 22s ease-in-out infinite alternate}
 @keyframes zoomLento{from{transform:scale(1)}to{transform:scale(1.12)}}
 
 .hero-txt{position:absolute;left:0;right:0;top:80%;z-index:3}
 .hero .m-nom,.hero .m-mano{position:static;transform:none}
 .marco{position:relative;width:min(400px,94vw);aspect-ratio:1;z-index:2}
 .marco>svg.rulos{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.m-nom{font-family:var(--marca);font-size:min(6rem,24vw);line-height:1;z-index:3;white-space:nowrap;color:var(--rosa);text-shadow:0 0 1px #fff,0 0 12px rgba(255,255,255,.85)}
+.m-nom{font-family:var(--marca);font-size:min(6rem,24vw);line-height:1;z-index:3;white-space:nowrap;color:var(--rosa);text-shadow:0 0 2px #fff,0 0 18px rgba(255,255,255,.95),0 2px 26px rgba(255,255,255,.8)}
 .m-mano{position:absolute;left:50%;top:94%;white-space:nowrap;font-family:var(--mano);font-weight:600;font-size:min(1.9rem,8vw);line-height:1;text-align:center;z-index:3;color:var(--azul2)}
 .m-rayitas{position:absolute;left:28%;top:66%;width:11%;transform:rotate(-8deg);z-index:3}
 .foto-c{position:absolute;inset:9%;border-radius:50%;overflow:hidden;z-index:2;box-shadow:inset 0 0 0 6px #fff}
