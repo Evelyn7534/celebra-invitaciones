@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi bautismo · Olivia</title>
+<meta name="description" content="Invitación al bautismo de Olivia.">
+<meta property="og:title" content="Mi bautismo · Olivia 🤍">
+<meta property="og:description" content="Tocá para ver la invitación">
+<meta property="og:image" content="https://celebrainvitaciones.com/images/olivia/og.jpg">
+<meta name="theme-color" content="#F4EDE4">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Bautismo de Olivia · Plan Clásica · beige, blanco y rosa suave
+   Rayas celestes de acuarela, nubes, estrellitas y un marco de rulos.
+   Para cambiar la paleta alcanza con tocar --azul, --cielo y --tinta. */
+:root{
+  --azul:#EBD9D3;   /* rosa muy suave */
+  --azul2:#C98E95;  /* rosa empolvado (botones) */
+  --beige:#B99A7E;
+  --cielo:#F6F0E8;  /* fondo beige claro */
+  --tinta:#5A4A42;  /* textos y trazos */
+  --marca:"Great Vibes",cursive; --mano:"Caveat",cursive; --sans:"Quicksand",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cielo);color:var(--tinta);font-family:var(--sans);font-weight:500;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.cerrada{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.app{max-width:480px;margin:0 auto;background:#fff;min-height:100svh;box-shadow:0 0 40px rgba(90,74,66,.08);overflow:hidden}
+.rayas{background:#fff url(../images/olivia/rayas.webp) center top/620px auto repeat}
+
+/* adornos */
+.nube{position:absolute;width:var(--w,220px);aspect-ratio:1;background:url(../images/olivia/nube.webp) center/contain no-repeat;pointer-events:none;opacity:.9}
+.est{position:absolute;width:var(--s,22px);pointer-events:none;animation:titila var(--d,2.6s) ease-in-out infinite alternate;z-index:1}
+@keyframes titila{from{transform:scale(.82) rotate(-8deg);opacity:.65}to{transform:scale(1.08) rotate(8deg);opacity:1}}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:999px;background:var(--azul2);color:#fff;font-family:var(--sans);font-weight:700;font-size:.92rem;letter-spacing:.04em;text-decoration:none;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(76,108,160,.9)}
+.btn:active{scale:.97}
+.btn.borde{background:#fff;color:var(--tinta);border:2px solid var(--tinta);box-shadow:none}
+
+/* entrada */
+#entrada{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .8s ease,visibility 0s .8s;overflow:hidden}
+#entrada.fin{opacity:0;visibility:hidden}
+.e-card{position:relative;z-index:2;width:min(340px,100%);padding:40px 26px 34px;background:#fff;border-radius:28px;text-align:center;box-shadow:0 24px 50px -24px rgba(90,74,66,.45)}
+.e-gorro{width:58px;margin:-74px auto 8px;display:block;transform:rotate(12deg)}
+.e-mano{font-family:var(--mano);font-size:1.6rem;line-height:1}
+.e-nom{font-family:var(--marca);font-size:4.4rem;line-height:1.1;margin:6px 0 4px;color:var(--tinta)}
+.e-sub{font-size:.92rem;margin:0 auto 22px;max-width:250px}
+
+/* portada */
+.portada{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 0 40px;overflow:hidden;text-align:center}
+.hero{position:relative;width:100%;height:74svh;min-height:470px;overflow:hidden;z-index:2}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:zoomLento 22s ease-in-out infinite alternate}
+@keyframes zoomLento{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,240,232,0) 55%,rgba(246,240,232,.75) 82%,#F6F0E8 100%)}
+.hero-txt{position:absolute;left:0;right:0;bottom:4%;z-index:3}
+.hero .m-nom,.hero .m-mano{position:static;transform:none}
+.marco{position:relative;width:min(400px,94vw);aspect-ratio:1;z-index:2}
+.marco>svg.rulos{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.m-nom{position:absolute;left:0;right:0;top:62%;font-family:var(--marca);font-size:min(5.6rem,22vw);line-height:1;z-index:3;white-space:nowrap;color:var(--tinta);text-shadow:0 2px 14px rgba(255,255,255,.9)}
+.m-mano{position:absolute;left:50%;top:94%;white-space:nowrap;font-family:var(--mano);font-weight:600;font-size:min(1.9rem,8vw);line-height:1;text-align:center;z-index:3;color:var(--azul2)}
+.m-rayitas{position:absolute;left:28%;top:66%;width:11%;transform:rotate(-8deg);z-index:3}
+.foto-c{position:absolute;inset:9%;border-radius:50%;overflow:hidden;z-index:2;box-shadow:inset 0 0 0 6px #fff}
+.foto-c img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.foto-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 52%,rgba(246,240,232,.92) 88%)}
+.bebe-x{position:absolute;left:41%;top:43%;width:47%;z-index:3;filter:drop-shadow(0 6px 10px rgba(90,74,66,.12))}
+.gorro{position:absolute;left:53.5%;top:14.5%;width:28%;z-index:4;transform:rotate(14deg);transform-origin:50% 100%}
+.p-fecha{position:relative;z-index:3;margin-top:6px;padding:10px 22px;background:#fff;border-radius:999px;font-weight:700;letter-spacing:.06em;box-shadow:0 8px 18px -12px rgba(90,74,66,.5)}
+.reloj{position:relative;z-index:3;display:flex;gap:8px;justify-content:center;margin-top:14px}
+.reloj div{width:66px;padding:9px 0 7px;background:rgba(255,255,255,.92);border-radius:18px}
+.reloj b{display:block;font-size:1.55rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.reloj small{display:block;margin-top:3px;font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.baja{position:relative;z-index:3;margin-top:16px;font-family:var(--mano);font-size:1.35rem}
+.baja span{display:block;animation:baja 1.8s ease-in-out infinite}
+@keyframes baja{50%{transform:translateY(6px)}}
+
+/* secciones */
+.sec{position:relative;padding:68px 24px;text-align:center;overflow:hidden}
+.tarjeta{position:relative;z-index:2;max-width:360px;margin:0 auto;padding:34px 22px 30px;background:#fff;border-radius:30px;box-shadow:0 18px 40px -26px rgba(90,74,66,.55)}
+.ico{width:54px;height:54px;margin:0 auto 6px;display:block;fill:none;stroke:var(--tinta);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kick{font-family:var(--mano);font-size:1.5rem;line-height:1;color:var(--beige)}
+.tit{font-family:var(--marca);font-size:2.9rem;line-height:1.15;margin:2px 0 8px;font-weight:400}
+.dato{font-size:1.08rem;font-weight:700}
+.txt{font-size:1rem;max-width:300px;margin:6px auto 0}
+.frase{position:relative;z-index:2;font-family:var(--mano);font-weight:500;font-size:1.75rem;line-height:1.2;max-width:330px;margin:0 auto}
+.frase b{font-weight:600;color:var(--azul2)}
+
+/* fotos */
+.polas{position:relative;z-index:2;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 12% 26px;scrollbar-width:none}
+.polas::-webkit-scrollbar{display:none}
+.pola{flex:0 0 76%;min-width:0;scroll-snap-align:center;background:#fff;padding:12px 12px 8px;border-radius:6px;box-shadow:0 14px 30px -16px rgba(90,74,66,.55)}
+.pola:nth-child(odd){transform:rotate(-2.5deg)}.pola:nth-child(even){transform:rotate(2deg)}
+.pola{position:relative}
+.pola .gorrito{position:absolute;width:33%;left:40%;top:1%;transform:rotate(14deg);z-index:2}
+.pola .img{aspect-ratio:4/5;background:var(--cielo) center/88% auto no-repeat;border-radius:3px}
+.pola p{font-family:var(--mano);font-size:1.45rem;padding-top:6px}
+.puntos{display:flex;justify-content:center;gap:7px}
+.puntos button{width:8px;height:8px;border-radius:50%;background:var(--tinta);opacity:.25;transition:.3s}
+.puntos button.on{opacity:.8;width:20px;border-radius:4px}
+
+/* osito */
+.osito{width:118px;margin:-8px auto 2px;display:block;animation:hamaca 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes hamaca{50%{transform:rotate(-5deg)}}
+
+/* regalo */
+.caja{display:none;margin:16px auto 0;padding:16px;border:2px dashed var(--azul);border-radius:18px}
+.caja.on{display:block}
+.caja small{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.alias{font-size:1.3rem;font-weight:700;margin:2px 0 10px;word-break:break-all}
+
+/* confirmación */
+.form{margin-top:18px;text-align:left}
+.form label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 6px;opacity:.85}
+.form input{width:100%;padding:12px 14px;border:2px solid #EADFD3;border-radius:14px;font:inherit;font-size:1rem;color:var(--tinta);background:#fff;outline:none}
+.form input:focus{border-color:var(--azul2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{flex:1 1 30%;padding:11px 6px;border:2px solid #EADFD3;border-radius:14px;font-weight:600;font-size:.9rem;background:#fff}
+.chips button.on{background:var(--azul);border-color:var(--azul);color:var(--tinta)}
+.form .btn{width:100%;margin-top:20px}
+
+/* cierre */
+.cierre{position:relative;padding:80px 24px 96px;text-align:center;overflow:hidden}
+.cierre .tarjeta{border-radius:50%;aspect-ratio:1;max-width:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px}
+.cierre .e-nom{font-size:3.8rem}
+footer{padding:22px 20px 96px;text-align:center;font-size:.78rem;background:#fff}
+footer a{text-decoration:none;opacity:.75}
+
+/* música */
+#musica{position:fixed;right:14px;bottom:14px;z-index:30;width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--tinta);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -10px rgba(90,74,66,.7)}
+#musica svg{width:26px;height:26px;fill:none;stroke:var(--tinta);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#musica.sonando svg{animation:baile 1.2s ease-in-out infinite}
+@keyframes baile{50%{transform:rotate(-10deg) scale(1.06)}}
+#musica.pausa{opacity:.6}
+body.cerrada #musica{display:none}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,16px);padding:10px 18px;border-radius:99px;background:var(--tinta);color:#fff;font-size:.88rem;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="cerrada">
+
+<!-- gorrito reutilizable -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="g-gorro">
+      <clipPath id="cono"><path d="M50 8 L92 140 Q50 150 8 140 Z"/></clipPath>
+      <path d="M50 8 L92 140 Q50 150 8 140 Z" fill="#BCD3F3"/>
+      <path clip-path="url(#cono)" d="M10 54 L90 40 M10 80 L90 66 M10 106 L90 92 M10 132 L90 118" stroke="#94B2DF" stroke-width="6"/>
+      <path d="M44 6c-6-8 2-16 6-8 4-8 12 0 6 8-4 4-6 6-6 6s-2-2-6-6z" fill="#94B2DF"/>
+      <g fill="#94B2DF"><circle cx="10" cy="140" r="8"/><circle cx="24" cy="145" r="8"/><circle cx="38" cy="147" r="8"/><circle cx="52" cy="148" r="8"/><circle cx="66" cy="147" r="8"/><circle cx="80" cy="144" r="8"/><circle cx="93" cy="139" r="8"/></g>
+    </g>
+  </defs>
+</svg>
+
+<div id="entrada" class="rayas">
+  <img class="est" src="../images/olivia/estrella1.webp" alt="" style="--s:30px;left:14%;top:16%">
+  <img class="est" src="../images/olivia/estrella2.webp" alt="" style="--s:20px;right:16%;top:22%;--d:2s">
+  <img class="est" src="../images/olivia/estrella3.webp" alt="" style="--s:26px;left:18%;bottom:18%;--d:3s">
+  <div class="e-card">
+    <svg class="e-gorro" viewBox="0 0 120 90" style="width:84px;margin:-82px auto 6px;transform:none" aria-hidden="true">
+      <g fill="#fff" stroke="#B99A7E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 56c14 4 30 2 44-8 8-6 14-14 26-14 6 0 10 3 12 6l10 1-9 5c-2 10-12 20-28 24-14 3-30 0-42-6z"/>
+        <path d="M54 46c-6-14-2-30 10-40 4 14 6 26 2 38"/>
+        <path d="M60 44c2-14 12-26 26-30-2 14-8 24-18 32"/>
+      </g>
+      <circle cx="94" cy="38" r="2" fill="#5A4A42"/>
+      <path d="M30 64c-6 6-10 12-10 18" stroke="#E7C6C6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <p class="e-mano">Estás invitado al bautismo de</p>
+    <p class="e-nom" id="e-nom">Olivia</p>
+    <p class="e-sub">Acompañame en este día tan especial</p>
+    <button class="btn" id="ingresar">Abrir invitación 🤍</button>
+  </div>
+</div>
+
+<div class="app">
+  <!-- Portada -->
+  <header class="portada rayas">
+    <img class="est" src="../images/olivia/estrella1.webp" alt="" style="--s:30px;left:22%;top:5%">
+    <img class="est" src="../images/olivia/estrella2.webp" alt="" style="--s:22px;right:18%;top:8%;--d:2s">
+    <img class="est" src="../images/olivia/estrella2.webp" alt="" style="--s:20px;left:7%;top:47%;--d:3.2s">
+    <img class="est" src="../images/olivia/estrella3.webp" alt="" style="--s:26px;right:6%;top:58%;--d:2.2s">
+
+    <div class="hero">
+      <img id="bebe" src="../images/olivia/portada.jpg" alt="Olivia">
+      <div class="hero-txt"><p class="m-mano">mi bautismo</p><p class="m-nom" id="nombre">Olivia</p></div>
+    </div>
+    <p class="p-fecha" id="p-fecha">Sábado 15 de mayo · 16 hs</p>
+    <div class="reloj" aria-live="polite">
+      <div><b id="cd-d">00</b><small>Días</small></div>
+      <div><b id="cd-h">00</b><small>Horas</small></div>
+      <div><b id="cd-m">00</b><small>Min</small></div>
+      <div><b id="cd-s">00</b><small>Seg</small></div>
+    </div>
+    <p class="baja">Deslizá<span>↓</span></p>
+  </header>
+
+  <!-- Frase -->
+  <section class="sec rv">
+    <img class="est" src="../images/olivia/estrella1.webp" alt="" style="--s:26px;left:10%;top:22%">
+    <img class="est" src="../images/olivia/estrella2.webp" alt="" style="--s:18px;right:12%;top:30%;--d:2s">
+    <img class="est" src="../images/olivia/estrella3.webp" alt="" style="--s:22px;right:20%;bottom:16%;--d:3s">
+    <p class="frase" id="frase">Llegué para llenar todo de <b>amor</b>, y ahora quiero que me acompañes en el día de mi bautismo.</p>
+  </section>
+
+  <!-- Fotos (hasta 5) -->
+  <section class="sec rayas" id="s-fotos" style="padding:56px 0 46px">
+    <p class="kick" style="position:relative;z-index:2">mis momentos</p>
+    <h2 class="tit" style="position:relative;z-index:2">Olivia</h2>
+    <div class="polas" id="polas"></div>
+    <div class="puntos" id="puntos"></div>
+  </section>
+
+  <!-- Cuándo -->
+  <section class="sec rv">
+    <img class="est" src="../images/olivia/estrella3.webp" alt="" style="--s:24px;left:8%;top:12%">
+    <img class="est" src="../images/olivia/estrella2.webp" alt="" style="--s:18px;right:9%;bottom:14%;--d:2.4s">
+    <svg class="ico" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="6"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M24 25l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z"/></svg>
+    <p class="kick">¿cuándo?</p>
+    <p class="dato" id="c-fecha">Sábado 15 de mayo de 2027</p>
+    <p class="txt" id="c-hora">De 16 a 20 hs</p>
+    <a class="btn" id="agendar" target="_blank" rel="noopener" style="margin-top:18px">Agendar fecha</a>
+  </section>
+
+  <!-- Dónde -->
+  <section class="sec rayas rv">
+    <div class="tarjeta">
+      <svg class="ico" viewBox="0 0 48 48"><path d="M24 4v10M19 9h10"/><path d="M10 44V24l14-10 14 10v20z"/><path d="M20 44V33a4 4 0 0 1 8 0v11"/></svg>
+      <p class="kick">la ceremonia</p>
+      <p class="dato" id="i-lugar"></p>
+      <p class="txt" id="i-dir"></p>
+      <p class="txt" id="i-hora" style="font-weight:700"></p>
+      <a class="btn borde" id="i-mapa" target="_blank" rel="noopener" style="margin-top:18px">Cómo llegar</a>
+    </div>
+    <div class="tarjeta" style="margin-top:22px">
+      <svg class="ico" viewBox="0 0 48 48"><path d="M24 43s-13-12.5-13-23a13 13 0 0 1 26 0c0 10.5-13 23-13 23z"/><circle cx="24" cy="20" r="5"/></svg>
+      <p class="kick">la celebración</p>
+      <p class="dato" id="d-lugar"></p>
+      <p class="txt" id="d-dir"></p>
+      <p class="txt" id="d-hora" style="font-weight:700"></p>
+      <a class="btn borde" id="d-mapa" target="_blank" rel="noopener" style="margin-top:18px">Cómo llegar</a>
+    </div>
+  </section>
+
+  <!-- Dress code -->
+  <section class="sec rv">
+    <img class="est" src="../images/olivia/estrella1.webp" alt="" style="--s:24px;left:12%;top:18%">
+    <img class="est" src="../images/olivia/estrella2.webp" alt="" style="--s:18px;right:14%;top:26%;--d:2s">
+    <svg class="osito" viewBox="0 0 120 130" aria-hidden="true">
+      <g stroke="#4A3F45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="30" cy="22" r="13" fill="#EFC6CB"/><circle cx="90" cy="22" r="13" fill="#EFC6CB"/>
+        <circle cx="30" cy="22" r="6" fill="#FBE6E8" stroke="none"/><circle cx="90" cy="22" r="6" fill="#FBE6E8" stroke="none"/>
+        <ellipse cx="60" cy="98" rx="31" ry="27" fill="#EFC6CB"/>
+        <ellipse cx="60" cy="102" rx="17" ry="15" fill="#FBE6E8" stroke="none"/>
+        <ellipse cx="28" cy="92" rx="10" ry="13" fill="#EFC6CB" transform="rotate(30 28 92)"/>
+        <ellipse cx="92" cy="92" rx="10" ry="13" fill="#EFC6CB" transform="rotate(-30 92 92)"/>
+        <ellipse cx="40" cy="121" rx="13" ry="8" fill="#EFC6CB"/><ellipse cx="80" cy="121" rx="13" ry="8" fill="#EFC6CB"/>
+        <circle cx="60" cy="44" r="32" fill="#EFC6CB"/>
+        <ellipse cx="60" cy="55" rx="14" ry="11" fill="#FBE6E8"/>
+      </g>
+      <circle cx="47" cy="40" r="3.6" fill="#4A3F45"/><circle cx="73" cy="40" r="3.6" fill="#4A3F45"/>
+      <path d="M55 50.5q5-3 10 0-1 4-5 5-4-1-5-5z" fill="#4A3F45"/>
+      <path d="M60 56v3M55 61q5 3 10 0" stroke="#4A3F45" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="40" cy="51" r="4.5" fill="#F2B8B8" opacity=".7"/><circle cx="80" cy="51" r="4.5" fill="#F2B8B8" opacity=".7"/>
+      <path d="M60 78l-14-8v16zM60 78l14-8v16z" fill="#EBD9D3" stroke="#4A3F45" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="60" cy="78" r="4.5" fill="#B99A7E" stroke="#4A3F45" stroke-width="2.4"/>
+    </svg>
+    <p class="kick">los más chiquitos</p>
+    <p class="dato" id="dress"></p>
+    <p class="txt" id="dress-txt">¡Va a haber mucha diversión!</p>
+  </section>
+
+  <!-- Regalos -->
+  <section class="sec rayas rv" id="s-regalo">
+    <div class="tarjeta">
+      <svg class="ico" viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="21" rx="3"/><path d="M6 14h36v6H6zM24 14v27M24 14c-3-7-12-7-10-1M24 14c3-7 12-7 10-1"/></svg>
+      <p class="kick">regalitos</p>
+      <p class="txt">Tu presencia es mi mejor regalo. Si querés hacerme un obsequio, te dejo mi alias.</p>
+      <button class="btn" id="ver-alias" style="margin-top:16px">Ver alias</button>
+      <div class="caja" id="caja"><small>Alias</small><p class="alias" id="alias"></p><button class="btn borde" id="copiar">Copiar alias</button></div>
+    </div>
+  </section>
+
+  <!-- Confirmación -->
+  <section class="sec rv">
+    <img class="est" src="../images/olivia/estrella3.webp" alt="" style="--s:24px;right:9%;top:6%">
+    <img class="est" src="../images/olivia/estrella2.webp" alt="" style="--s:18px;left:8%;top:12%;--d:2.4s">
+    <svg class="ico" viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="25" rx="4"/><path d="M6 15l18 13 18-13"/></svg>
+    <p class="kick">confirmá tu asistencia</p>
+    <p class="dato" id="limite">Antes del 1 de mayo</p>
+    <form class="form" id="f-rsvp" style="max-width:340px;margin:18px auto 0">
+      <label for="r-nom">Nombre y apellido</label>
+      <input id="r-nom" required autocomplete="name">
+      <label>¿Venís?</label>
+      <div class="chips" id="r-asis"><button type="button" class="on" data-v="si">¡Sí, voy!</button><button type="button" data-v="no">No puedo</button></div>
+      <div id="r-si">
+        <label>Menú</label>
+        <div class="chips" id="r-menu"><button type="button" class="on">Clásico</button><button type="button">Vegetariano</button><button type="button">Sin TACC</button></div>
+      </div>
+      <label for="r-msg">Mensajito para mí</label>
+      <input id="r-msg" placeholder="Opcional">
+      <button class="btn" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- Cierre -->
+  <section class="cierre rayas rv">
+    <img class="est" src="../images/olivia/estrella1.webp" alt="" style="--s:28px;left:16%;top:14%">
+    <img class="est" src="../images/olivia/estrella3.webp" alt="" style="--s:24px;right:14%;bottom:16%;--d:2.2s">
+    <div class="tarjeta">
+      <p class="e-mano">¡Te espero!</p>
+      <p class="e-nom" id="firma">Olivia</p>
+      <p class="txt" style="margin-top:0">Gracias por acompañarme en mi bautismo</p>
+    </div>
+  </section>
+
+  <footer><a href="https://celebrainvitaciones.com/" target="_blank" rel="noopener">Invitación creada por Celebra Invitaciones</a></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<button id="musica" aria-label="Pausar o reanudar la música"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+/* ============ Datos de la invitación ============ */
+const C = {
+  nombre: "Olivia",
+  fechaISO: "2027-02-07T22:00:00-03:00", duracionHoras: 7,
+  fechaCorta: "Domingo 7 de febrero · 22 hs",
+  fechaTexto: "Domingo 7 de febrero de 2027", hora: "De 22 a 05 hs",
+  iglesia: "Parroquia Nuestra Señora de las Gracias", iglesiaDir: "Av. Belgrano 2827", iglesiaHora: "",
+  iglesiaMapa: "https://maps.app.goo.gl/5GfYkR5bxRaFsijGA",
+  lugar: "Brothers Eventos", direccion: "", lugarHora: "De 22 a 05 hs",
+  mapaLink: "https://maps.app.goo.gl/DCHXgoVYexcLc1td6",
+  dressCode: "¡Los niños son bienvenidos!", dressTexto: "Va a ser una fiesta para toda la familia 🤍",
+  confirmarAntes: "Antes del 4 de febrero",
+  alias: "",
+  whatsappNumero: "5493812071909",
+  fotoPortada: "../images/olivia/portada.jpg",
+  fotos: [
+    { src: "../images/olivia/foto1.jpg", texto: "", pos: "50% 40%" },
+    { src: "../images/olivia/foto2.jpg", texto: "", pos: "50% 40%" }
+  ],
+  cancion: "../images/olivia/cancion.mp3"
+};
+{
+const $ = id => document.getElementById(id);
+document.title = 'Mi bautismo · ' + C.nombre;
+['e-nom','nombre','firma'].forEach(i => $(i).textContent = C.nombre);
+$('bebe').src = C.fotoPortada; $('bebe').alt = C.nombre;
+$('p-fecha').textContent = C.fechaCorta; $('c-fecha').textContent = C.fechaTexto; $('c-hora').textContent = C.hora;
+$('d-lugar').textContent = C.lugar; $('d-dir').textContent = C.direccion; $('d-mapa').href = C.mapaLink; $('d-hora').textContent = C.lugarHora;
+$('i-lugar').textContent = C.iglesia; $('i-dir').textContent = C.iglesiaDir; $('i-mapa').href = C.iglesiaMapa; $('i-hora').textContent = C.iglesiaHora;
+['d-dir','i-dir','i-hora','d-hora'].forEach(i => { if (!$(i).textContent) $(i).hidden = true; });
+$('dress').textContent = C.dressCode; $('dress-txt').textContent = C.dressTexto; $('limite').textContent = C.confirmarAntes;
+if (C.alias) $('alias').textContent = C.alias; else $('s-regalo').hidden = true;
+if (C.cancion) $('audio').src = C.cancion; else $('musica').hidden = true;
+
+// fotos
+const polas = $('polas'), pts = $('puntos');
+if (!C.fotos.length) $('s-fotos').hidden = true;
+C.fotos.forEach((f, i) => {
+  const d = document.createElement('figure'); d.className = 'pola';
+  const im = document.createElement('div'); im.className = 'img'; im.style.backgroundImage = `url('${f.src}')`; if (f.pos) im.style.backgroundPosition = f.pos;
+  const p = document.createElement('p'); p.textContent = f.texto || '';
+  d.append(im, p); polas.appendChild(d);
+  if (f.gorro) d.insertAdjacentHTML('beforeend', '<svg class="gorrito" viewBox="0 0 100 160" aria-hidden="true"><use href="#g-gorro"/></svg>');
+  if (C.fotos.length > 1) { const b = document.createElement('button'); b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.onclick = () => d.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); pts.appendChild(b); }
+});
+if (C.fotos.length === 1) { polas.style.justifyContent = 'center'; polas.firstChild.style.flexBasis = '72%'; }
+function marcar() { const c = polas.scrollLeft + polas.clientWidth / 2; let m = 0, dm = 1e9;
+  [...polas.children].forEach((f, i) => { const x = Math.abs(f.offsetLeft + f.clientWidth / 2 - c); if (x < dm) { dm = x; m = i; } });
+  [...pts.children].forEach((b, i) => b.classList.toggle('on', i === m)); }
+polas.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true }); marcar();
+
+// entrada y música
+const mus = $('musica'), au = $('audio');
+$('ingresar').onclick = () => { $('entrada').classList.add('fin'); document.body.classList.remove('cerrada'); if (C.cancion) au.play().then(() => mus.classList.add('sonando')).catch(() => mus.classList.add('pausa')); };
+mus.onclick = () => { if (au.paused) { au.play(); mus.classList.add('sonando'); mus.classList.remove('pausa'); } else { au.pause(); mus.classList.remove('sonando'); mus.classList.add('pausa'); } };
+// pausar al salir de la invitación y retomar al volver
+let sonaba = false;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { sonaba = !au.paused; au.pause(); } else if (sonaba) { au.play().catch(() => {}); sonaba = false; } });
+addEventListener('pagehide', () => au.pause());
+
+// cuenta regresiva y agenda
+const meta = new Date(C.fechaISO).getTime(), p2 = n => String(n).padStart(2, '0');
+function tic() { const d = Math.max(0, meta - Date.now()) / 1000;
+  [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), Math.floor(d % 60)].forEach((v, i) => $(['cd-d','cd-h','cd-m','cd-s'][i]).textContent = p2(v)); }
+tic(); setInterval(tic, 1000);
+const ini = new Date(C.fechaISO), g = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+$('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Bautismo de ' + C.nombre) + '&dates=' + g(ini) + '/' + g(new Date(ini.getTime() + C.duracionHoras * 3600e3)) + '&location=' + encodeURIComponent(C.lugar + ', ' + C.direccion);
+
+// alias
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2000); }
+$('ver-alias').onclick = () => $('caja').classList.toggle('on');
+$('copiar').onclick = async () => { try { await navigator.clipboard.writeText(C.alias); } catch {} toast('¡Alias copiado!'); };
+
+// confirmación
+let asiste = 'si', menu = 'Clásico';
+const chips = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(id).children].forEach(x => x.classList.toggle('on', x === b)); fn(b); });
+chips('r-asis', b => { asiste = b.dataset.v; $('r-si').hidden = asiste !== 'si'; });
+chips('r-menu', b => menu = b.textContent);
+$('f-rsvp').addEventListener('submit', e => { e.preventDefault(); const n = $('r-nom').value.trim(), m = $('r-msg').value.trim(); if (!n) return;
+  const t = asiste === 'si' ? `¡Confirmo mi asistencia al bautismo de ${C.nombre}! 🤍\n👤 ${n}\n🍽️ Menú: ${menu}` : `No voy a poder ir al bautismo de ${C.nombre}.\n👤 ${n}`;
+  location.href = 'https://wa.me/' + C.whatsappNumero + '?text=' + encodeURIComponent(t + (m ? '\n💬 ' + m : '')); });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
