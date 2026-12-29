@@ -177,8 +177,8 @@
   /* ===== Ajustes Agustina: foto oscura en azul, textos claros en la portada ===== */
   :root { --rose: #5B6FA8; }
   body, .bg { background-color: #0a0d1c; }
-  .veil { background: rgba(8, 12, 30, .30); }
-  .hero::before { background: radial-gradient(closest-side, rgba(6,10,28,.62), rgba(6,10,28,.32) 55%, rgba(6,10,28,0)); }
+  .veil { background: rgba(8, 12, 30, .10); }
+  .hero::before { background: radial-gradient(closest-side, rgba(6,10,28,.38), rgba(6,10,28,.15) 55%, rgba(6,10,28,0)); }
   .hero .caps, .hero-name, .hero-date { color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
   .hero-date::before, .hero-date::after { background: #fff; }
   .scroll-cue span { background: linear-gradient(#fff, transparent); }
@@ -186,11 +186,11 @@
   .hero { justify-content: flex-end; padding-bottom: 13vh; }
   footer#final { padding-top: 64vh; }
   /* Momentos: una foto grande arriba y dos abajo */
-  .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 1.15fr 1fr 1.15fr; height: 760px; }
+  .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 250px 230px auto; height: auto !important; }
   .gallery img:first-child { grid-column: 1 / 3; grid-row: auto; object-position: center 30%; }
   .gallery img:nth-child(2) { object-position: center 25%; }
   .gallery img:nth-child(3) { object-position: center 25%; }
-  .gallery img:nth-child(4) { grid-column: 1 / 3; object-position: center 35%; }
+  .gallery img:nth-child(4) { grid-column: 1 / 3; height: auto !important; aspect-ratio: 3686 / 4770; object-fit: cover; }
   .bg { background-position: center top; }
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -237,7 +237,7 @@ footer.cfooter .cf-redes svg{width:16px;height:16px;display:block}
   #entrada.fin { visibility: hidden; }
   #entrada .mitad { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; transition: transform 1.5s cubic-bezier(.75,0,.2,1); }
   #entrada .izq { left: 0; } #entrada .der { right: 0; }
-  #entrada .compo { position: absolute; top: 0; bottom: 0; width: 100vw; background: linear-gradient(rgba(6,10,28,.38), rgba(6,10,28,.42) 45%, rgba(6,10,28,.85)), #0a0d1c url(../images/agustina15/fondo.webp) center top / cover; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 15vh; text-align: center; color: #fff; }
+  #entrada .compo { position: absolute; top: 0; bottom: 0; width: 100vw; background: linear-gradient(rgba(6,10,28,.08), rgba(6,10,28,.12) 45%, rgba(6,10,28,.7)), #0a0d1c url(../images/agustina15/fondo.webp) center top / cover; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 15vh; text-align: center; color: #fff; }
   #entrada .der .compo { right: 0; }
   #entrada.abre .izq { transform: translateX(-100%); } #entrada.abre .der { transform: translateX(100%); }
   #entrada .e-mis { font-family: var(--caps); font-weight: 400; font-size: 13px; letter-spacing: .45em; padding-left: .45em; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
@@ -388,23 +388,12 @@ const CONFIG = {
       <div class="tarifa"><div><b>Menores</b><small>De 5 a 11 años</small></div><span>$40.000</span></div>
       <div class="tarifa"><div><b>Pequeños que ocupen silla</b><small>Hasta los 4 años</small></div><span>$10.000</span></div>
     </div>
-  </section>
-
-  <!-- REGALOS -->
-  <section class="sheet center">
-    <h2 class="sheet-title">Regalos</h2>
-    <hr class="rule">
-    <p class="muted" id="regalos"></p>
-    <a class="btn" id="wishlist-btn" href="#" target="_blank" rel="noopener" style="margin-top:24px">Ver mi lista de deseos</a>
+    <p class="muted" style="margin-top:22px">Podés abonar tu tarjeta por transferencia:</p>
     <div class="alias">
       <div><small>Alias</small><span id="alias"></span></div>
       <button class="btn-line" type="button" data-copy="alias">Copiar</button>
     </div>
-    <div class="alias" id="fila-cbu" style="border-top:0">
-      <div style="min-width:0"><small>CBU / CVU</small><span id="cbu" style="font-size:13px;word-break:break-all"></span></div>
-      <button class="btn-line" type="button" data-copy="cbu">Copiar</button>
-    </div>
-    <p class="muted" id="fila-tit" style="font-size:15px;margin-top:12px">Titular: <span id="titular"></span></p>
+    <p class="muted" style="font-size:15px;margin-top:12px">Titular: <span id="titular"></span></p>
   </section>
 
   <!-- CONFIRMACIÓN -->
@@ -472,8 +461,7 @@ document.addEventListener('DOMContentLoaded', function () {
   $('frase').textContent = C.frase; $('firma').textContent = C.nombre; $('gracias').textContent = C.mensajeGracias;
   $('lugar-nombre').textContent = C.lugarNombre; $('lugar-direccion').textContent = C.lugarDireccion; $('maps').href = C.mapsUrl;
 
-  $('regalos').textContent = C.mensajeRegalos; $('alias').textContent = C.regaloAlias; $('cbu').textContent = C.regaloCbu; $('titular').textContent = C.regaloTitular;
-  if (C.wishlistUrl) $('wishlist-btn').href = C.wishlistUrl; else $('wishlist-btn').style.display = 'none';
+  $('alias').textContent = C.regaloAlias; $('titular').textContent = C.regaloTitular;
   var cols = C.dressCodeColores || [];
 
 
@@ -481,8 +469,6 @@ document.addEventListener('DOMContentLoaded', function () {
   (C.fotos || []).slice(0, 4).forEach(function (src, i) { var im = document.createElement('img'); im.src = src; im.alt = 'Foto ' + (i + 1); im.loading = 'lazy'; $('gallery').appendChild(im); });
   if (!(C.agenda || []).length) { $('agenda').style.display = 'none'; $('agenda').parentNode.classList.add('solo'); }
 
-  if (!C.regaloCbu) $('fila-cbu').style.display = 'none';
-  if (!C.regaloTitular) $('fila-tit').style.display = 'none';
   (C.menus || []).forEach(function (m, k) { var id = 'menu-' + k; $('menu-opts').insertAdjacentHTML('beforeend', '<input type="radio" name="menu" id="' + id + '" value="' + m + '"' + (k ? '' : ' checked') + '><label for="' + id + '">' + m + '</label>'); });
   if (!(C.menus || []).length) $('menu-box').style.display = 'none';
   document.querySelectorAll('input[name="asis"]').forEach(function (r) { r.addEventListener('change', function () { $('menu-box').style.display = ($('asis-si').checked && (C.menus || []).length) ? '' : 'none'; }); });
