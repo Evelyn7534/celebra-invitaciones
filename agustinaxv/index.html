@@ -56,7 +56,7 @@ main{max-width:460px;margin:0 auto;padding:34px 22px 30px;text-align:center}
 .esq{position:absolute;width:52px;height:52px;pointer-events:none;background:url(../images/agustinaxv/esquina.webp) center/contain no-repeat}
 .esq.tl{top:5px;left:5px}.esq.tr{top:5px;right:5px;transform:scaleX(-1)}.esq.bl{bottom:5px;left:5px;transform:scaleY(-1)}.esq.br{bottom:5px;right:5px;transform:scale(-1,-1)}
 .std{font-family:var(--vict);font-size:1.55rem;letter-spacing:.16em;color:var(--granate)}
-.carrusel{display:block;width:min(340px,86vw);margin:10px auto 0;transform-origin:50% 90%;animation:gira 7s ease-in-out infinite}
+.carrusel{display:block;width:100%;max-width:340px;height:auto;margin:10px auto 0;transform-origin:50% 90%;animation:gira 7s ease-in-out infinite}
 @keyframes gira{50%{transform:translateY(-6px) rotate(.6deg)}}
 .xv{margin-top:8px;font-family:var(--vict);font-size:1.35rem;letter-spacing:.3em;color:var(--oro)}
 .nom{font-family:var(--script);font-weight:400;font-size:min(5.4rem,21vw);line-height:1.05;color:var(--tinta);margin-top:6px}
@@ -70,12 +70,6 @@ main{max-width:460px;margin:0 auto;padding:34px 22px 30px;text-align:center}
 .rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
 .rv.in{opacity:1;transform:none}
 
-
-/* luces: se encienden suave mientras se hace scroll */
-const lu = $('luces'); let luT, luR = 0;
-addEventListener('scroll', () => { if (luR) return; luR = requestAnimationFrame(() => { luR = 0;
-  const m = document.documentElement.scrollHeight - innerHeight; lu.style.setProperty('--sx', m > 0 ? (scrollY / m).toFixed(3) : 0);
-  lu.classList.add('viva'); clearTimeout(luT); luT = setTimeout(() => lu.classList.remove('viva'), 900); }); }, { passive: true });
 
 /* cuenta regresiva */
 .reloj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:26px auto 0;max-width:360px}
@@ -91,9 +85,9 @@ footer .sep{display:block;width:40px;height:1px;background:var(--oro2);margin:0 
 /* música */
 
 /* luces del carrusel: tenues, se mueven al hacer scroll */
-.luces{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;transition:opacity 1.4s ease;
-  background:radial-gradient(38vmax 30vmax at calc(12% + var(--sx,0) * 18%) calc(18% + var(--sx,0) * 40%),rgba(158,42,48,.30),transparent 70%),
-             radial-gradient(36vmax 30vmax at calc(88% - var(--sx,0) * 18%) calc(72% - var(--sx,0) * 40%),rgba(79,100,117,.32),transparent 70%)}
+.luces{position:fixed;inset:0;z-index:2;pointer-events:none;mix-blend-mode:multiply;opacity:.55;transition:opacity 1.4s ease;
+  background:radial-gradient(46vmax 40vmax at calc(12% + var(--sx,0) * 18%) calc(18% + var(--sx,0) * 40%),rgba(170,40,50,.30),transparent 70%),
+             radial-gradient(46vmax 40vmax at calc(88% - var(--sx,0) * 18%) calc(72% - var(--sx,0) * 40%),rgba(60,95,130,.34),transparent 70%)}
 .luces.viva{opacity:1}
 main,footer{position:relative;z-index:1}
 body.cerrada .luces{opacity:0}
@@ -274,6 +268,13 @@ $('abrir').onclick = () => {
 };
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.rv').forEach(e => io.observe(e));
+
+/* luces: se encienden suave mientras se hace scroll */
+const lu = $('luces'); let luT, luR = 0;
+addEventListener('scroll', () => { if (luR) return; luR = requestAnimationFrame(() => { luR = 0;
+  const m = document.documentElement.scrollHeight - innerHeight; lu.style.setProperty('--sx', m > 0 ? (scrollY / m).toFixed(3) : 0);
+  lu.classList.add('viva'); clearTimeout(luT); luT = setTimeout(() => lu.classList.remove('viva'), 900); }); }, { passive: true });
+
 
 /* cuenta regresiva */
 const meta = new Date(C.fechaISO).getTime(), p2 = n => String(n).padStart(2, '0');
