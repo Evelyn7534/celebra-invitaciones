@@ -220,7 +220,6 @@ a{color:inherit}
   <p class="antetitulo">Confirmación</p>
   <h2 class="h2">¿Nos acompañás?</h2>
   <p class="txt">Nos encantaría saber si vas a estar con nosotros en este día tan especial.</p>
-  <p class="limite" id="limite"></p>
   <p class="cerrado" id="cerrado" hidden>La confirmación ya está cerrada. ¡Gracias!</p>
   <div class="botones" id="rsvp-b"><a class="btn" id="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.5 2 2.3 4 4.5 4.8l1.2-1.1 2 .9-.6 1.8c-3.5 0-7.8-3.6-8-7.3l1.8-.7 1 1.9z"/></svg>Confirmar por WhatsApp</a></div>
 
@@ -308,8 +307,6 @@ const C = {
     "El hotel tiene <b>estacionamiento</b>.",
     "Si querés quedarte esa noche, podés <b>reservar la estadía</b> en el hotel con tiempo."
   ],
-  limiteISO: "2026-12-21T23:59:59-03:00",
-  limite: "Podés confirmar <b>hasta el 21 de diciembre</b>. Después de esa fecha la confirmación queda inhabilitada.",
   whatsapp: "5492994244410",   // +54 9 299 424-4410
   alias: "MARFANNY03",
   cbu: "4530000800018422526084",
@@ -332,7 +329,7 @@ $('p-nota').textContent = C.nota; $('p-fecha').textContent = C.fechaTexto;
 $('frase').textContent = C.frase; $('cita').textContent = C.cita;
 $('lugar').textContent = C.hotel; $('direccion').textContent = C.direccion;
 $('nota-lista').innerHTML = C.notaLugar.map(t => `<li>${t}</li>`).join('');   // texto fijo del config, con negritas
-$('mapa').href = C.mapaLink; $('limite').innerHTML = C.limite;   // texto fijo del config
+$('mapa').href = C.mapaLink;
 $('alias').textContent = C.alias; $('cbu').textContent = C.cbu; $('titular').textContent = C.titular;
 $('dress-t').textContent = C.dressTitulo; $('dress-txt').textContent = C.dressTexto;
 $('paleta').innerHTML = C.dressColores.map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
@@ -342,10 +339,10 @@ const gcal = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3
 $('agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(`Ceremonia de ${C.novio} y ${C.novia}`) +
   '&dates=' + gcal(C.fechaISO) + '/' + gcal(C.finISO) + '&location=' + encodeURIComponent(C.hotel);
 
-/* WhatsApp: confirmación habilitada hasta la fecha límite */
+/* WhatsApp: confirmación siempre habilitada */
 const wa = t => 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(t);
 const msj = `¡Hola! Confirmo mi asistencia a la ceremonia de ${C.novio} y ${C.novia} 💛\nNombre:\nSomos:\n¿Nos quedamos la noche en el hotel?:`;
-const rsvpAbierto = () => Date.now() <= new Date(C.limiteISO).getTime();
+const rsvpAbierto = () => true;
 const estadoRsvp = () => { const ok = rsvpAbierto(); $('rsvp-b').hidden = !ok; $('cerrado').hidden = ok; };
 $('whatsapp').href = wa(msj);
 $('whatsapp').addEventListener('click', e => { if (!rsvpAbierto()) { e.preventDefault(); estadoRsvp(); } });
